@@ -1,0 +1,628 @@
+{
+  "1": [
+    {
+      "start_frame": 1,
+      "end_frame": 829,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 830,
+      "end_frame": 1515,
+      "advisory_scene_label": "Obstacle",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1516,
+      "end_frame": 1600,
+      "advisory_scene_label": "Panic",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1601,
+      "end_frame": -1,
+      "advisory_scene_label": "Nothing",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "2": [
+    {
+      "start_frame": 1,
+      "end_frame": 625,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 626,
+      "end_frame": 1170,
+      "advisory_scene_label": "Obstacle",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1171,
+      "end_frame": 1270,
+      "advisory_scene_label": "Panic",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1271,
+      "end_frame": -1,
+      "advisory_scene_label": "Nothing",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "3": [
+    {
+      "start_frame": 1,
+      "end_frame": 550,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 551,
+      "end_frame": 900,
+      "advisory_scene_label": "Obstacle",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 901,
+      "end_frame": 1010,
+      "advisory_scene_label": "Panic",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1011,
+      "end_frame": -1,
+      "advisory_scene_label": "Nothing",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "4": [
+    {
+      "start_frame": 1,
+      "end_frame": 855,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 856,
+      "end_frame": 1040,
+      "advisory_scene_label": "Panic",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1041,
+      "end_frame": -1,
+      "advisory_scene_label": "Nothing",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "5": [
+    {
+      "start_frame": 1,
+      "end_frame": 810,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 811,
+      "end_frame": 960,
+      "advisory_scene_label": "Panic",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 961,
+      "end_frame": -1,
+      "advisory_scene_label": "Nothing",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "6": [
+    {
+      "start_frame": 1,
+      "end_frame": 650,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 651,
+      "end_frame": 942,
+      "advisory_scene_label": "Panic",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 943,
+      "end_frame": -1,
+      "advisory_scene_label": "Nothing",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "7": [
+    {
+      "start_frame": 1,
+      "end_frame": 518,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 519,
+      "end_frame": 845,
+      "advisory_scene_label": "Panic",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 846,
+      "end_frame": -1,
+      "advisory_scene_label": "Nothing",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "8": [
+    {
+      "start_frame": 1,
+      "end_frame": 690,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 691,
+      "end_frame": 898,
+      "advisory_scene_label": "Panic",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 899,
+      "end_frame": -1,
+      "advisory_scene_label": "Nothing",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "9": [
+    {
+      "start_frame": 1,
+      "end_frame": 860,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 861,
+      "end_frame": 1005,
+      "advisory_scene_label": "Panic",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1006,
+      "end_frame": -1,
+      "advisory_scene_label": "Nothing",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "10": [
+    {
+      "start_frame": 1,
+      "end_frame": 1290,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1291,
+      "end_frame": 1420,
+      "advisory_scene_label": "Congestion",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1421,
+      "end_frame": 2095,
+      "advisory_scene_label": "Obstacle",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 2096,
+      "end_frame": 2293,
+      "advisory_scene_label": "Panic",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 2294,
+      "end_frame": -1,
+      "advisory_scene_label": "Nothing",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "11": [
+    {
+      "start_frame": 1,
+      "end_frame": 1464,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1465,
+      "end_frame": 1625,
+      "advisory_scene_label": "Congestion",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1626,
+      "end_frame": 1950,
+      "advisory_scene_label": "Obstacle",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1951,
+      "end_frame": 2152,
+      "advisory_scene_label": "Panic",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 2153,
+      "end_frame": -1,
+      "advisory_scene_label": "Nothing",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "12": [
+    {
+      "start_frame": 1,
+      "end_frame": 199,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 200,
+      "end_frame": 500,
+      "advisory_scene_label": "Fight",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 501,
+      "end_frame": 615,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 616,
+      "end_frame": -1,
+      "advisory_scene_label": "Fight",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "13": [
+    {
+      "start_frame": 1,
+      "end_frame": 305,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 306,
+      "end_frame": 505,
+      "advisory_scene_label": "Fight",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 506,
+      "end_frame": -1,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "14": [
+    {
+      "start_frame": 1,
+      "end_frame": 110,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 111,
+      "end_frame": -1,
+      "advisory_scene_label": "Fight",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "15": [
+    {
+      "start_frame": 1,
+      "end_frame": 373,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 374,
+      "end_frame": -1,
+      "advisory_scene_label": "Fight",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "16": [
+    {
+      "start_frame": 1,
+      "end_frame": 865,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 866,
+      "end_frame": -1,
+      "advisory_scene_label": "Fight",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "17": [
+    {
+      "start_frame": 1,
+      "end_frame": 760,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 761,
+      "end_frame": -1,
+      "advisory_scene_label": "Fight",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "18": [
+    {
+      "start_frame": 1,
+      "end_frame": 475,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 476,
+      "end_frame": -1,
+      "advisory_scene_label": "Congestion",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "19": [
+    {
+      "start_frame": 1,
+      "end_frame": 1230,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1231,
+      "end_frame": -1,
+      "advisory_scene_label": "Congestion",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "20": [
+    {
+      "start_frame": 1,
+      "end_frame": 1285,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1286,
+      "end_frame": 1569,
+      "advisory_scene_label": "Congestion",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1570,
+      "end_frame": 1675,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1676,
+      "end_frame": -1,
+      "advisory_scene_label": "Nothing",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "21": [
+    {
+      "start_frame": 1,
+      "end_frame": -1,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "22": [
+    {
+      "start_frame": 1,
+      "end_frame": -1,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "23": [
+    {
+      "start_frame": 1,
+      "end_frame": -1,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "24": [
+    {
+      "start_frame": 1,
+      "end_frame": -1,
+      "advisory_scene_label": "Unknown",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1,
+      "end_frame": -1,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "25": [
+    {
+      "start_frame": 1,
+      "end_frame": 600,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 601,
+      "end_frame": 1077,
+      "advisory_scene_label": "Congestion",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1078,
+      "end_frame": -1,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "26": [
+    {
+      "start_frame": 1,
+      "end_frame": 865,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 866,
+      "end_frame": 1325,
+      "advisory_scene_label": "Congestion",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1326,
+      "end_frame": -1,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "27": [
+    {
+      "start_frame": 1,
+      "end_frame": 640,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 641,
+      "end_frame": 818,
+      "advisory_scene_label": "Obstacle",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 819,
+      "end_frame": 1017,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1018,
+      "end_frame": 1150,
+      "advisory_scene_label": "Obstacle",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1151,
+      "end_frame": 1412,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1413,
+      "end_frame": 1527,
+      "advisory_scene_label": "Obstacle",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1528,
+      "end_frame": -1,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "28": [
+    {
+      "start_frame": 1,
+      "end_frame": -1,
+      "advisory_scene_label": "Unknown",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1,
+      "end_frame": 795,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 796,
+      "end_frame": 855,
+      "advisory_scene_label": "Obstacle",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 856,
+      "end_frame": -1,
+      "advisory_scene_label": "Nothing",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "29": [
+    {
+      "start_frame": 1,
+      "end_frame": 968,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 969,
+      "end_frame": 1024,
+      "advisory_scene_label": "Obstacle",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1025,
+      "end_frame": 1197,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1198,
+      "end_frame": 1292,
+      "advisory_scene_label": "Obstacle",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1293,
+      "end_frame": -1,
+      "advisory_scene_label": "Neutral",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "30": [
+    {
+      "start_frame": 1,
+      "end_frame": 1086,
+      "advisory_scene_label": "Obstacle",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 1087,
+      "end_frame": -1,
+      "advisory_scene_label": "Nothing",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ],
+  "31": [
+    {
+      "start_frame": 1,
+      "end_frame": 830,
+      "advisory_scene_label": "Obstacle",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    },
+    {
+      "start_frame": 831,
+      "end_frame": -1,
+      "advisory_scene_label": "Fight",
+      "provenance": "dataset_frames_abnormal_labeling.m"
+    }
+  ]
+}

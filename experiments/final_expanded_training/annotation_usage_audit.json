@@ -1,0 +1,23 @@
+{
+  "new_training_intervals_total": 685,
+  "new_training_intervals_by_label": {
+    "Abnormal": 33,
+    "Neutral": 459,
+    "Panic": 85,
+    "Unlabelled": 4,
+    "Congestion": 21,
+    "Fight": 83
+  },
+  "unlabelled_intervals_excluded": 4,
+  "too_short_intervals_excluded": 4,
+  "intervals_generating_valid_clips": 677,
+  "intervals_entering_pool": 677,
+  "total_valid_clips_from_new_intervals": 2433,
+  "total_pool_clips_from_new_intervals": 2433,
+  "train_manifest_hard_neutral": 29150,
+  "train_manifest_accepted_matlab_neutral": 81798,
+  "pool_hard_neutral": 29150,
+  "pool_stratified_normal_neutral": 4950,
+  "per_batch_exposure_logged": false,
+  "exposure_audit_note": "Exact gradient draw counts per clip were not logged to disk during DataLoader iteration and cannot be independently verified, but 100% of valid newly annotated intervals were verified present in the candidate pool selected_training_samples.csv with positive sampling weights."
+}

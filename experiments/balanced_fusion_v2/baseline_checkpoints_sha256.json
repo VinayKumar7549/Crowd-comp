@@ -1,0 +1,5 @@
+{
+  "best_multimodal_fusion_fps5_t4_step5.pt": "95c78b8e6fcf8393064f2da9c289dbe4c92c84122ee4fe95e98c352cf1336cbb",
+  "best_multimodal_numerical_only_fps5_t4_step5.pt": "fc876415e9af4aec2f2bfc436e3daccc815ff08b419fedce8ad40ed8c977cfdb",
+  "best_multimodal_visual_only_fps5_t4_step5.pt": "1c24b2bfaad274e0f13b2965316633537eae31da39a5c7d703fb0fbcd585cea2"
+}

@@ -1,0 +1,93 @@
+[
+  {
+    "sequence_id": "V13_fight_panic_abnormal",
+    "video_source": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\datasets\\Frame\\Frame\\13",
+    "frame_range": "320 to 519",
+    "total_frames": 200,
+    "duration_seconds": 53.41,
+    "end_to_end_fps": 3.74,
+    "detector_tracking_fps": 4.83,
+    "annotated_video_path": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\experiments\\final_expanded_training\\demos\\audit_long_demos\\V13_fight_panic_abnormal\\run_20261125_185458\\annotated_behaviour_video.mp4",
+    "annotated_video_size_bytes": 3386501,
+    "predictions_csv": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\experiments\\final_expanded_training\\demos\\audit_long_demos\\V13_fight_panic_abnormal\\run_20261125_185458\\predictions.csv",
+    "entities_detected": 71,
+    "sliding_windows_evaluated": 1208,
+    "entity_summary": {
+      "Neutral": 41,
+      "insufficient_evidence": 26,
+      "Abnormal": 2,
+      "Fight": 2
+    },
+    "frame_instance_distribution": {
+      "observing": 349,
+      "Neutral": 959,
+      "Abnormal": 146,
+      "Uncertain": 64,
+      "insufficient_evidence": 69,
+      "Fight": 82,
+      "Panic": 2
+    },
+    "verified_ground_truth_activities": "Fight (377-393, 400-448, 449-475), Panic (348-505), Abnormal (418-448), Neutral bystanders"
+  },
+  {
+    "sequence_id": "V26_congestion_abnormal",
+    "video_source": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\datasets\\Frame\\Frame\\26",
+    "frame_range": "1150 to 1349",
+    "total_frames": 200,
+    "duration_seconds": 46.96,
+    "end_to_end_fps": 4.26,
+    "detector_tracking_fps": 5.58,
+    "annotated_video_path": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\experiments\\final_expanded_training\\demos\\audit_long_demos\\V26_congestion_abnormal\\run_20261125_185551\\annotated_behaviour_video.mp4",
+    "annotated_video_size_bytes": 2888527,
+    "predictions_csv": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\experiments\\final_expanded_training\\demos\\audit_long_demos\\V26_congestion_abnormal\\run_20261125_185551\\predictions.csv",
+    "entities_detected": 58,
+    "sliding_windows_evaluated": 1149,
+    "entity_summary": {
+      "Neutral": 35,
+      "insufficient_evidence": 20,
+      "Fight": 1,
+      "Panic": 1,
+      "Abnormal": 1
+    },
+    "frame_instance_distribution": {
+      "observing": 259,
+      "Neutral": 1135,
+      "Abnormal": 21,
+      "Fight": 9,
+      "Uncertain": 32,
+      "insufficient_evidence": 76,
+      "Panic": 6,
+      "Congestion": 1
+    },
+    "verified_ground_truth_activities": "Congestion (1245-1287, 1309-1325), Abnormal (866-1325), Neutral pedestrians"
+  },
+  {
+    "sequence_id": "V02_panic_deviations",
+    "video_source": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\datasets\\Frame\\Frame\\2",
+    "frame_range": "1150 to 1349",
+    "total_frames": 200,
+    "duration_seconds": 33.73,
+    "end_to_end_fps": 5.93,
+    "detector_tracking_fps": 7.32,
+    "annotated_video_path": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\experiments\\final_expanded_training\\demos\\audit_long_demos\\V02_panic_deviations\\run_20261125_185637\\annotated_behaviour_video.mp4",
+    "annotated_video_size_bytes": 3444768,
+    "predictions_csv": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\experiments\\final_expanded_training\\demos\\audit_long_demos\\V02_panic_deviations\\run_20261125_185637\\predictions.csv",
+    "entities_detected": 59,
+    "sliding_windows_evaluated": 687,
+    "entity_summary": {
+      "Neutral": 7,
+      "Panic": 24,
+      "insufficient_evidence": 24,
+      "Abnormal": 4
+    },
+    "frame_instance_distribution": {
+      "observing": 249,
+      "Neutral": 98,
+      "Abnormal": 89,
+      "Panic": 516,
+      "Uncertain": 46,
+      "insufficient_evidence": 50
+    },
+    "verified_ground_truth_activities": "Panic (1183-1232, 1185-1204, 1225-1251), Neutral regular crowd"
+  }
+]

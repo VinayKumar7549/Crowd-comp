@@ -1,0 +1,158 @@
+{
+  "matched_sample_count": 1115,
+  "inter_model_agreement": 0.8869955156950673,
+  "metrics_5fps_matched": {
+    "accuracy": 0.7139013452914799,
+    "macro_f1": 0.4060387011400386,
+    "macro_recall": 0.4243216506114641,
+    "macro_precision": 0.5125343228200371,
+    "weighted_f1": 0.6982594299781731,
+    "per_class_recall": {
+      "Neutral": 0.8576470588235294,
+      "Panic": 0.7804878048780488,
+      "Fight": 0.17647058823529413,
+      "Congestion": 0.0784313725490196,
+      "Abnormal": 0.22857142857142856
+    },
+    "per_class_precision": {
+      "Neutral": 0.8181818181818182,
+      "Panic": 0.6530612244897959,
+      "Fight": 0.12,
+      "Congestion": 0.8,
+      "Abnormal": 0.17142857142857143
+    },
+    "per_class_f1": {
+      "Neutral": 0.8374497415278576,
+      "Panic": 0.7111111111111111,
+      "Fight": 0.14285714285714285,
+      "Congestion": 0.14285714285714285,
+      "Abnormal": 0.19591836734693877
+    },
+    "per_class_support": {
+      "Neutral": 850,
+      "Panic": 41,
+      "Fight": 17,
+      "Congestion": 102,
+      "Abnormal": 105
+    },
+    "neutral_false_alarms": 121,
+    "neutral_fa_rate": 0.1423529411764706,
+    "abnormal_detected": 103,
+    "abnormal_missed": 162,
+    "abnormal_recall": 0.3886792452830189,
+    "confusion_matrix": [
+      [
+        729,
+        6,
+        14,
+        2,
+        99
+      ],
+      [
+        3,
+        32,
+        1,
+        0,
+        5
+      ],
+      [
+        11,
+        2,
+        3,
+        0,
+        1
+      ],
+      [
+        79,
+        0,
+        4,
+        8,
+        11
+      ],
+      [
+        69,
+        9,
+        3,
+        0,
+        24
+      ]
+    ]
+  },
+  "metrics_12fps_matched": {
+    "accuracy": 0.726457399103139,
+    "macro_f1": 0.41731347939262076,
+    "macro_recall": 0.4335470383275261,
+    "macro_precision": 0.5816575314960934,
+    "weighted_f1": 0.698118100041989,
+    "per_class_recall": {
+      "Neutral": 0.8788235294117647,
+      "Panic": 0.8048780487804879,
+      "Fight": 0.23529411764705882,
+      "Congestion": 0.0392156862745098,
+      "Abnormal": 0.20952380952380953
+    },
+    "per_class_precision": {
+      "Neutral": 0.806695464362851,
+      "Panic": 0.7333333333333333,
+      "Fight": 0.18181818181818182,
+      "Congestion": 1.0,
+      "Abnormal": 0.1864406779661017
+    },
+    "per_class_f1": {
+      "Neutral": 0.8412162162162162,
+      "Panic": 0.7674418604651163,
+      "Fight": 0.20512820512820512,
+      "Congestion": 0.07547169811320754,
+      "Abnormal": 0.19730941704035873
+    },
+    "per_class_support": {
+      "Neutral": 850,
+      "Panic": 41,
+      "Fight": 17,
+      "Congestion": 102,
+      "Abnormal": 105
+    },
+    "neutral_false_alarms": 103,
+    "neutral_fa_rate": 0.12117647058823529,
+    "abnormal_detected": 86,
+    "abnormal_missed": 179,
+    "abnormal_recall": 0.32452830188679244,
+    "confusion_matrix": [
+      [
+        747,
+        3,
+        12,
+        0,
+        88
+      ],
+      [
+        5,
+        33,
+        0,
+        0,
+        3
+      ],
+      [
+        11,
+        2,
+        4,
+        0,
+        0
+      ],
+      [
+        90,
+        0,
+        3,
+        4,
+        5
+      ],
+      [
+        73,
+        7,
+        3,
+        0,
+        22
+      ]
+    ]
+  }
+}

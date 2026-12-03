@@ -1,0 +1,47 @@
+[
+  {
+    "video_id": "V13",
+    "theme": "Neutral + Fight sequence",
+    "frames_processed": 351,
+    "canonical_entities": 118,
+    "valid_windows_evaluated": 1972,
+    "detected_entity_summary": {
+      "Neutral": 70,
+      "Abnormal": 1,
+      "insufficient_evidence": 46,
+      "Panic": 1
+    },
+    "frame_instance_distribution": {
+      "observing": 558,
+      "Neutral": 1941,
+      "Fight": 3,
+      "Uncertain": 40,
+      "insufficient_evidence": 263,
+      "Abnormal": 50,
+      "Congestion": 1,
+      "Panic": 4
+    },
+    "annotated_video_path": "experiments\\fast_temporal_fusion\\demos\\val_V13_dual_rate\\run_20261125_022604\\annotated_behaviour_video.mp4",
+    "duration_seconds": 58.88455653190613
+  },
+  {
+    "video_id": "V02",
+    "theme": "Neutral + Panic/Abnormal sequence",
+    "frames_processed": 421,
+    "canonical_entities": 155,
+    "valid_windows_evaluated": 2382,
+    "detected_entity_summary": {
+      "Neutral": 99,
+      "insufficient_evidence": 56
+    },
+    "frame_instance_distribution": {
+      "observing": 685,
+      "Neutral": 2507,
+      "insufficient_evidence": 362,
+      "Uncertain": 20,
+      "Congestion": 1
+    },
+    "annotated_video_path": "experiments\\fast_temporal_fusion\\demos\\val_V02_dual_rate\\run_20261125_022703\\annotated_behaviour_video.mp4",
+    "duration_seconds": 57.87449407577515
+  }
+]

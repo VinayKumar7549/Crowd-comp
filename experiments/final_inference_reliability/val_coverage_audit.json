@@ -1,0 +1,39 @@
+{
+  "val_videos": [
+    "V02",
+    "V13",
+    "V25",
+    "V26",
+    "V28"
+  ],
+  "totals": {
+    "total_entities": 1766,
+    "span_ge16": 774,
+    "legacy_classified": 684,
+    "step5_fixed_classified": 711,
+    "causal_classified": 735
+  },
+  "by_type": {
+    "crowd_cluster": {
+      "total": 425,
+      "span_ge16": 126,
+      "legacy_classified": 119,
+      "step5_fixed_classified": 122,
+      "causal_classified": 126
+    },
+    "isolated_person": {
+      "total": 567,
+      "span_ge16": 382,
+      "legacy_classified": 325,
+      "step5_fixed_classified": 333,
+      "causal_classified": 345
+    },
+    "small_group": {
+      "total": 774,
+      "span_ge16": 266,
+      "legacy_classified": 240,
+      "step5_fixed_classified": 256,
+      "causal_classified": 264
+    }
+  }
+}

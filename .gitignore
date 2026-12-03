@@ -1,95 +1,125 @@
 # =========================
-# Python
+# Python & Tooling Caches
 # =========================
 __pycache__/
 *.py[cod]
 *$py.class
 *.pyo
 *.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-# Virtual environment
+# =========================
+# Virtual Environments
+# =========================
 venv/
 .venv/
 env/
 ENV/
 
 # =========================
-# YOLO / Model Weights
+# Model Weights & Binary Tensors
 # =========================
 *.pt
 *.pth
 *.onnx
 *.engine
 *.weights
+yolov8*.pt
+*.npy
+*.npz
 
 # =========================
-# Datasets
+# Datasets, Extracted Patches & Media
 # =========================
 datasets/
-
-# =========================
-# Input videos
-# =========================
+entities/
+multimodal_dataset/
 videos/
+images/
+final_dataset/*.npy
+final_dataset/*.npz
+final_dataset/*.csv
+final_dataset/*.pt
 *.mp4
 *.avi
 *.mov
 *.mkv
 *.webm
+*.mat
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
 
 # =========================
-# Generated outputs
+# Experiment Artifacts, Demos & Large Manifests
 # =========================
 outputs/
-
-# Generated images/results
+inference_output/
 runs/
 results/
 predictions/
-
-# =========================
-# Generated plots / visualizations
-# =========================
+wandb/
 plots/
 *.png
 *.jpg
 *.jpeg
+experiments/**/demos/
+experiments/**/inference_smoke_test/
+experiments/**/stage1_pipeline/
+experiments/**/snapshots/
+experiments/**/expanded_eval_manifests/
+experiments/**/supervised_clips*.csv
+experiments/**/selected_train*_samples.csv
+experiments/**/val_window_predictions.csv
+experiments/**/*prediction_order.csv
+experiments/**/live_progress.txt
 
 # =========================
-# Jupyter
+# Backups, Archives & Temporary Scratch
+# =========================
+backups/
+project_archive/
+project_cleanup_audit/
+scratch/
+req10.txt
+
+# =========================
+# LaTeX Build Artifacts
+# =========================
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
+
+# =========================
+# Jupyter, IDE & OS Clutter
 # =========================
 .ipynb_checkpoints/
-
-# =========================
-# IDE
-# =========================
 .vscode/
 .idea/
-
-# =========================
-# OS
-# =========================
 .DS_Store
 Thumbs.db
 desktop.ini
 
 # =========================
-# Logs / temporary files
+# Logs, Temp & Secrets
 # =========================
-*.log
 *.tmp
 *.temp
-
-# =========================
-# Python tooling
-# =========================
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-
-# =========================
-# Environment / secrets
-# =========================
 .env
 .env.*
 !.env.example

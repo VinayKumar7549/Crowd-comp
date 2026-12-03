@@ -1,0 +1,143 @@
+{
+  "crowd_cluster": [
+    {
+      "clip_id": "V01-C000-S001_fps12p5_t4_step2_00001",
+      "entity_id": "V01-C000",
+      "observed_count": 4,
+      "patches_found": 4,
+      "numerical_norm_min": -0.8009289503097534,
+      "numerical_norm_max": 5.325895309448242,
+      "status": "PASS"
+    },
+    {
+      "clip_id": "V01-C000-S001_fps12p5_t4_step2_00003",
+      "entity_id": "V01-C000",
+      "observed_count": 4,
+      "patches_found": 4,
+      "numerical_norm_min": -6.026084899902344,
+      "numerical_norm_max": 5.325895309448242,
+      "status": "PASS"
+    },
+    {
+      "clip_id": "V01-C000-S001_fps12p5_t4_step2_00005",
+      "entity_id": "V01-C000",
+      "observed_count": 4,
+      "patches_found": 4,
+      "numerical_norm_min": -6.026084899902344,
+      "numerical_norm_max": 5.325895309448242,
+      "status": "PASS"
+    },
+    {
+      "clip_id": "V01-C000-S001_fps12p5_t4_step2_00007",
+      "entity_id": "V01-C000",
+      "observed_count": 4,
+      "patches_found": 4,
+      "numerical_norm_min": -6.026084899902344,
+      "numerical_norm_max": 5.325895309448242,
+      "status": "PASS"
+    },
+    {
+      "clip_id": "V01-C000-S001_fps12p5_t4_step2_00009",
+      "entity_id": "V01-C000",
+      "observed_count": 4,
+      "patches_found": 4,
+      "numerical_norm_min": -6.026084899902344,
+      "numerical_norm_max": 3.356721878051758,
+      "status": "PASS"
+    }
+  ],
+  "small_group": [
+    {
+      "clip_id": "V01-SG002-S001_fps12p5_t4_step2_00004",
+      "entity_id": "V01-SG002",
+      "observed_count": 4,
+      "patches_found": 4,
+      "numerical_norm_min": -3.5764901638031006,
+      "numerical_norm_max": 1.8956639766693115,
+      "status": "PASS"
+    },
+    {
+      "clip_id": "V01-SG002-S001_fps12p5_t4_step2_00006",
+      "entity_id": "V01-SG002",
+      "observed_count": 3,
+      "patches_found": 3,
+      "numerical_norm_min": -2.9753499031066895,
+      "numerical_norm_max": 1.8956639766693115,
+      "status": "PASS"
+    },
+    {
+      "clip_id": "V01-SG002-S001_fps12p5_t4_step2_00014",
+      "entity_id": "V01-SG002",
+      "observed_count": 3,
+      "patches_found": 3,
+      "numerical_norm_min": -2.031726360321045,
+      "numerical_norm_max": 3.29988169670105,
+      "status": "PASS"
+    },
+    {
+      "clip_id": "V01-SG002-S001_fps12p5_t4_step2_00016",
+      "entity_id": "V01-SG002",
+      "observed_count": 3,
+      "patches_found": 3,
+      "numerical_norm_min": -2.031726360321045,
+      "numerical_norm_max": 3.29988169670105,
+      "status": "PASS"
+    },
+    {
+      "clip_id": "V01-SG002-S001_fps12p5_t4_step2_00024",
+      "entity_id": "V01-SG002",
+      "observed_count": 3,
+      "patches_found": 3,
+      "numerical_norm_min": -3.7226052284240723,
+      "numerical_norm_max": 1.9615100622177124,
+      "status": "PASS"
+    }
+  ],
+  "isolated_person": [
+    {
+      "clip_id": "V01-P001-S001_fps12p5_t4_step2_00001",
+      "entity_id": "V01-P001",
+      "observed_count": 4,
+      "patches_found": 4,
+      "numerical_norm_min": -1.7831814289093018,
+      "numerical_norm_max": 1.6471610069274902,
+      "status": "PASS"
+    },
+    {
+      "clip_id": "V01-P001-S001_fps12p5_t4_step2_00003",
+      "entity_id": "V01-P001",
+      "observed_count": 4,
+      "patches_found": 4,
+      "numerical_norm_min": -1.7831814289093018,
+      "numerical_norm_max": 1.6471610069274902,
+      "status": "PASS"
+    },
+    {
+      "clip_id": "V01-P001-S001_fps12p5_t4_step2_00005",
+      "entity_id": "V01-P001",
+      "observed_count": 4,
+      "patches_found": 4,
+      "numerical_norm_min": -1.7831814289093018,
+      "numerical_norm_max": 1.4424456357955933,
+      "status": "PASS"
+    },
+    {
+      "clip_id": "V01-P001-S001_fps12p5_t4_step2_00007",
+      "entity_id": "V01-P001",
+      "observed_count": 4,
+      "patches_found": 4,
+      "numerical_norm_min": -1.1266090869903564,
+      "numerical_norm_max": 2.1353328227996826,
+      "status": "PASS"
+    },
+    {
+      "clip_id": "V01-P001-S001_fps12p5_t4_step2_00009",
+      "entity_id": "V01-P001",
+      "observed_count": 4,
+      "patches_found": 4,
+      "numerical_norm_min": -1.1266090869903564,
+      "numerical_norm_max": 2.1353328227996826,
+      "status": "PASS"
+    }
+  ]
+}

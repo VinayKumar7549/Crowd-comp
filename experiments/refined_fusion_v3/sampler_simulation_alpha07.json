@@ -1,0 +1,293 @@
+{
+  "alpha": 0.7,
+  "seed": 42,
+  "num_epochs_simulated": 8,
+  "pool_size": 7150,
+  "sampler_stats": {
+    "alpha": 0.7,
+    "seed": 42,
+    "pool_size": 7150,
+    "num_samples_drawn_per_epoch": 7150,
+    "class_counts_in_pool": {
+      "Neutral": 2700,
+      "Panic": 1607,
+      "Fight": 860,
+      "Congestion": 229,
+      "Abnormal": 1754
+    },
+    "computed_class_weights": {
+      "Neutral": 0.0039631943042297245,
+      "Panic": 0.005698871785984357,
+      "Fight": 0.00882777151767036,
+      "Congestion": 0.022290261443091822,
+      "Abnormal": 0.005360178935046246
+    },
+    "expected_class_probabilities": {
+      "Neutral": 0.25503898830064636,
+      "Panic": 0.2182741022792125,
+      "Fight": 0.180945165068756,
+      "Congestion": 0.12166007851254843,
+      "Abnormal": 0.22408166583883668
+    },
+    "expected_samples_per_epoch": {
+      "Neutral": 1823.5287663496215,
+      "Panic": 1560.6598312963695,
+      "Fight": 1293.7579302416054,
+      "Congestion": 869.8695613647212,
+      "Abnormal": 1602.1839107476824
+    }
+  },
+  "per_class_8epoch_summary": {
+    "Neutral": {
+      "pool_count": 2700,
+      "expected_draws_per_epoch": 1823.53,
+      "expected_pct_per_epoch": 25.5,
+      "mean_sampled_per_epoch": 1833.12,
+      "expected_reps_per_epoch": 0.68,
+      "actual_mean_reps_over_8ep": 5.43,
+      "actual_min_reps_over_8ep": 0,
+      "actual_max_reps_over_8ep": 14,
+      "visited_after_8ep": 2690,
+      "coverage_after_8ep_pct": 99.63
+    },
+    "Panic": {
+      "pool_count": 1607,
+      "expected_draws_per_epoch": 1560.66,
+      "expected_pct_per_epoch": 21.83,
+      "mean_sampled_per_epoch": 1564.75,
+      "expected_reps_per_epoch": 0.97,
+      "actual_mean_reps_over_8ep": 7.79,
+      "actual_min_reps_over_8ep": 0,
+      "actual_max_reps_over_8ep": 22,
+      "visited_after_8ep": 1606,
+      "coverage_after_8ep_pct": 99.94
+    },
+    "Fight": {
+      "pool_count": 860,
+      "expected_draws_per_epoch": 1293.76,
+      "expected_pct_per_epoch": 18.09,
+      "mean_sampled_per_epoch": 1273.88,
+      "expected_reps_per_epoch": 1.5,
+      "actual_mean_reps_over_8ep": 11.85,
+      "actual_min_reps_over_8ep": 4,
+      "actual_max_reps_over_8ep": 25,
+      "visited_after_8ep": 860,
+      "coverage_after_8ep_pct": 100.0
+    },
+    "Congestion": {
+      "pool_count": 229,
+      "expected_draws_per_epoch": 869.87,
+      "expected_pct_per_epoch": 12.17,
+      "mean_sampled_per_epoch": 870.38,
+      "expected_reps_per_epoch": 3.8,
+      "actual_mean_reps_over_8ep": 30.41,
+      "actual_min_reps_over_8ep": 18,
+      "actual_max_reps_over_8ep": 47,
+      "visited_after_8ep": 229,
+      "coverage_after_8ep_pct": 100.0
+    },
+    "Abnormal": {
+      "pool_count": 1754,
+      "expected_draws_per_epoch": 1602.18,
+      "expected_pct_per_epoch": 22.41,
+      "mean_sampled_per_epoch": 1607.88,
+      "expected_reps_per_epoch": 0.91,
+      "actual_mean_reps_over_8ep": 7.33,
+      "actual_min_reps_over_8ep": 1,
+      "actual_max_reps_over_8ep": 18,
+      "visited_after_8ep": 1754,
+      "coverage_after_8ep_pct": 100.0
+    }
+  },
+  "epoch_1_actual_counts": {
+    "epoch": 1,
+    "sampled_class_counts": {
+      "Neutral": 1830,
+      "Panic": 1591,
+      "Fight": 1284,
+      "Congestion": 877,
+      "Abnormal": 1568
+    },
+    "sampled_class_pct": {
+      "Neutral": 25.59,
+      "Panic": 22.25,
+      "Fight": 17.96,
+      "Congestion": 12.27,
+      "Abnormal": 21.93
+    },
+    "unique_clips_visited": 4238,
+    "unique_coverage_pct": 59.27,
+    "cumulative_unique_clips": 4238,
+    "cumulative_coverage_pct": 59.27
+  },
+  "all_epochs": [
+    {
+      "epoch": 1,
+      "sampled_class_counts": {
+        "Neutral": 1830,
+        "Panic": 1591,
+        "Fight": 1284,
+        "Congestion": 877,
+        "Abnormal": 1568
+      },
+      "sampled_class_pct": {
+        "Neutral": 25.59,
+        "Panic": 22.25,
+        "Fight": 17.96,
+        "Congestion": 12.27,
+        "Abnormal": 21.93
+      },
+      "unique_clips_visited": 4238,
+      "unique_coverage_pct": 59.27,
+      "cumulative_unique_clips": 4238,
+      "cumulative_coverage_pct": 59.27
+    },
+    {
+      "epoch": 2,
+      "sampled_class_counts": {
+        "Neutral": 1883,
+        "Panic": 1533,
+        "Fight": 1258,
+        "Congestion": 911,
+        "Abnormal": 1565
+      },
+      "sampled_class_pct": {
+        "Neutral": 26.34,
+        "Panic": 21.44,
+        "Fight": 17.59,
+        "Congestion": 12.74,
+        "Abnormal": 21.89
+      },
+      "unique_clips_visited": 4253,
+      "unique_coverage_pct": 59.48,
+      "cumulative_unique_clips": 5916,
+      "cumulative_coverage_pct": 82.74
+    },
+    {
+      "epoch": 3,
+      "sampled_class_counts": {
+        "Neutral": 1794,
+        "Panic": 1594,
+        "Fight": 1321,
+        "Congestion": 818,
+        "Abnormal": 1623
+      },
+      "sampled_class_pct": {
+        "Neutral": 25.09,
+        "Panic": 22.29,
+        "Fight": 18.48,
+        "Congestion": 11.44,
+        "Abnormal": 22.7
+      },
+      "unique_clips_visited": 4254,
+      "unique_coverage_pct": 59.5,
+      "cumulative_unique_clips": 6594,
+      "cumulative_coverage_pct": 92.22
+    },
+    {
+      "epoch": 4,
+      "sampled_class_counts": {
+        "Neutral": 1794,
+        "Panic": 1575,
+        "Fight": 1293,
+        "Congestion": 837,
+        "Abnormal": 1651
+      },
+      "sampled_class_pct": {
+        "Neutral": 25.09,
+        "Panic": 22.03,
+        "Fight": 18.08,
+        "Congestion": 11.71,
+        "Abnormal": 23.09
+      },
+      "unique_clips_visited": 4292,
+      "unique_coverage_pct": 60.03,
+      "cumulative_unique_clips": 6898,
+      "cumulative_coverage_pct": 96.48
+    },
+    {
+      "epoch": 5,
+      "sampled_class_counts": {
+        "Neutral": 1896,
+        "Panic": 1512,
+        "Fight": 1226,
+        "Congestion": 879,
+        "Abnormal": 1637
+      },
+      "sampled_class_pct": {
+        "Neutral": 26.52,
+        "Panic": 21.15,
+        "Fight": 17.15,
+        "Congestion": 12.29,
+        "Abnormal": 22.9
+      },
+      "unique_clips_visited": 4318,
+      "unique_coverage_pct": 60.39,
+      "cumulative_unique_clips": 7029,
+      "cumulative_coverage_pct": 98.31
+    },
+    {
+      "epoch": 6,
+      "sampled_class_counts": {
+        "Neutral": 1893,
+        "Panic": 1523,
+        "Fight": 1263,
+        "Congestion": 915,
+        "Abnormal": 1556
+      },
+      "sampled_class_pct": {
+        "Neutral": 26.48,
+        "Panic": 21.3,
+        "Fight": 17.66,
+        "Congestion": 12.8,
+        "Abnormal": 21.76
+      },
+      "unique_clips_visited": 4242,
+      "unique_coverage_pct": 59.33,
+      "cumulative_unique_clips": 7090,
+      "cumulative_coverage_pct": 99.16
+    },
+    {
+      "epoch": 7,
+      "sampled_class_counts": {
+        "Neutral": 1855,
+        "Panic": 1538,
+        "Fight": 1294,
+        "Congestion": 844,
+        "Abnormal": 1619
+      },
+      "sampled_class_pct": {
+        "Neutral": 25.94,
+        "Panic": 21.51,
+        "Fight": 18.1,
+        "Congestion": 11.8,
+        "Abnormal": 22.64
+      },
+      "unique_clips_visited": 4293,
+      "unique_coverage_pct": 60.04,
+      "cumulative_unique_clips": 7125,
+      "cumulative_coverage_pct": 99.65
+    },
+    {
+      "epoch": 8,
+      "sampled_class_counts": {
+        "Neutral": 1720,
+        "Panic": 1652,
+        "Fight": 1252,
+        "Congestion": 882,
+        "Abnormal": 1644
+      },
+      "sampled_class_pct": {
+        "Neutral": 24.06,
+        "Panic": 23.1,
+        "Fight": 17.51,
+        "Congestion": 12.34,
+        "Abnormal": 22.99
+      },
+      "unique_clips_visited": 4203,
+      "unique_coverage_pct": 58.78,
+      "cumulative_unique_clips": 7139,
+      "cumulative_coverage_pct": 99.85
+    }
+  ]
+}

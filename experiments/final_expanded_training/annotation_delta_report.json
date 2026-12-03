@@ -1,0 +1,311 @@
+{
+  "total_old_records": 16391,
+  "total_current_records": 16403,
+  "old_verified_records_count": 2837,
+  "current_verified_records_count": 3827,
+  "newly_verified_records_count": 1012,
+  "removed_verified_records_count": 22,
+  "modified_records_count": 10,
+  "modified_records": [
+    {
+      "key": [
+        "V01",
+        "V01-P1900",
+        "1340",
+        "1510"
+      ],
+      "old_label": "Obstacle",
+      "new_label": "Abnormal"
+    },
+    {
+      "key": [
+        "V01",
+        "V01-C079",
+        "877",
+        "897"
+      ],
+      "old_label": "Obstacle",
+      "new_label": "Abnormal"
+    },
+    {
+      "key": [
+        "V01",
+        "V01-SG291",
+        "1516",
+        "1536"
+      ],
+      "old_label": "Obstacle",
+      "new_label": "Panic"
+    },
+    {
+      "key": [
+        "V01",
+        "V01-P1496",
+        "1058",
+        "1182"
+      ],
+      "old_label": "Neutral",
+      "new_label": "Abnormal"
+    },
+    {
+      "key": [
+        "V01",
+        "V01-P1352",
+        "975",
+        "1223"
+      ],
+      "old_label": "Neutral",
+      "new_label": "Abnormal"
+    },
+    {
+      "key": [
+        "V01",
+        "V01-P1817",
+        "1516",
+        "1566"
+      ],
+      "old_label": "Obstacle",
+      "new_label": "Panic"
+    },
+    {
+      "key": [
+        "V01",
+        "V01-P2077",
+        "1526",
+        "1589"
+      ],
+      "old_label": "Obstacle",
+      "new_label": "Panic"
+    },
+    {
+      "key": [
+        "V01",
+        "V01-P1813",
+        "1288",
+        "1303"
+      ],
+      "old_label": "Obstacle",
+      "new_label": "Neutral"
+    },
+    {
+      "key": [
+        "V01",
+        "V01-P1494",
+        "1083",
+        "1449"
+      ],
+      "old_label": "Neutral",
+      "new_label": "Abnormal"
+    },
+    {
+      "key": [
+        "V01",
+        "V01-P1568",
+        "1516",
+        "1547"
+      ],
+      "old_label": "Neutral",
+      "new_label": "Panic"
+    }
+  ],
+  "new_by_partition": {
+    "train": 685,
+    "val": 133,
+    "test": 194
+  },
+  "new_unique_entities_by_partition": {
+    "train": 673,
+    "val": 133,
+    "test": 194
+  },
+  "new_by_label": {
+    "Abnormal": 50,
+    "Neutral": 701,
+    "Panic": 101,
+    "Unlabelled": 8,
+    "Congestion": 49,
+    "Fight": 103
+  },
+  "new_by_scene_hint": {
+    "Abnormal": 361,
+    "Panic": 135,
+    "Nothing": 8,
+    "Congestion": 175,
+    "Fight": 333
+  },
+  "new_by_type": {
+    "crowd_cluster": 203,
+    "isolated_person": 342,
+    "small_group": 467
+  },
+  "new_by_video": {
+    "V01": 22,
+    "V02": 54,
+    "V03": 55,
+    "V04": 1,
+    "V05": 13,
+    "V07": 21,
+    "V08": 22,
+    "V09": 12,
+    "V10": 118,
+    "V11": 60,
+    "V12": 49,
+    "V13": 12,
+    "V14": 45,
+    "V15": 65,
+    "V16": 67,
+    "V17": 59,
+    "V18": 25,
+    "V19": 31,
+    "V20": 32,
+    "V25": 24,
+    "V26": 33,
+    "V27": 40,
+    "V28": 10,
+    "V29": 25,
+    "V31": 117
+  },
+  "hard_neutral_in_abnormal_count": 697,
+  "hard_neutral_in_abnormal_samples": [
+    {
+      "video_id": "V01",
+      "entity_id": "V01-C129",
+      "start_frame": 1516,
+      "end_frame": 1522,
+      "matlab_scene_hint": "Panic"
+    },
+    {
+      "video_id": "V01",
+      "entity_id": "V01-P1568",
+      "start_frame": 1108,
+      "end_frame": 1259,
+      "matlab_scene_hint": "Abnormal"
+    },
+    {
+      "video_id": "V01",
+      "entity_id": "V01-P1849",
+      "start_frame": 1307,
+      "end_frame": 1515,
+      "matlab_scene_hint": "Abnormal"
+    },
+    {
+      "video_id": "V02",
+      "entity_id": "V02-C077",
+      "start_frame": 648,
+      "end_frame": 659,
+      "matlab_scene_hint": "Abnormal"
+    },
+    {
+      "video_id": "V02",
+      "entity_id": "V02-C085",
+      "start_frame": 706,
+      "end_frame": 715,
+      "matlab_scene_hint": "Abnormal"
+    },
+    {
+      "video_id": "V02",
+      "entity_id": "V02-C086",
+      "start_frame": 722,
+      "end_frame": 730,
+      "matlab_scene_hint": "Abnormal"
+    },
+    {
+      "video_id": "V02",
+      "entity_id": "V02-C096",
+      "start_frame": 830,
+      "end_frame": 862,
+      "matlab_scene_hint": "Abnormal"
+    },
+    {
+      "video_id": "V02",
+      "entity_id": "V02-C099",
+      "start_frame": 878,
+      "end_frame": 886,
+      "matlab_scene_hint": "Abnormal"
+    },
+    {
+      "video_id": "V02",
+      "entity_id": "V02-C100",
+      "start_frame": 888,
+      "end_frame": 900,
+      "matlab_scene_hint": "Abnormal"
+    },
+    {
+      "video_id": "V02",
+      "entity_id": "V02-C106",
+      "start_frame": 1055,
+      "end_frame": 1067,
+      "matlab_scene_hint": "Abnormal"
+    },
+    {
+      "video_id": "V02",
+      "entity_id": "V02-C108",
+      "start_frame": 1071,
+      "end_frame": 1083,
+      "matlab_scene_hint": "Abnormal"
+    },
+    {
+      "video_id": "V02",
+      "entity_id": "V02-C111",
+      "start_frame": 1171,
+      "end_frame": 1184,
+      "matlab_scene_hint": "Panic"
+    },
+    {
+      "video_id": "V02",
+      "entity_id": "V02-P3036",
+      "start_frame": 626,
+      "end_frame": 634,
+      "matlab_scene_hint": "Abnormal"
+    },
+    {
+      "video_id": "V02",
+      "entity_id": "V02-P3195",
+      "start_frame": 626,
+      "end_frame": 710,
+      "matlab_scene_hint": "Abnormal"
+    },
+    {
+      "video_id": "V02",
+      "entity_id": "V02-P3257",
+      "start_frame": 760,
+      "end_frame": 847,
+      "matlab_scene_hint": "Abnormal"
+    },
+    {
+      "video_id": "V02",
+      "entity_id": "V02-P3293",
+      "start_frame": 760,
+      "end_frame": 783,
+      "matlab_scene_hint": "Abnormal"
+    },
+    {
+      "video_id": "V02",
+      "entity_id": "V02-P3504",
+      "start_frame": 931,
+      "end_frame": 942,
+      "matlab_scene_hint": "Abnormal"
+    },
+    {
+      "video_id": "V02",
+      "entity_id": "V02-P3605",
+      "start_frame": 1030,
+      "end_frame": 1092,
+      "matlab_scene_hint": "Abnormal"
+    },
+    {
+      "video_id": "V02",
+      "entity_id": "V02-P3696",
+      "start_frame": 1094,
+      "end_frame": 1102,
+      "matlab_scene_hint": "Abnormal"
+    },
+    {
+      "video_id": "V02",
+      "entity_id": "V02-P3710",
+      "start_frame": 1105,
+      "end_frame": 1112,
+      "matlab_scene_hint": "Abnormal"
+    }
+  ]
+}

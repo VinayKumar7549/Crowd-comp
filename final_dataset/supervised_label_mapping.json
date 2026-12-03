@@ -1,0 +1,42 @@
+{
+  "dataset_version": "1.0",
+  "task": "crowd_multimodal_behaviour_recognition",
+  "num_supervised_classes": 5,
+  "supervised_classes": {
+    "Neutral": 0,
+    "Panic": 1,
+    "Fight": 2,
+    "Congestion": 3,
+    "Obstacle": 4
+  },
+  "id_to_class": {
+    "0": "Neutral",
+    "1": "Panic",
+    "2": "Fight",
+    "3": "Congestion",
+    "4": "Obstacle"
+  },
+  "non_supervised_classes": {
+    "Mixed": -1,
+    "Unknown": -1,
+    "Conflicting": -1,
+    "Unlabelled": -1,
+    "Unannotated": -1
+  },
+  "sequence_configuration_policy": {
+    "strategy": "Config_B_Masked_16",
+    "sequence_length": 16,
+    "max_missing_observations": 4,
+    "max_consecutive_missing": 2,
+    "missing_observation_mask_value": 0.0,
+    "observed_observation_mask_value": 1.0,
+    "requires_label_uniformity": true,
+    "disallow_split_crossing": true,
+    "disallow_conflicting_annotations": true
+  },
+  "archive_policy": {
+    "preserve_all_intervals": true,
+    "archive_valid_default": 1,
+    "missing_data_representation": "NaN/empty in CSV, zero-tensor with validity_mask=0 in DataLoader"
+  }
+}

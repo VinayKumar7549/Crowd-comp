@@ -1,0 +1,7 @@
+{
+  "refined_checkpoint_path": "models\\best_multimodal_refined_fusion_fps5_t4_step5.pt",
+  "refined_checkpoint_sha256": "1a570722c0587f31d5e444377e21a287926c30eade51d4a7177716963cc1201e",
+  "parent_checkpoint_sha256_verified": "40e7be7db319e9003ab8ab54a0428674225a1eacaeacff5e1af87544414ece76",
+  "best_epoch": 2,
+  "best_val_macro_f1": 0.36270696302615046
+}

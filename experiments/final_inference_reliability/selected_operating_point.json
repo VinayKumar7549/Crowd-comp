@@ -1,0 +1,44 @@
+{
+  "selected_policy_name": "Policy C + Temporal EMA (Calibrated tau=0.75, Gate top>=0.65 & margin>=0.20, Causal EMA alpha=0.4)",
+  "selection_scope": "Strictly Validation split (V02, V13, V25, V26, V28; N = 2,543 manual_verified clips)",
+  "checkpoint": "models/best_multimodal_balanced_fusion_fps5_t4_step5.pt",
+  "calibration": "experiments/balanced_fusion_v2/selected_calibration.json",
+  "inference_mode": "causal_reliable",
+  "parameters": {
+    "tau": 0.75,
+    "prior_name": "balanced_pool",
+    "ema_alpha": 0.4,
+    "ema_reset_gap_frames": 15,
+    "alert_min_top_score": 0.65,
+    "alert_min_margin": 0.20,
+    "neutral_min_score": 0.50,
+    "stale_prediction_max_frames": 10,
+    "window_size_T": 4,
+    "temporal_stride_frames": 5,
+    "min_span_frames": 16,
+    "min_observed_frames": 3,
+    "patch_padding_ratio": 0.10,
+    "patch_interpolation": "cv2.INTER_AREA"
+  },
+  "validation_metrics_N2543": {
+    "accuracy_pct": 69.13,
+    "macro_f1": 0.3879,
+    "binary_recall_pct": 29.73,
+    "binary_precision_pct": 50.13,
+    "neutral_fa_rate_pct": 10.28,
+    "neutral_false_alarms": 194,
+    "coverage_pct": 95.60,
+    "abstention_pct": 4.40,
+    "mean_onset_delay_frames": 12.72,
+    "mean_onset_delay_seconds": 0.509
+  },
+  "baseline_comparison_policy_b_val": {
+    "accuracy_pct": 68.78,
+    "macro_f1": 0.3861,
+    "binary_recall_pct": 38.11,
+    "binary_precision_pct": 46.38,
+    "neutral_fa_rate_pct": 15.32,
+    "neutral_false_alarms": 289,
+    "coverage_pct": 100.00
+  }
+}

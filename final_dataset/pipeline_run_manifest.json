@@ -1,0 +1,320 @@
+{
+  "manifest_version": "1.0",
+  "task": "crowd_multimodal_behaviour_recognition",
+  "created_utc": "2026-11-20T11:00:06.270650+00:00",
+  "total_videos": 31,
+  "total_entities_archived": 15687,
+  "total_review_queue_items": 14975,
+  "pipeline_runs": {
+    "V01": {
+      "video_id": "V01",
+      "source_path": "datasets\\Frame\\Frame\\1",
+      "processed_frames": 1678,
+      "processing_fps": 18.759919316623357,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 25492,
+      "unique_person_tracks": 382,
+      "persistent_clusters_count": 134
+    },
+    "V02": {
+      "video_id": "V02",
+      "source_path": "datasets\\Frame\\Frame\\2",
+      "processed_frames": 1319,
+      "processing_fps": 14.589174021009873,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 19421,
+      "unique_person_tracks": 273,
+      "persistent_clusters_count": 118
+    },
+    "V03": {
+      "video_id": "V03",
+      "source_path": "datasets\\Frame\\Frame\\3",
+      "processed_frames": 1049,
+      "processing_fps": 15.966662198605508,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 20273,
+      "unique_person_tracks": 250,
+      "persistent_clusters_count": 111
+    },
+    "V04": {
+      "video_id": "V04",
+      "source_path": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\datasets\\Frame\\Frame\\4",
+      "processed_frames": 1139,
+      "processing_fps": 16.05662220044941,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 19880,
+      "unique_person_tracks": 198,
+      "persistent_clusters_count": 91
+    },
+    "V05": {
+      "video_id": "V05",
+      "source_path": "datasets\\Frame\\Frame\\5",
+      "processed_frames": 1169,
+      "processing_fps": 17.619229038331504,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 18319,
+      "unique_person_tracks": 225,
+      "persistent_clusters_count": 100
+    },
+    "V06": {
+      "video_id": "V06",
+      "source_path": "datasets\\Frame\\Frame\\6",
+      "processed_frames": 1109,
+      "processing_fps": 20.71991253443526,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 18028,
+      "unique_person_tracks": 280,
+      "persistent_clusters_count": 109
+    },
+    "V07": {
+      "video_id": "V07",
+      "source_path": "datasets\\Frame\\Frame\\7",
+      "processed_frames": 1229,
+      "processing_fps": 16.672806625140158,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 14540,
+      "unique_person_tracks": 325,
+      "persistent_clusters_count": 64
+    },
+    "V08": {
+      "video_id": "V08",
+      "source_path": "datasets\\Frame\\Frame\\8",
+      "processed_frames": 959,
+      "processing_fps": 17.230763768634578,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 10937,
+      "unique_person_tracks": 84,
+      "persistent_clusters_count": 31
+    },
+    "V09": {
+      "video_id": "V09",
+      "source_path": "datasets\\Frame\\Frame\\9",
+      "processed_frames": 1109,
+      "processing_fps": 16.203345290387695,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 11033,
+      "unique_person_tracks": 93,
+      "persistent_clusters_count": 33
+    },
+    "V10": {
+      "video_id": "V10",
+      "source_path": "datasets\\Frame\\Frame\\10",
+      "processed_frames": 2638,
+      "processing_fps": 19.87421583747021,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 50717,
+      "unique_person_tracks": 613,
+      "persistent_clusters_count": 269
+    },
+    "V11": {
+      "video_id": "V11",
+      "source_path": "datasets/Frame/Frame/11",
+      "processed_frames": 2458,
+      "processing_fps": 21.146781479351375,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 37433,
+      "unique_person_tracks": 480,
+      "persistent_clusters_count": 176
+    },
+    "V12": {
+      "video_id": "V12",
+      "source_path": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\datasets\\Frame\\Frame\\12",
+      "processed_frames": 930,
+      "processing_fps": 16.42255202365048,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 12805,
+      "unique_person_tracks": 188,
+      "persistent_clusters_count": 64
+    },
+    "V13": {
+      "video_id": "V13",
+      "source_path": "datasets/Frame/Frame/13",
+      "processed_frames": 630,
+      "processing_fps": 14.387532453819933,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 9317,
+      "unique_person_tracks": 123,
+      "persistent_clusters_count": 44
+    },
+    "V14": {
+      "video_id": "V14",
+      "source_path": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\datasets\\Frame\\Frame\\14",
+      "processed_frames": 810,
+      "processing_fps": 16.507068891545202,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 12648,
+      "unique_person_tracks": 149,
+      "persistent_clusters_count": 53
+    },
+    "V15": {
+      "video_id": "V15",
+      "source_path": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\datasets\\Frame\\Frame\\15",
+      "processed_frames": 1350,
+      "processing_fps": 19.289339890554498,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 27006,
+      "unique_person_tracks": 280,
+      "persistent_clusters_count": 114
+    },
+    "V16": {
+      "video_id": "V16",
+      "source_path": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\datasets\\Frame\\Frame\\16",
+      "processed_frames": 1650,
+      "processing_fps": 20.209372272209173,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 32160,
+      "unique_person_tracks": 301,
+      "persistent_clusters_count": 144
+    },
+    "V17": {
+      "video_id": "V17",
+      "source_path": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\datasets\\Frame\\Frame\\17",
+      "processed_frames": 1590,
+      "processing_fps": 16.190020178510412,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 23249,
+      "unique_person_tracks": 294,
+      "persistent_clusters_count": 126
+    },
+    "V18": {
+      "video_id": "V18",
+      "source_path": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\datasets\\Frame\\Frame\\18",
+      "processed_frames": 900,
+      "processing_fps": 22.100397629032106,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 10291,
+      "unique_person_tracks": 114,
+      "persistent_clusters_count": 44
+    },
+    "V19": {
+      "video_id": "V19",
+      "source_path": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\datasets\\Frame\\Frame\\19",
+      "processed_frames": 1680,
+      "processing_fps": 24.206551060323317,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 31159,
+      "unique_person_tracks": 294,
+      "persistent_clusters_count": 142
+    },
+    "V20": {
+      "video_id": "V20",
+      "source_path": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\datasets\\Frame\\Frame\\20",
+      "processed_frames": 1828,
+      "processing_fps": 26.110706980025483,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 36585,
+      "unique_person_tracks": 344,
+      "persistent_clusters_count": 157
+    },
+    "V21": {
+      "video_id": "V21",
+      "source_path": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\datasets\\Frame\\Frame\\21",
+      "processed_frames": 1500,
+      "processing_fps": 21.15067908324708,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 25059,
+      "unique_person_tracks": 236,
+      "persistent_clusters_count": 84
+    },
+    "V22": {
+      "video_id": "V22",
+      "source_path": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\datasets\\Frame\\Frame\\22",
+      "processed_frames": 1560,
+      "processing_fps": 22.708538940414126,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 33892,
+      "unique_person_tracks": 367,
+      "persistent_clusters_count": 201
+    },
+    "V23": {
+      "video_id": "V23",
+      "source_path": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\datasets\\Frame\\Frame\\23",
+      "processed_frames": 1440,
+      "processing_fps": 24.149764034710465,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 28800,
+      "unique_person_tracks": 271,
+      "persistent_clusters_count": 121
+    },
+    "V24": {
+      "video_id": "V24",
+      "source_path": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\datasets\\Frame\\Frame\\24",
+      "processed_frames": 1260,
+      "processing_fps": 25.643619210160466,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 25659,
+      "unique_person_tracks": 317,
+      "persistent_clusters_count": 146
+    },
+    "V25": {
+      "video_id": "V25",
+      "source_path": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\datasets\\Frame\\Frame\\25",
+      "processed_frames": 1260,
+      "processing_fps": 26.47514869662762,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 18148,
+      "unique_person_tracks": 138,
+      "persistent_clusters_count": 67
+    },
+    "V26": {
+      "video_id": "V26",
+      "source_path": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\datasets\\Frame\\Frame\\26",
+      "processed_frames": 1620,
+      "processing_fps": 19.17397201825291,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 21587,
+      "unique_person_tracks": 226,
+      "persistent_clusters_count": 95
+    },
+    "V27": {
+      "video_id": "V27",
+      "source_path": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\datasets\\Frame\\Frame\\27",
+      "processed_frames": 1710,
+      "processing_fps": 23.16001954593501,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 28828,
+      "unique_person_tracks": 249,
+      "persistent_clusters_count": 104
+    },
+    "V28": {
+      "video_id": "V28",
+      "source_path": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\datasets\\Frame\\Frame\\28",
+      "processed_frames": 1049,
+      "processing_fps": 26.403110030884886,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 20658,
+      "unique_person_tracks": 222,
+      "persistent_clusters_count": 101
+    },
+    "V29": {
+      "video_id": "V29",
+      "source_path": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\datasets\\Frame\\Frame\\29",
+      "processed_frames": 1350,
+      "processing_fps": 28.475855550839174,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 25926,
+      "unique_person_tracks": 235,
+      "persistent_clusters_count": 81
+    },
+    "V30": {
+      "video_id": "V30",
+      "source_path": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\datasets\\Frame\\Frame\\30",
+      "processed_frames": 2938,
+      "processing_fps": 25.36611519089949,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 55083,
+      "unique_person_tracks": 681,
+      "persistent_clusters_count": 291
+    },
+    "V31": {
+      "video_id": "V31",
+      "source_path": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\datasets\\Frame\\Frame\\31",
+      "processed_frames": 1200,
+      "processing_fps": 20.278591242876587,
+      "device": "GPU (NVIDIA GeForce GTX 1650)",
+      "total_person_detections": 21505,
+      "unique_person_tracks": 275,
+      "persistent_clusters_count": 109
+    }
+  }
+}

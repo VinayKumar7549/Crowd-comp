@@ -1,0 +1,21 @@
+{
+  "test_videos": [
+    "V03",
+    "V12",
+    "V18",
+    "V27",
+    "V29"
+  ],
+  "test_clips_evaluated": 2502,
+  "provenance_standard": "100% human-verified manual annotations only",
+  "evaluation_type": "post_baseline_exploratory_followup",
+  "selected_tau": 0.75,
+  "selected_prior_name": "balanced_pool",
+  "selected_prior_vector": [
+    0.3776223659515381,
+    0.22475524246692657,
+    0.1202797219157219,
+    0.032027970999479294,
+    0.24531468749046326
+  ]
+}

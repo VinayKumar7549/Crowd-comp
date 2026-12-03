@@ -1,0 +1,1198 @@
+{
+  "val_V13_neutral_fight": {
+    "run_dir": "experiments\\final_inference_reliability\\demos\\val_V13_neutral_fight\\run_20261125_012641",
+    "annotated_video": "experiments\\final_inference_reliability\\demos\\val_V13_neutral_fight\\run_20261125_012641\\annotated_behaviour_video.mp4",
+    "total_frames_processed": 351,
+    "fps_throughput": 6.04,
+    "total_canonical_entities": 118,
+    "total_valid_windows": 1557,
+    "detected_entity_summary": {
+      "insufficient_evidence": 69,
+      "Neutral": 43,
+      "Abnormal": 2,
+      "Fight": 4
+    },
+    "frame_instance_distribution": {
+      "observing": 993,
+      "Neutral": 1232,
+      "Uncertain": 102,
+      "Abnormal": 156,
+      "insufficient_evidence": 267,
+      "Fight": 96,
+      "Congestion": 2,
+      "Panic": 12
+    },
+    "raw_window_decisions": {
+      "Fight": 128,
+      "Neutral": 1180,
+      "Abnormal": 221,
+      "Congestion": 9,
+      "Panic": 19
+    },
+    "gated_window_decisions": {
+      "Uncertain": 100,
+      "Neutral": 1200,
+      "Fight": 94,
+      "Abnormal": 149,
+      "Congestion": 2,
+      "Panic": 12
+    },
+    "entities_with_dynamic_transitions_count": 53,
+    "sample_dynamic_transitions": {
+      "V_INF-P001": [
+        "observing",
+        "insufficient_evidence",
+        "Abnormal",
+        "Neutral"
+      ],
+      "V_INF-P002": [
+        "observing",
+        "Neutral"
+      ],
+      "V_INF-P003": [
+        "observing",
+        "Uncertain",
+        "Abnormal",
+        "Uncertain",
+        "Neutral",
+        "Uncertain",
+        "Congestion",
+        "Neutral",
+        "Uncertain",
+        "Congestion",
+        "Neutral"
+      ],
+      "V_INF-P004": [
+        "observing",
+        "Abnormal",
+        "Uncertain",
+        "Abnormal",
+        "Uncertain",
+        "Abnormal",
+        "insufficient_evidence",
+        "Neutral",
+        "Uncertain",
+        "Neutral",
+        "Uncertain",
+        "Fight",
+        "Uncertain",
+        "Fight",
+        "Uncertain",
+        "Neutral",
+        "Uncertain",
+        "Neutral",
+        "Uncertain",
+        "Abnormal",
+        "Uncertain",
+        "Abnormal",
+        "Uncertain",
+        "Abnormal",
+        "Neutral",
+        "Uncertain",
+        "Abnormal",
+        "Uncertain",
+        "Abnormal",
+        "Uncertain",
+        "Abnormal",
+        "insufficient_evidence",
+        "Neutral"
+      ],
+      "V_INF-P007": [
+        "observing",
+        "Neutral",
+        "Abnormal",
+        "insufficient_evidence",
+        "Neutral",
+        "insufficient_evidence",
+        "Neutral"
+      ],
+      "V_INF-P008": [
+        "observing",
+        "insufficient_evidence",
+        "Neutral",
+        "insufficient_evidence",
+        "Neutral",
+        "insufficient_evidence"
+      ],
+      "V_INF-P010": [
+        "observing",
+        "Neutral",
+        "Abnormal",
+        "insufficient_evidence"
+      ],
+      "V_INF-P018": [
+        "observing",
+        "Neutral",
+        "insufficient_evidence",
+        "Neutral"
+      ],
+      "V_INF-SG001": [
+        "observing",
+        "Neutral"
+      ],
+      "V_INF-C001": [
+        "observing",
+        "Uncertain",
+        "Neutral",
+        "Uncertain",
+        "Fight",
+        "Uncertain",
+        "Neutral",
+        "Uncertain",
+        "Fight",
+        "Uncertain",
+        "Fight",
+        "insufficient_evidence",
+        "Neutral"
+      ]
+    },
+    "entities_with_alerts_or_uncertain": {
+      "Fight": [
+        [
+          "V_INF-C001",
+          5,
+          46
+        ],
+        [
+          "V_INF-C004",
+          1,
+          7
+        ],
+        [
+          "V_INF-C010",
+          13,
+          48
+        ],
+        [
+          "V_INF-P004",
+          17,
+          142
+        ],
+        [
+          "V_INF-P051",
+          1,
+          2
+        ],
+        [
+          "V_INF-P119",
+          38,
+          50
+        ],
+        [
+          "V_INF-P167",
+          1,
+          73
+        ],
+        [
+          "V_INF-P186",
+          15,
+          19
+        ],
+        [
+          "V_INF-SG007",
+          3,
+          3
+        ]
+      ],
+      "Uncertain": [
+        [
+          "V_INF-C001",
+          6,
+          46
+        ],
+        [
+          "V_INF-C002",
+          14,
+          99
+        ],
+        [
+          "V_INF-C004",
+          4,
+          7
+        ],
+        [
+          "V_INF-C010",
+          4,
+          48
+        ],
+        [
+          "V_INF-C016",
+          1,
+          50
+        ],
+        [
+          "V_INF-P003",
+          5,
+          84
+        ],
+        [
+          "V_INF-P004",
+          26,
+          142
+        ],
+        [
+          "V_INF-P051",
+          1,
+          2
+        ],
+        [
+          "V_INF-P085",
+          2,
+          81
+        ],
+        [
+          "V_INF-P119",
+          5,
+          50
+        ],
+        [
+          "V_INF-P121",
+          9,
+          131
+        ],
+        [
+          "V_INF-P133",
+          11,
+          64
+        ],
+        [
+          "V_INF-P167",
+          6,
+          73
+        ],
+        [
+          "V_INF-P186",
+          4,
+          19
+        ],
+        [
+          "V_INF-P219",
+          1,
+          4
+        ],
+        [
+          "V_INF-SG016",
+          1,
+          27
+        ]
+      ],
+      "Abnormal": [
+        [
+          "V_INF-C002",
+          9,
+          99
+        ],
+        [
+          "V_INF-C004",
+          1,
+          7
+        ],
+        [
+          "V_INF-P001",
+          1,
+          2
+        ],
+        [
+          "V_INF-P003",
+          28,
+          84
+        ],
+        [
+          "V_INF-P004",
+          48,
+          142
+        ],
+        [
+          "V_INF-P007",
+          1,
+          14
+        ],
+        [
+          "V_INF-P010",
+          1,
+          3
+        ],
+        [
+          "V_INF-P119",
+          7,
+          50
+        ],
+        [
+          "V_INF-P121",
+          49,
+          131
+        ],
+        [
+          "V_INF-P133",
+          4,
+          64
+        ]
+      ],
+      "Congestion": [
+        [
+          "V_INF-P003",
+          2,
+          84
+        ]
+      ],
+      "Panic": [
+        [
+          "V_INF-P085",
+          12,
+          81
+        ]
+      ]
+    }
+  },
+  "val_V02_abnormal_panic": {
+    "run_dir": "experiments\\final_inference_reliability\\demos\\val_V02_abnormal_panic\\run_20261125_012751",
+    "annotated_video": "experiments\\final_inference_reliability\\demos\\val_V02_abnormal_panic\\run_20261125_012751\\annotated_behaviour_video.mp4",
+    "total_frames_processed": 421,
+    "fps_throughput": 6.57,
+    "total_canonical_entities": 155,
+    "total_valid_windows": 1847,
+    "detected_entity_summary": {
+      "Neutral": 45,
+      "insufficient_evidence": 86,
+      "Abnormal": 9,
+      "Panic": 15
+    },
+    "frame_instance_distribution": {
+      "observing": 1241,
+      "Neutral": 983,
+      "insufficient_evidence": 363,
+      "Abnormal": 384,
+      "Fight": 7,
+      "Uncertain": 190,
+      "Panic": 407
+    },
+    "raw_window_decisions": {
+      "Neutral": 917,
+      "Abnormal": 476,
+      "Fight": 20,
+      "Panic": 432,
+      "Congestion": 2
+    },
+    "gated_window_decisions": {
+      "Neutral": 922,
+      "Uncertain": 176,
+      "Abnormal": 363,
+      "Panic": 382,
+      "Fight": 4
+    },
+    "entities_with_dynamic_transitions_count": 73,
+    "sample_dynamic_transitions": {
+      "V_INF-C000": [
+        "observing",
+        "Neutral"
+      ],
+      "V_INF-P004": [
+        "observing",
+        "insufficient_evidence",
+        "Neutral",
+        "Uncertain",
+        "Neutral",
+        "insufficient_evidence"
+      ],
+      "V_INF-P005": [
+        "observing",
+        "insufficient_evidence",
+        "Abnormal",
+        "insufficient_evidence",
+        "Abnormal",
+        "insufficient_evidence",
+        "Abnormal",
+        "Uncertain"
+      ],
+      "V_INF-P008": [
+        "observing",
+        "insufficient_evidence",
+        "Abnormal",
+        "Uncertain",
+        "Neutral",
+        "Uncertain",
+        "Neutral",
+        "Uncertain",
+        "Neutral",
+        "Uncertain",
+        "Neutral",
+        "Uncertain",
+        "Neutral",
+        "Uncertain",
+        "Neutral",
+        "Uncertain",
+        "Neutral",
+        "Uncertain",
+        "Abnormal",
+        "insufficient_evidence"
+      ],
+      "V_INF-P019": [
+        "observing",
+        "insufficient_evidence"
+      ],
+      "V_INF-SG000": [
+        "observing",
+        "Neutral"
+      ],
+      "V_INF-C003": [
+        "observing",
+        "Neutral"
+      ],
+      "V_INF-P025": [
+        "observing",
+        "Neutral",
+        "Uncertain",
+        "Abnormal",
+        "Uncertain",
+        "Abnormal",
+        "Uncertain",
+        "Neutral",
+        "Uncertain",
+        "Neutral",
+        "Abnormal"
+      ],
+      "V_INF-SG003": [
+        "observing",
+        "insufficient_evidence",
+        "Neutral"
+      ],
+      "V_INF-P020": [
+        "observing",
+        "insufficient_evidence",
+        "Neutral",
+        "Abnormal"
+      ]
+    },
+    "entities_with_alerts_or_uncertain": {
+      "Uncertain": [
+        [
+          "V_INF-C014",
+          1,
+          90
+        ],
+        [
+          "V_INF-C018",
+          2,
+          23
+        ],
+        [
+          "V_INF-P003",
+          14,
+          25
+        ],
+        [
+          "V_INF-P004",
+          1,
+          31
+        ],
+        [
+          "V_INF-P005",
+          1,
+          71
+        ],
+        [
+          "V_INF-P006",
+          7,
+          121
+        ],
+        [
+          "V_INF-P008",
+          18,
+          47
+        ],
+        [
+          "V_INF-P010",
+          7,
+          135
+        ],
+        [
+          "V_INF-P012",
+          10,
+          37
+        ],
+        [
+          "V_INF-P013",
+          10,
+          43
+        ],
+        [
+          "V_INF-P021",
+          6,
+          41
+        ],
+        [
+          "V_INF-P025",
+          15,
+          77
+        ],
+        [
+          "V_INF-P050",
+          1,
+          61
+        ],
+        [
+          "V_INF-P051",
+          20,
+          33
+        ],
+        [
+          "V_INF-P104",
+          1,
+          5
+        ],
+        [
+          "V_INF-P126",
+          2,
+          10
+        ],
+        [
+          "V_INF-P165",
+          3,
+          11
+        ],
+        [
+          "V_INF-P201",
+          3,
+          43
+        ],
+        [
+          "V_INF-P205",
+          2,
+          5
+        ],
+        [
+          "V_INF-P221",
+          2,
+          31
+        ],
+        [
+          "V_INF-P233",
+          29,
+          85
+        ],
+        [
+          "V_INF-P268",
+          2,
+          42
+        ],
+        [
+          "V_INF-P315",
+          2,
+          47
+        ],
+        [
+          "V_INF-P321",
+          3,
+          48
+        ],
+        [
+          "V_INF-P327",
+          4,
+          63
+        ],
+        [
+          "V_INF-P365",
+          1,
+          12
+        ],
+        [
+          "V_INF-SG009",
+          1,
+          42
+        ],
+        [
+          "V_INF-SG023",
+          4,
+          46
+        ],
+        [
+          "V_INF-SG039",
+          2,
+          19
+        ],
+        [
+          "V_INF-SG046",
+          1,
+          17
+        ],
+        [
+          "V_INF-SG051",
+          1,
+          3
+        ]
+      ],
+      "Panic": [
+        [
+          "V_INF-P003",
+          2,
+          25
+        ],
+        [
+          "V_INF-P010",
+          46,
+          135
+        ],
+        [
+          "V_INF-P021",
+          1,
+          41
+        ],
+        [
+          "V_INF-P051",
+          2,
+          33
+        ],
+        [
+          "V_INF-P189",
+          14,
+          14
+        ],
+        [
+          "V_INF-P201",
+          9,
+          43
+        ],
+        [
+          "V_INF-P233",
+          52,
+          85
+        ],
+        [
+          "V_INF-P315",
+          19,
+          47
+        ],
+        [
+          "V_INF-P316",
+          41,
+          41
+        ],
+        [
+          "V_INF-P321",
+          25,
+          48
+        ],
+        [
+          "V_INF-P327",
+          50,
+          63
+        ],
+        [
+          "V_INF-P356",
+          2,
+          2
+        ],
+        [
+          "V_INF-P363",
+          34,
+          34
+        ],
+        [
+          "V_INF-P365",
+          6,
+          12
+        ],
+        [
+          "V_INF-P389",
+          25,
+          25
+        ],
+        [
+          "V_INF-P440",
+          30,
+          30
+        ],
+        [
+          "V_INF-P461",
+          2,
+          2
+        ],
+        [
+          "V_INF-SG036",
+          5,
+          5
+        ],
+        [
+          "V_INF-SG046",
+          12,
+          17
+        ],
+        [
+          "V_INF-SG047",
+          5,
+          5
+        ]
+      ],
+      "Abnormal": [
+        [
+          "V_INF-P003",
+          9,
+          25
+        ],
+        [
+          "V_INF-P005",
+          70,
+          71
+        ],
+        [
+          "V_INF-P006",
+          8,
+          121
+        ],
+        [
+          "V_INF-P008",
+          13,
+          47
+        ],
+        [
+          "V_INF-P010",
+          60,
+          135
+        ],
+        [
+          "V_INF-P012",
+          11,
+          37
+        ],
+        [
+          "V_INF-P013",
+          16,
+          43
+        ],
+        [
+          "V_INF-P020",
+          1,
+          3
+        ],
+        [
+          "V_INF-P021",
+          5,
+          41
+        ],
+        [
+          "V_INF-P025",
+          30,
+          77
+        ],
+        [
+          "V_INF-P040",
+          5,
+          5
+        ],
+        [
+          "V_INF-P050",
+          3,
+          61
+        ],
+        [
+          "V_INF-P051",
+          5,
+          33
+        ],
+        [
+          "V_INF-P104",
+          4,
+          5
+        ],
+        [
+          "V_INF-P147",
+          32,
+          32
+        ],
+        [
+          "V_INF-P165",
+          6,
+          11
+        ],
+        [
+          "V_INF-P201",
+          1,
+          43
+        ],
+        [
+          "V_INF-P205",
+          1,
+          5
+        ],
+        [
+          "V_INF-P221",
+          28,
+          31
+        ],
+        [
+          "V_INF-P233",
+          2,
+          85
+        ],
+        [
+          "V_INF-P268",
+          4,
+          42
+        ],
+        [
+          "V_INF-P315",
+          18,
+          47
+        ],
+        [
+          "V_INF-P321",
+          9,
+          48
+        ],
+        [
+          "V_INF-P327",
+          9,
+          63
+        ],
+        [
+          "V_INF-P365",
+          2,
+          12
+        ],
+        [
+          "V_INF-SG039",
+          11,
+          19
+        ]
+      ],
+      "Fight": [
+        [
+          "V_INF-P012",
+          4,
+          37
+        ]
+      ]
+    }
+  },
+  "val_V26_neutral_congestion": {
+    "run_dir": "experiments\\final_inference_reliability\\demos\\val_V26_neutral_congestion\\run_20261125_012907",
+    "annotated_video": "experiments\\final_inference_reliability\\demos\\val_V26_neutral_congestion\\run_20261125_012907\\annotated_behaviour_video.mp4",
+    "total_frames_processed": 451,
+    "fps_throughput": 5.43,
+    "total_canonical_entities": 167,
+    "total_valid_windows": 2751,
+    "detected_entity_summary": {
+      "insufficient_evidence": 108,
+      "Neutral": 57,
+      "Abnormal": 1,
+      "Fight": 1
+    },
+    "frame_instance_distribution": {
+      "observing": 1134,
+      "insufficient_evidence": 347,
+      "Neutral": 2713,
+      "Fight": 32,
+      "Uncertain": 83,
+      "Abnormal": 16,
+      "Congestion": 11
+    },
+    "raw_window_decisions": {
+      "Neutral": 2598,
+      "Fight": 69,
+      "Abnormal": 47,
+      "Panic": 10,
+      "Congestion": 27
+    },
+    "gated_window_decisions": {
+      "Neutral": 2627,
+      "Uncertain": 72,
+      "Fight": 30,
+      "Abnormal": 15,
+      "Congestion": 7
+    },
+    "entities_with_dynamic_transitions_count": 64,
+    "sample_dynamic_transitions": {
+      "V_INF-C001": [
+        "observing",
+        "Neutral"
+      ],
+      "V_INF-P001": [
+        "observing",
+        "insufficient_evidence",
+        "Neutral",
+        "insufficient_evidence",
+        "Fight",
+        "insufficient_evidence",
+        "Neutral",
+        "insufficient_evidence",
+        "Neutral"
+      ],
+      "V_INF-P002": [
+        "observing",
+        "Neutral"
+      ],
+      "V_INF-P003": [
+        "observing",
+        "insufficient_evidence",
+        "Abnormal",
+        "insufficient_evidence",
+        "Neutral",
+        "insufficient_evidence"
+      ],
+      "V_INF-SG000": [
+        "observing",
+        "Neutral"
+      ],
+      "V_INF-SG001": [
+        "observing",
+        "Neutral"
+      ],
+      "V_INF-P005": [
+        "observing",
+        "insufficient_evidence",
+        "Neutral",
+        "insufficient_evidence",
+        "Neutral"
+      ],
+      "V_INF-P007": [
+        "observing",
+        "insufficient_evidence",
+        "Neutral"
+      ],
+      "V_INF-P008": [
+        "observing",
+        "Neutral"
+      ],
+      "V_INF-SG006": [
+        "observing",
+        "Neutral"
+      ]
+    },
+    "entities_with_alerts_or_uncertain": {
+      "Fight": [
+        [
+          "V_INF-C007",
+          5,
+          46
+        ],
+        [
+          "V_INF-P001",
+          17,
+          224
+        ],
+        [
+          "V_INF-P418",
+          5,
+          71
+        ],
+        [
+          "V_INF-SG019",
+          3,
+          3
+        ]
+      ],
+      "Uncertain": [
+        [
+          "V_INF-C007",
+          6,
+          46
+        ],
+        [
+          "V_INF-P069",
+          10,
+          66
+        ],
+        [
+          "V_INF-P075",
+          1,
+          108
+        ],
+        [
+          "V_INF-P130",
+          8,
+          142
+        ],
+        [
+          "V_INF-P381",
+          7,
+          112
+        ],
+        [
+          "V_INF-P418",
+          40,
+          71
+        ]
+      ],
+      "Abnormal": [
+        [
+          "V_INF-P003",
+          2,
+          203
+        ],
+        [
+          "V_INF-P069",
+          1,
+          66
+        ],
+        [
+          "V_INF-P130",
+          3,
+          142
+        ],
+        [
+          "V_INF-P381",
+          2,
+          112
+        ],
+        [
+          "V_INF-P418",
+          4,
+          71
+        ],
+        [
+          "V_INF-P517",
+          3,
+          3
+        ]
+      ],
+      "Congestion": [
+        [
+          "V_INF-P381",
+          2,
+          112
+        ],
+        [
+          "V_INF-P418",
+          5,
+          71
+        ]
+      ]
+    }
+  },
+  "v03_improved_after": {
+    "run_dir": "experiments\\final_inference_reliability\\demos\\v03_improved_after\\run_20261125_013041",
+    "annotated_video": "experiments\\final_inference_reliability\\demos\\v03_improved_after\\run_20261125_013041\\annotated_behaviour_video.mp4",
+    "total_frames_processed": 60,
+    "fps_throughput": 5.18,
+    "total_canonical_entities": 32,
+    "total_valid_windows": 257,
+    "detected_entity_summary": {
+      "Abnormal": 3,
+      "Neutral": 9,
+      "insufficient_evidence": 20
+    },
+    "frame_instance_distribution": {
+      "observing": 267,
+      "Abnormal": 62,
+      "Neutral": 189,
+      "Fight": 16,
+      "Uncertain": 10,
+      "insufficient_evidence": 8
+    },
+    "raw_window_decisions": {
+      "Abnormal": 57,
+      "Panic": 4,
+      "Neutral": 175,
+      "Fight": 21
+    },
+    "gated_window_decisions": {
+      "Abnormal": 58,
+      "Uncertain": 10,
+      "Neutral": 173,
+      "Fight": 16
+    },
+    "entities_with_dynamic_transitions_count": 12,
+    "sample_dynamic_transitions": {
+      "V_INF-C000": [
+        "observing",
+        "Abnormal",
+        "Uncertain",
+        "Abnormal",
+        "Uncertain",
+        "Neutral"
+      ],
+      "V_INF-C001": [
+        "observing",
+        "Neutral",
+        "Fight",
+        "Uncertain",
+        "Fight",
+        "Uncertain",
+        "Neutral",
+        "Uncertain",
+        "Neutral"
+      ],
+      "V_INF-P001": [
+        "observing",
+        "Neutral"
+      ],
+      "V_INF-P005": [
+        "observing",
+        "insufficient_evidence",
+        "Abnormal"
+      ],
+      "V_INF-P019": [
+        "observing",
+        "Neutral"
+      ],
+      "V_INF-SG003": [
+        "observing",
+        "Neutral"
+      ],
+      "V_INF-P007": [
+        "observing",
+        "Neutral"
+      ],
+      "V_INF-SG004": [
+        "observing",
+        "Neutral"
+      ],
+      "V_INF-P002": [
+        "observing",
+        "Uncertain",
+        "Abnormal",
+        "Uncertain",
+        "Abnormal",
+        "Neutral"
+      ],
+      "V_INF-SG005": [
+        "observing",
+        "insufficient_evidence",
+        "Neutral"
+      ]
+    },
+    "entities_with_alerts_or_uncertain": {
+      "Abnormal": [
+        [
+          "V_INF-C000",
+          34,
+          45
+        ],
+        [
+          "V_INF-P002",
+          15,
+          18
+        ],
+        [
+          "V_INF-P005",
+          9,
+          9
+        ]
+      ],
+      "Uncertain": [
+        [
+          "V_INF-C000",
+          4,
+          45
+        ],
+        [
+          "V_INF-C001",
+          4,
+          44
+        ],
+        [
+          "V_INF-P002",
+          2,
+          18
+        ]
+      ],
+      "Fight": [
+        [
+          "V_INF-C001",
+          16,
+          44
+        ]
+      ]
+    }
+  }
+}

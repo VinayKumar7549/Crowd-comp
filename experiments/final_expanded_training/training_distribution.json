@@ -1,0 +1,126 @@
+{
+  "train_total_valid_clips": 124664,
+  "train_distribution": {
+    "Neutral": {
+      "valid_clips": 110948,
+      "unique_entities": 5512,
+      "unique_intervals": 5604,
+      "source_videos": [
+        "V01",
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V08",
+        "V09",
+        "V10",
+        "V11",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V19",
+        "V20",
+        "V21",
+        "V22",
+        "V23",
+        "V24",
+        "V31"
+      ],
+      "source_videos_count": 20
+    },
+    "Panic": {
+      "valid_clips": 4889,
+      "unique_entities": 397,
+      "unique_intervals": 397,
+      "source_videos": [
+        "V01",
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V08",
+        "V09",
+        "V10",
+        "V11",
+        "V15",
+        "V20"
+      ],
+      "source_videos_count": 11
+    },
+    "Fight": {
+      "valid_clips": 2847,
+      "unique_entities": 246,
+      "unique_intervals": 246,
+      "source_videos": [
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V31"
+      ],
+      "source_videos_count": 5
+    },
+    "Congestion": {
+      "valid_clips": 778,
+      "unique_entities": 65,
+      "unique_intervals": 65,
+      "source_videos": [
+        "V01",
+        "V10",
+        "V11",
+        "V14",
+        "V19",
+        "V20"
+      ],
+      "source_videos_count": 6
+    },
+    "Abnormal": {
+      "valid_clips": 5202,
+      "unique_entities": 208,
+      "unique_intervals": 209,
+      "source_videos": [
+        "V01",
+        "V10",
+        "V11",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V19",
+        "V31"
+      ],
+      "source_videos_count": 9
+    }
+  },
+  "val_historical_valid_clips": {
+    "Neutral": 5287,
+    "Abnormal": 689,
+    "Panic": 300,
+    "Fight": 130,
+    "Congestion": 785
+  },
+  "val_historical_total": 7191,
+  "val_newly_verified_valid_clips": {
+    "Neutral": 237,
+    "Abnormal": 20,
+    "Panic": 22,
+    "Fight": 3,
+    "Congestion": 52
+  },
+  "test_historical_valid_clips": {
+    "Neutral": 5585,
+    "Abnormal": 830,
+    "Panic": 303,
+    "Fight": 220,
+    "Congestion": 249
+  },
+  "test_historical_total": 7187,
+  "test_newly_verified_valid_clips": {
+    "Neutral": 444,
+    "Abnormal": 27,
+    "Panic": 12,
+    "Fight": 39,
+    "Congestion": 8
+  }
+}

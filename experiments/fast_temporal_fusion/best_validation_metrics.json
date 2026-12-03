@@ -1,0 +1,4 @@
+{
+  "epoch": 0,
+  "model_state_dict": {
+    "visual_branch.mean": 

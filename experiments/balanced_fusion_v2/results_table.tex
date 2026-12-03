@@ -1,0 +1,25 @@
+
+% Comparison of Multimodal Baseline vs Balanced Models
+\begin{table}[htbp]
+\centering
+\caption{Performance Comparison between Baseline Fusion and Proposed Balanced Fusion on Held-Out Test Videos (V03, V12, V18, V27, V29).}
+\begin{tabular}{lcccc}
+\hline
+Metric & Baseline Fusion & Balanced (tau=0) & Balanced (tau=0.75) & $\Delta$ (Calib - Base) \\
+\hline
+Accuracy & 77.42% & 70.62% & 69.42% & -7.99% \\
+Macro-F1 & 0.2959 & 0.3541 & 0.3587 & +0.0628 \\
+Macro Recall & 27.58% & 38.59% & 40.12% & +12.53% \\
+Minority Mean Recall (1-4) & 10.34% & 27.47% & 29.87% & +19.53% \\
+Weighted-F1 & 0.7154 & 0.7078 & 0.7026 & -0.0129 \\
+Panic Recall & 25.77% & 60.82% & 63.92% & +38.14% \\
+Fight Recall & 4.69% & 26.56% & 31.25% & +26.56% \\
+Congestion Recall & 6.82% & 1.14% & 2.27% & -4.55% \\
+Abnormal Recall & 4.07% & 21.36% & 22.03% & +17.97% \\
+Neutral Recall & 96.58% & 83.09% & 81.10% & -15.47% \\
+Neutral False Alarm Rate & 3.42% & 16.91% & 18.90% & +15.47% \\
+Abnormal Miss Rate & 82.17% & 52.21% & 48.90% & -33.27% \\
+Binary Detection Recall & 17.83% & 47.79% & 51.10% & +33.27% \\
+\hline
+\end{tabular}
+\end{table}

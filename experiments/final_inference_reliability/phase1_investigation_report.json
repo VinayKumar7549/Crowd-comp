@@ -1,0 +1,877 @@
+{
+  "v03_demo_audit": [
+    {
+      "inference_entity_id": "V_INF-C000",
+      "entity_type": "crowd_cluster",
+      "first_frame": 1,
+      "last_frame": 60,
+      "span": 60,
+      "observed_frames": 60,
+      "missing_frames": 0,
+      "predicted_class": "Abnormal",
+      "confidence": 0.9761,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": null,
+      "gt_matches": [
+        {
+          "gt_entity": "V03-C000",
+          "iou_frames_sum": 58.99,
+          "segments": [
+            "V03-C000-S001[2..110]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-C001",
+      "entity_type": "crowd_cluster",
+      "first_frame": 1,
+      "last_frame": 60,
+      "span": 60,
+      "observed_frames": 59,
+      "missing_frames": 1,
+      "predicted_class": "Neutral",
+      "confidence": 0.8508,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": null,
+      "gt_matches": [
+        {
+          "gt_entity": "V03-C001",
+          "iou_frames_sum": 57.07,
+          "segments": [
+            "V03-C001-S001[2..137]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-C002",
+      "entity_type": "crowd_cluster",
+      "first_frame": 1,
+      "last_frame": 5,
+      "span": 5,
+      "observed_frames": 5,
+      "missing_frames": 0,
+      "predicted_class": "insufficient_evidence",
+      "confidence": 0.0,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": "disappeared_after_start(short_track)",
+      "gt_matches": [
+        {
+          "gt_entity": "V03-C002",
+          "iou_frames_sum": 1.6,
+          "segments": [
+            "V03-C002-S001[2..4]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-C003",
+      "entity_type": "crowd_cluster",
+      "first_frame": 13,
+      "last_frame": 25,
+      "span": 13,
+      "observed_frames": 8,
+      "missing_frames": 5,
+      "predicted_class": "insufficient_evidence",
+      "confidence": 0.0,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": "short_mid_video_fragment(<16fr)",
+      "gt_matches": [
+        {
+          "gt_entity": "V03-C003",
+          "iou_frames_sum": 8.0,
+          "segments": [
+            "V03-C003-S001[13..25]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-C004",
+      "entity_type": "crowd_cluster",
+      "first_frame": 14,
+      "last_frame": 20,
+      "span": 7,
+      "observed_frames": 6,
+      "missing_frames": 1,
+      "predicted_class": "insufficient_evidence",
+      "confidence": 0.0,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": "short_mid_video_fragment(<16fr)",
+      "gt_matches": [
+        {
+          "gt_entity": "V03-C004",
+          "iou_frames_sum": 1.98,
+          "segments": [
+            "V03-C004-S001[14..15]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-C005",
+      "entity_type": "crowd_cluster",
+      "first_frame": 30,
+      "last_frame": 33,
+      "span": 4,
+      "observed_frames": 4,
+      "missing_frames": 0,
+      "predicted_class": "insufficient_evidence",
+      "confidence": 0.0,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": "short_mid_video_fragment(<16fr)",
+      "gt_matches": [
+        {
+          "gt_entity": "V03-C005",
+          "iou_frames_sum": 4.0,
+          "segments": [
+            "V03-C005-S001[30..33]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-C006",
+      "entity_type": "crowd_cluster",
+      "first_frame": 43,
+      "last_frame": 53,
+      "span": 11,
+      "observed_frames": 8,
+      "missing_frames": 3,
+      "predicted_class": "insufficient_evidence",
+      "confidence": 0.0,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": "short_mid_video_fragment(<16fr)",
+      "gt_matches": [
+        {
+          "gt_entity": "V03-C006",
+          "iou_frames_sum": 8.0,
+          "segments": [
+            "V03-C006-S001[43..53]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-C007",
+      "entity_type": "crowd_cluster",
+      "first_frame": 53,
+      "last_frame": 60,
+      "span": 8,
+      "observed_frames": 8,
+      "missing_frames": 0,
+      "predicted_class": "insufficient_evidence",
+      "confidence": 0.0,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": "still_collecting_or_boundary_truncated(last>=58)",
+      "gt_matches": [
+        {
+          "gt_entity": "V03-C007",
+          "iou_frames_sum": 8.0,
+          "segments": [
+            "V03-C007-S001[53..62]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-P001",
+      "entity_type": "isolated_person",
+      "first_frame": 1,
+      "last_frame": 58,
+      "span": 58,
+      "observed_frames": 58,
+      "missing_frames": 0,
+      "predicted_class": "Neutral",
+      "confidence": 0.9966,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": null,
+      "gt_matches": [
+        {
+          "gt_entity": "V03-P3971",
+          "iou_frames_sum": 56.91,
+          "segments": [
+            "V03-P3971-S001[2..67]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-P002",
+      "entity_type": "isolated_person",
+      "first_frame": 19,
+      "last_frame": 51,
+      "span": 33,
+      "observed_frames": 31,
+      "missing_frames": 2,
+      "predicted_class": "Abnormal",
+      "confidence": 0.9721,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": null,
+      "gt_matches": [
+        {
+          "gt_entity": "V03-P3972",
+          "iou_frames_sum": 31.0,
+          "segments": [
+            "V03-P3972-S001[19..66]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-P003",
+      "entity_type": "isolated_person",
+      "first_frame": 57,
+      "last_frame": 60,
+      "span": 4,
+      "observed_frames": 4,
+      "missing_frames": 0,
+      "predicted_class": "insufficient_evidence",
+      "confidence": 0.0,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": "still_collecting_or_boundary_truncated(last>=58)",
+      "gt_matches": [
+        {
+          "gt_entity": "V03-P3973",
+          "iou_frames_sum": 4.0,
+          "segments": [
+            "V03-P3973-S001[57..412]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-P005",
+      "entity_type": "isolated_person",
+      "first_frame": 1,
+      "last_frame": 60,
+      "span": 60,
+      "observed_frames": 30,
+      "missing_frames": 30,
+      "predicted_class": "Abnormal",
+      "confidence": 0.9989,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": null,
+      "gt_matches": [
+        {
+          "gt_entity": "V03-P3975",
+          "iou_frames_sum": 28.98,
+          "segments": [
+            "V03-P3975-S001[2..137]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-P007",
+      "entity_type": "isolated_person",
+      "first_frame": 9,
+      "last_frame": 58,
+      "span": 50,
+      "observed_frames": 50,
+      "missing_frames": 0,
+      "predicted_class": "Neutral",
+      "confidence": 0.9352,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": null,
+      "gt_matches": [
+        {
+          "gt_entity": "V03-P3977",
+          "iou_frames_sum": 49.97,
+          "segments": [
+            "V03-P3977-S001[2..96]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-P010",
+      "entity_type": "isolated_person",
+      "first_frame": 51,
+      "last_frame": 51,
+      "span": 1,
+      "observed_frames": 1,
+      "missing_frames": 0,
+      "predicted_class": "insufficient_evidence",
+      "confidence": 0.0,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": "short_mid_video_fragment(<16fr)",
+      "gt_matches": [
+        {
+          "gt_entity": "V03-P3980",
+          "iou_frames_sum": 1.0,
+          "segments": [
+            "V03-P3980-S001[51..301]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-P011",
+      "entity_type": "isolated_person",
+      "first_frame": 21,
+      "last_frame": 23,
+      "span": 3,
+      "observed_frames": 3,
+      "missing_frames": 0,
+      "predicted_class": "insufficient_evidence",
+      "confidence": 0.0,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": "short_mid_video_fragment(<16fr)",
+      "gt_matches": [
+        {
+          "gt_entity": "V03-P3981",
+          "iou_frames_sum": 3.0,
+          "segments": [
+            "V03-P3981-S001[21..23]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-P012",
+      "entity_type": "isolated_person",
+      "first_frame": 56,
+      "last_frame": 57,
+      "span": 2,
+      "observed_frames": 2,
+      "missing_frames": 0,
+      "predicted_class": "insufficient_evidence",
+      "confidence": 0.0,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": "short_mid_video_fragment(<16fr)",
+      "gt_matches": [
+        {
+          "gt_entity": "V03-P3982",
+          "iou_frames_sum": 2.0,
+          "segments": [
+            "V03-P3982-S001[56..73]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-P013",
+      "entity_type": "isolated_person",
+      "first_frame": 27,
+      "last_frame": 31,
+      "span": 5,
+      "observed_frames": 5,
+      "missing_frames": 0,
+      "predicted_class": "insufficient_evidence",
+      "confidence": 0.0,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": "short_mid_video_fragment(<16fr)",
+      "gt_matches": [
+        {
+          "gt_entity": "V03-P3983",
+          "iou_frames_sum": 4.99,
+          "segments": [
+            "V03-P3983-S001[27..79]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-P018",
+      "entity_type": "isolated_person",
+      "first_frame": 45,
+      "last_frame": 60,
+      "span": 16,
+      "observed_frames": 13,
+      "missing_frames": 3,
+      "predicted_class": "insufficient_evidence",
+      "confidence": 0.0,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": "span>=16_but_no_valid_window(missing_obs_or_offbyone)",
+      "gt_matches": [
+        {
+          "gt_entity": "V03-P3988",
+          "iou_frames_sum": 13.0,
+          "segments": [
+            "V03-P3988-S001[45..71]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-P019",
+      "entity_type": "isolated_person",
+      "first_frame": 1,
+      "last_frame": 60,
+      "span": 60,
+      "observed_frames": 42,
+      "missing_frames": 18,
+      "predicted_class": "Neutral",
+      "confidence": 0.981,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": null,
+      "gt_matches": [
+        {
+          "gt_entity": "V03-P4001",
+          "iou_frames_sum": 37.29,
+          "segments": [
+            "V03-P4001-S001[5..228]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-P020",
+      "entity_type": "isolated_person",
+      "first_frame": 22,
+      "last_frame": 27,
+      "span": 6,
+      "observed_frames": 6,
+      "missing_frames": 0,
+      "predicted_class": "insufficient_evidence",
+      "confidence": 0.0,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": "short_mid_video_fragment(<16fr)",
+      "gt_matches": []
+    },
+    {
+      "inference_entity_id": "V_INF-P030",
+      "entity_type": "isolated_person",
+      "first_frame": 30,
+      "last_frame": 60,
+      "span": 31,
+      "observed_frames": 31,
+      "missing_frames": 0,
+      "predicted_class": "Neutral",
+      "confidence": 0.873,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": null,
+      "gt_matches": [
+        {
+          "gt_entity": "V03-P4011",
+          "iou_frames_sum": 31.0,
+          "segments": [
+            "V03-P4011-S001[30..225]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-P056",
+      "entity_type": "isolated_person",
+      "first_frame": 31,
+      "last_frame": 36,
+      "span": 6,
+      "observed_frames": 3,
+      "missing_frames": 3,
+      "predicted_class": "insufficient_evidence",
+      "confidence": 0.0,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": "short_mid_video_fragment(<16fr)",
+      "gt_matches": [
+        {
+          "gt_entity": "V03-P4042",
+          "iou_frames_sum": 3.0,
+          "segments": [
+            "V03-P4042-S001[31..36]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-P070",
+      "entity_type": "isolated_person",
+      "first_frame": 41,
+      "last_frame": 42,
+      "span": 2,
+      "observed_frames": 2,
+      "missing_frames": 0,
+      "predicted_class": "insufficient_evidence",
+      "confidence": 0.0,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": "short_mid_video_fragment(<16fr)",
+      "gt_matches": [
+        {
+          "gt_entity": "V03-P4056",
+          "iou_frames_sum": 2.0,
+          "segments": [
+            "V03-P4056-S001[41..42]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-SG000",
+      "entity_type": "small_group",
+      "first_frame": 1,
+      "last_frame": 12,
+      "span": 12,
+      "observed_frames": 12,
+      "missing_frames": 0,
+      "predicted_class": "insufficient_evidence",
+      "confidence": 0.0,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": "disappeared_after_start(short_track)",
+      "gt_matches": [
+        {
+          "gt_entity": "V03-SG000",
+          "iou_frames_sum": 10.99,
+          "segments": [
+            "V03-SG000-S001[2..12]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-SG001",
+      "entity_type": "small_group",
+      "first_frame": 1,
+      "last_frame": 8,
+      "span": 8,
+      "observed_frames": 8,
+      "missing_frames": 0,
+      "predicted_class": "insufficient_evidence",
+      "confidence": 0.0,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": "disappeared_after_start(short_track)",
+      "gt_matches": [
+        {
+          "gt_entity": "V03-SG002",
+          "iou_frames_sum": 3.91,
+          "segments": [
+            "V03-SG002-S001[5..8]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-SG002",
+      "entity_type": "small_group",
+      "first_frame": 1,
+      "last_frame": 12,
+      "span": 12,
+      "observed_frames": 12,
+      "missing_frames": 0,
+      "predicted_class": "insufficient_evidence",
+      "confidence": 0.0,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": "disappeared_after_start(short_track)",
+      "gt_matches": [
+        {
+          "gt_entity": "V03-SG001",
+          "iou_frames_sum": 10.99,
+          "segments": [
+            "V03-SG001-S001[2..12]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-SG003",
+      "entity_type": "small_group",
+      "first_frame": 6,
+      "last_frame": 34,
+      "span": 29,
+      "observed_frames": 15,
+      "missing_frames": 14,
+      "predicted_class": "Abnormal",
+      "confidence": 0.8379,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": null,
+      "gt_matches": [
+        {
+          "gt_entity": "V03-SG003",
+          "iou_frames_sum": 13.97,
+          "segments": [
+            "V03-SG003-S001[5..34]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-SG004",
+      "entity_type": "small_group",
+      "first_frame": 12,
+      "last_frame": 42,
+      "span": 31,
+      "observed_frames": 26,
+      "missing_frames": 5,
+      "predicted_class": "Panic",
+      "confidence": 0.685,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": null,
+      "gt_matches": [
+        {
+          "gt_entity": "V03-SG004",
+          "iou_frames_sum": 25.99,
+          "segments": [
+            "V03-SG004-S001[12..42]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-SG005",
+      "entity_type": "small_group",
+      "first_frame": 19,
+      "last_frame": 52,
+      "span": 34,
+      "observed_frames": 26,
+      "missing_frames": 8,
+      "predicted_class": "Panic",
+      "confidence": 0.7067,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": null,
+      "gt_matches": [
+        {
+          "gt_entity": "V03-SG005",
+          "iou_frames_sum": 25.99,
+          "segments": [
+            "V03-SG005-S001[19..52]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-SG006",
+      "entity_type": "small_group",
+      "first_frame": 48,
+      "last_frame": 54,
+      "span": 7,
+      "observed_frames": 4,
+      "missing_frames": 3,
+      "predicted_class": "insufficient_evidence",
+      "confidence": 0.0,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": "short_mid_video_fragment(<16fr)",
+      "gt_matches": [
+        {
+          "gt_entity": "V03-SG006",
+          "iou_frames_sum": 4.0,
+          "segments": [
+            "V03-SG006-S001[48..54]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-SG007",
+      "entity_type": "small_group",
+      "first_frame": 50,
+      "last_frame": 60,
+      "span": 11,
+      "observed_frames": 8,
+      "missing_frames": 3,
+      "predicted_class": "insufficient_evidence",
+      "confidence": 0.0,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": "still_collecting_or_boundary_truncated(last>=58)",
+      "gt_matches": [
+        {
+          "gt_entity": "V03-SG007",
+          "iou_frames_sum": 8.0,
+          "segments": [
+            "V03-SG007-S001[50..66]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    },
+    {
+      "inference_entity_id": "V_INF-SG008",
+      "entity_type": "small_group",
+      "first_frame": 59,
+      "last_frame": 60,
+      "span": 2,
+      "observed_frames": 2,
+      "missing_frames": 0,
+      "predicted_class": "insufficient_evidence",
+      "confidence": 0.0,
+      "num_distinct_frame_preds": 1,
+      "insufficient_reason": "still_collecting_or_boundary_truncated(last>=58)",
+      "gt_matches": [
+        {
+          "gt_entity": "V03-SG008",
+          "iou_frames_sum": 2.0,
+          "segments": [
+            "V03-SG008-S001[59..70]:man=Neutral,mat=Neutral,st=weak_scene_label"
+          ]
+        }
+      ]
+    }
+  ],
+  "parity_audit": [
+    {
+      "clip_id": "V02-C080-S001_fps5_t4_step5_00666",
+      "entity_type": "crowd_cluster",
+      "true_label": "Neutral",
+      "visual_linf_diff": 0.97647,
+      "numerical_linf_diff": 5.9728,
+      "zero_defaulted_features_in_pv": [
+        "acceleration",
+        "bbox_area",
+        "bbox_height",
+        "bbox_width",
+        "direction",
+        "direction_change",
+        "speed",
+        "velocity_x",
+        "velocity_y"
+      ],
+      "zero_defaulted_count": 9,
+      "logit_linf_current_pv": 6.8038,
+      "logit_linf_if_num_fixed_only_visual_diff": 1.0243,
+      "pred_train_pipeline": "Neutral (0.973)",
+      "pred_current_pv": "Neutral (0.961)",
+      "pred_num_fixed_pv": "Neutral (0.962)"
+    },
+    {
+      "clip_id": "V02-C087-S001_fps5_t4_step5_00744",
+      "entity_type": "crowd_cluster",
+      "true_label": "Abnormal",
+      "visual_linf_diff": 0.91373,
+      "numerical_linf_diff": 6.8382,
+      "zero_defaulted_features_in_pv": [
+        "acceleration",
+        "bbox_area",
+        "bbox_height",
+        "bbox_width",
+        "direction",
+        "direction_change",
+        "speed",
+        "velocity_x",
+        "velocity_y"
+      ],
+      "zero_defaulted_count": 9,
+      "logit_linf_current_pv": 8.1864,
+      "logit_linf_if_num_fixed_only_visual_diff": 1.8113,
+      "pred_train_pipeline": "Neutral (0.981)",
+      "pred_current_pv": "Fight (0.863)",
+      "pred_num_fixed_pv": "Neutral (0.999)"
+    },
+    {
+      "clip_id": "V02-SG122-S001_fps5_t4_step5_00629",
+      "entity_type": "small_group",
+      "true_label": "Neutral",
+      "visual_linf_diff": 0.80784,
+      "numerical_linf_diff": 4.7517,
+      "zero_defaulted_features_in_pv": [
+        "acceleration",
+        "area_change",
+        "bbox_area",
+        "bbox_height",
+        "bbox_width",
+        "centroid_x",
+        "centroid_y",
+        "density",
+        "density_change",
+        "direction",
+        "direction_change",
+        "directional_coherence",
+        "max_distance_to_centroid",
+        "mean_distance_to_centroid",
+        "mean_individual_speed",
+        "spatial_dispersion",
+        "speed",
+        "std_individual_speed",
+        "velocity_dispersion",
+        "velocity_x",
+        "velocity_y"
+      ],
+      "zero_defaulted_count": 21,
+      "logit_linf_current_pv": 5.2322,
+      "logit_linf_if_num_fixed_only_visual_diff": 3.2489,
+      "pred_train_pipeline": "Neutral (1.000)",
+      "pred_current_pv": "Neutral (0.511)",
+      "pred_num_fixed_pv": "Neutral (0.999)"
+    },
+    {
+      "clip_id": "V02-SG145-S001_fps5_t4_step5_00772",
+      "entity_type": "small_group",
+      "true_label": "Abnormal",
+      "visual_linf_diff": 0.99216,
+      "numerical_linf_diff": 5.5495,
+      "zero_defaulted_features_in_pv": [
+        "acceleration",
+        "area_change",
+        "bbox_area",
+        "bbox_height",
+        "bbox_width",
+        "centroid_x",
+        "centroid_y",
+        "density",
+        "density_change",
+        "direction",
+        "direction_change",
+        "directional_coherence",
+        "max_distance_to_centroid",
+        "mean_distance_to_centroid",
+        "mean_individual_speed",
+        "spatial_dispersion",
+        "speed",
+        "std_individual_speed",
+        "velocity_dispersion",
+        "velocity_x",
+        "velocity_y"
+      ],
+      "zero_defaulted_count": 21,
+      "logit_linf_current_pv": 4.0866,
+      "logit_linf_if_num_fixed_only_visual_diff": 1.9404,
+      "pred_train_pipeline": "Neutral (1.000)",
+      "pred_current_pv": "Neutral (0.973)",
+      "pred_num_fixed_pv": "Neutral (1.000)"
+    },
+    {
+      "clip_id": "V02-P2844-S002_fps5_t4_step5_00631",
+      "entity_type": "isolated_person",
+      "true_label": "Neutral",
+      "visual_linf_diff": 0.94118,
+      "numerical_linf_diff": 7.9365,
+      "zero_defaulted_features_in_pv": [
+        "area_change",
+        "centroid_x",
+        "centroid_y",
+        "density",
+        "density_change",
+        "directional_coherence",
+        "max_distance_to_centroid",
+        "mean_distance_to_centroid",
+        "mean_individual_speed",
+        "spatial_dispersion",
+        "std_individual_speed",
+        "velocity_dispersion"
+      ],
+      "zero_defaulted_count": 12,
+      "logit_linf_current_pv": 6.5442,
+      "logit_linf_if_num_fixed_only_visual_diff": 4.4446,
+      "pred_train_pipeline": "Neutral (0.955)",
+      "pred_current_pv": "Panic (0.997)",
+      "pred_num_fixed_pv": "Neutral (0.843)"
+    },
+    {
+      "clip_id": "V02-P3157-S002_fps5_t4_step5_00626",
+      "entity_type": "isolated_person",
+      "true_label": "Abnormal",
+      "visual_linf_diff": 0.96471,
+      "numerical_linf_diff": 6.1789,
+      "zero_defaulted_features_in_pv": [
+        "area_change",
+        "centroid_x",
+        "centroid_y",
+        "density",
+        "density_change",
+        "direction",
+        "directional_coherence",
+        "max_distance_to_centroid",
+        "mean_distance_to_centroid",
+        "mean_individual_speed",
+        "spatial_dispersion",
+        "std_individual_speed",
+        "velocity_dispersion"
+      ],
+      "zero_defaulted_count": 13,
+      "logit_linf_current_pv": 6.1195,
+      "logit_linf_if_num_fixed_only_visual_diff": 2.3581,
+      "pred_train_pipeline": "Neutral (0.954)",
+      "pred_current_pv": "Abnormal (0.655)",
+      "pred_num_fixed_pv": "Neutral (0.557)"
+    }
+  ]
+}

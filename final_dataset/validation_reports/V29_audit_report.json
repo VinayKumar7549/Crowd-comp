@@ -1,0 +1,19 @@
+{
+  "video_id": "V29",
+  "video_number": 29,
+  "audit_timestamp_utc": "2026-11-20T10:52:05.794623+00:00",
+  "source_frames_dir": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\datasets\\Frame\\Frame\\29",
+  "source_pipeline_dir": "C:\\Users\\sayin\\OneDrive\\Desktop\\Projects\\Crowd comp\\outputs\\Frame\\29",
+  "source_total_frames": 1350,
+  "source_person_detections": 25926,
+  "source_entity_frame_observations": 17085,
+  "source_total_entities": 414,
+  "exported_entities_count": 414,
+  "missing_entity_dirs_count": 0,
+  "exported_observed_entity_frames": 17085,
+  "exported_missing_entity_frames": 6035,
+  "unmatched_person_detections": 0,
+  "duplicate_primary_keys_count": 0,
+  "missing_patches_count": 0,
+  "is_fully_reconciled": true
+}

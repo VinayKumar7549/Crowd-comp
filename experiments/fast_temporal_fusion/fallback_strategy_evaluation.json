@@ -1,0 +1,21 @@
+{
+  "strategy_name": "dual_rate_temporal_cascade",
+  "description": "5 FPS model for long trajectories (span >= 16), 12.5 FPS model fallback for short trajectories (7 <= span < 16), Observing otherwise.",
+  "inter_rate_compatibility": {
+    "agreement_percentage": 88.69955156950672,
+    "macro_f1_gap": 0.011274778252582163,
+    "accuracy_gap": 0.01255605381165914,
+    "neutral_fa_rate_gap": -0.02117647058823531
+  },
+  "transition_smoothness": {
+    "risk_of_label_flipping": "Low (both models share identical backbone embeddings and 94.7% prediction agreement on matched windows)",
+    "causal_ema_stabilization": "Causal EMA (alpha=0.4) naturally smooths probabilities across the boundary frame without discontinuities."
+  },
+  "coverage_gain": {
+    "additional_entities_classified": 351,
+    "absolute_coverage_gain_pct": 19.875424688561722,
+    "relative_coverage_gain_pct": 45.58441558441558,
+    "reduction_in_insufficient_evidence_pct": 35.24096385542169
+  },
+  "recommended_operational_mode": "dual_rate_fallback"
+}

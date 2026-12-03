@@ -1,0 +1,84 @@
+{
+  "best_epoch": 2,
+  "accuracy": 0.6861974046401887,
+  "macro_f1": 0.36270696302615046,
+  "macro_recall": 0.39865371658359516,
+  "macro_precision": 0.4508070196144388,
+  "weighted_f1": 0.6531000110170022,
+  "minority_mean_recall": 0.2842206963389269,
+  "per_class_recall": {
+    "Neutral": 0.8563857975622682,
+    "Panic": 0.7647058823529411,
+    "Fight": 0.1951219512195122,
+    "Congestion": 0.03237410071942446,
+    "Abnormal": 0.14468085106382977
+  },
+  "per_class_precision": {
+    "Neutral": 0.782187802516941,
+    "Panic": 0.484472049689441,
+    "Fight": 0.21621621621621623,
+    "Congestion": 0.6428571428571429,
+    "Abnormal": 0.12830188679245283
+  },
+  "per_class_f1": {
+    "Neutral": 0.8176068808499873,
+    "Panic": 0.5931558935361216,
+    "Fight": 0.20512820512820512,
+    "Congestion": 0.06164383561643835,
+    "Abnormal": 0.136
+  },
+  "per_class_support": {
+    "Neutral": 1887,
+    "Panic": 102,
+    "Fight": 41,
+    "Congestion": 278,
+    "Abnormal": 235
+  },
+  "binary_detection": {
+    "precision": 0.43186582809224316,
+    "recall": 0.31402439024390244,
+    "f1": 0.36363636363636365
+  },
+  "neutral_false_alarms": 271,
+  "neutral_fa_rate": 0.14361420243773185,
+  "abnormal_missed": 450,
+  "abnormal_missed_rate": 0.6859756097560976,
+  "confusion_matrix": [
+    [
+      1616,
+      40,
+      15,
+      5,
+      211
+    ],
+    [
+      15,
+      78,
+      2,
+      0,
+      7
+    ],
+    [
+      26,
+      6,
+      8,
+      0,
+      1
+    ],
+    [
+      247,
+      5,
+      5,
+      9,
+      12
+    ],
+    [
+      162,
+      32,
+      7,
+      0,
+      34
+    ]
+  ],
+  "val_macro_f1_amp": 0.3635169184804557
+}

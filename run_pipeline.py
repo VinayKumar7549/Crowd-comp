@@ -13,6 +13,13 @@ import numpy as np
 from scipy.optimize import linear_sum_assignment
 from sklearn.cluster import DBSCAN
 import torch
+
+# Ensure Ultralytics config is stored within project workspace to prevent permission issues
+_yolo_cfg = Path(__file__).resolve().parent / "scratch" / "ultralytics" / "Ultralytics"
+_yolo_cfg.mkdir(parents=True, exist_ok=True)
+if "YOLO_CONFIG_DIR" not in os.environ:
+    os.environ["YOLO_CONFIG_DIR"] = str(_yolo_cfg.parent)
+
 from ultralytics import YOLO
 
 

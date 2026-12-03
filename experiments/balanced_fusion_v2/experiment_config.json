@@ -1,0 +1,18 @@
+{
+  "config": "fps5_t4_step5",
+  "mode": "fusion",
+  "epochs": 15,
+  "batch_size": 16,
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "patience": 5,
+  "seed": 42,
+  "use_balanced_pool": true,
+  "target_neutral": 2700,
+  "sampler_strategy": "weighted",
+  "sampler_alpha": 1.0,
+  "loss_type": "ce",
+  "focal_gamma": null,
+  "total_train_pool": 7150,
+  "total_val_clips": 2543
+}

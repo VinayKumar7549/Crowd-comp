@@ -1,0 +1,34 @@
+{
+  "alpha": 0.7,
+  "seed": 42,
+  "pool_size": 7150,
+  "num_samples_drawn_per_epoch": 7150,
+  "class_counts_in_pool": {
+    "Neutral": 2700,
+    "Panic": 1607,
+    "Fight": 860,
+    "Congestion": 229,
+    "Abnormal": 1754
+  },
+  "computed_class_weights": {
+    "Neutral": 0.0039631943042297245,
+    "Panic": 0.005698871785984357,
+    "Fight": 0.00882777151767036,
+    "Congestion": 0.022290261443091822,
+    "Abnormal": 0.005360178935046246
+  },
+  "expected_class_probabilities": {
+    "Neutral": 0.25503898830064636,
+    "Panic": 0.2182741022792125,
+    "Fight": 0.180945165068756,
+    "Congestion": 0.12166007851254843,
+    "Abnormal": 0.22408166583883668
+  },
+  "expected_samples_per_epoch": {
+    "Neutral": 1823.5287663496215,
+    "Panic": 1560.6598312963695,
+    "Fight": 1293.7579302416054,
+    "Congestion": 869.8695613647212,
+    "Abnormal": 1602.1839107476824
+  }
+}

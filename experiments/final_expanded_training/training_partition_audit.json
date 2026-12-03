@@ -1,0 +1,126 @@
+{
+  "total_candidate_training_samples": 47816,
+  "validation_contamination_samples": 0,
+  "test_contamination_samples": 0,
+  "cross_partition_contamination_detected": false,
+  "split_manifest_video_assignments": {
+    "train_videos": [
+      "V01",
+      "V04",
+      "V05",
+      "V06",
+      "V07",
+      "V08",
+      "V09",
+      "V10",
+      "V11",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24",
+      "V31"
+    ],
+    "val_videos": [
+      "V02",
+      "V13",
+      "V25",
+      "V26",
+      "V28"
+    ],
+    "test_videos": [
+      "V03",
+      "V12",
+      "V18",
+      "V27",
+      "V29"
+    ]
+  },
+  "training_pool_sample_counts_by_video": {
+    "V01": {
+      "count": 7435,
+      "partition": "TRAIN"
+    },
+    "V04": {
+      "count": 911,
+      "partition": "TRAIN"
+    },
+    "V05": {
+      "count": 986,
+      "partition": "TRAIN"
+    },
+    "V06": {
+      "count": 1367,
+      "partition": "TRAIN"
+    },
+    "V07": {
+      "count": 770,
+      "partition": "TRAIN"
+    },
+    "V08": {
+      "count": 757,
+      "partition": "TRAIN"
+    },
+    "V09": {
+      "count": 545,
+      "partition": "TRAIN"
+    },
+    "V10": {
+      "count": 5979,
+      "partition": "TRAIN"
+    },
+    "V11": {
+      "count": 2884,
+      "partition": "TRAIN"
+    },
+    "V14": {
+      "count": 2715,
+      "partition": "TRAIN"
+    },
+    "V15": {
+      "count": 5304,
+      "partition": "TRAIN"
+    },
+    "V16": {
+      "count": 5139,
+      "partition": "TRAIN"
+    },
+    "V17": {
+      "count": 2929,
+      "partition": "TRAIN"
+    },
+    "V19": {
+      "count": 1899,
+      "partition": "TRAIN"
+    },
+    "V20": {
+      "count": 1687,
+      "partition": "TRAIN"
+    },
+    "V21": {
+      "count": 275,
+      "partition": "TRAIN"
+    },
+    "V22": {
+      "count": 275,
+      "partition": "TRAIN"
+    },
+    "V23": {
+      "count": 275,
+      "partition": "TRAIN"
+    },
+    "V24": {
+      "count": 275,
+      "partition": "TRAIN"
+    },
+    "V31": {
+      "count": 5409,
+      "partition": "TRAIN"
+    }
+  }
+}

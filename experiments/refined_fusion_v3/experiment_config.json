@@ -1,0 +1,23 @@
+{
+  "strategy": "refined_fusion_v3_finetune",
+  "starting_checkpoint": "models\\best_multimodal_balanced_fusion_fps5_t4_step5.pt",
+  "starting_checkpoint_sha256": "40e7be7db319e9003ab8ab54a0428674225a1eacaeacff5e1af87544414ece76",
+  "multimodal_network_sha256": "76529f22a2481943271de6a3ebcd75be26c4e72d820cd0f535d5a74fc5b8c423",
+  "config": "fps5_t4_step5",
+  "mode": "fusion",
+  "epochs": 8,
+  "patience": 4,
+  "batch_size": 16,
+  "backbone_lr": 1e-05,
+  "head_lr": 4e-05,
+  "weight_decay": 0.01,
+  "scheduler": "CosineAnnealingLR(eta_min=1e-6)",
+  "sampler_alpha": 0.7,
+  "loss_type": "ce",
+  "seed": 42,
+  "total_train_pool": 7150,
+  "total_val_clips": 2543,
+  "trainable_params_total": 1500775,
+  "trainable_params_backbone": 927008,
+  "trainable_params_head_num_temp": 573767
+}

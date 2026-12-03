@@ -1,0 +1,7 @@
+{
+  "models/best_multimodal_balanced_fusion_fps5_t4_step5.pt": "40e7be7db319e9003ab8ab54a0428674225a1eacaeacff5e1af87544414ece76",
+  "models/best_multimodal_fast_fusion_fps12p5_t4_step2.pt": "3c564738f8b31fcd7db3daba84484fd3417f45e3863f3f442b61bd92e60cf7bf",
+  "experiments/balanced_fusion_v2/selected_calibration.json": "a0bfc732e4235c916646b42dc3d7f5c2caca131a5da32b9a2f551717c9858d56",
+  "experiments/fast_temporal_fusion/selected_calibration.json": "7d07901e2faf917ac791f7275eede7f51951090c377d0c94e03f22a697533cda",
+  "docs/Crowd_Behaviour_Research_Evidence_Package.zip": "54a7fd8d5c04f72b589ed8e92c336c8d457859d9ba02bb11264a43b2011d15a4"
+}

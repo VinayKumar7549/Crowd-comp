@@ -1,0 +1,163 @@
+{
+  "dataset_split": {
+    "train_videos": [
+      "V16",
+      "V08",
+      "V09",
+      "V31",
+      "V24",
+      "V10",
+      "V05",
+      "V21",
+      "V23",
+      "V04",
+      "V14",
+      "V15",
+      "V19",
+      "V11",
+      "V06",
+      "V07",
+      "V17",
+      "V22",
+      "V20",
+      "V01"
+    ],
+    "val_videos": [
+      "V02",
+      "V25",
+      "V26",
+      "V13",
+      "V28"
+    ],
+    "test_videos": [
+      "V27",
+      "V12",
+      "V18",
+      "V29",
+      "V03"
+    ],
+    "val_total_entities": 1766,
+    "val_manual_entities": 258,
+    "train_total_entities": 10695
+  },
+  "configs": {
+    "fps5_t4_step5": {
+      "valid_clips": {
+        "train": 42706,
+        "val_all": 8165,
+        "val_manual": 2543,
+        "test": 8672,
+        "total_valid": 59543
+      },
+      "eligible_entities": {
+        "train_entities": 4237,
+        "train_coverage_pct": 39.616643291257596,
+        "val_all_entities": 705,
+        "val_all_coverage_pct": 39.920724801812,
+        "val_manual_entities": 257,
+        "val_manual_coverage_pct": 99.6124031007752
+      },
+      "class_distribution_train": {
+        "Neutral": 38256,
+        "Congestion": 229,
+        "Abnormal": 1754,
+        "Panic": 1607,
+        "Fight": 860
+      },
+      "class_distribution_val_manual": {
+        "Neutral": 1887,
+        "Abnormal": 235,
+        "Panic": 102,
+        "Fight": 41,
+        "Congestion": 278
+      },
+      "class_distribution_val_all": {
+        "Neutral": 7509,
+        "Abnormal": 235,
+        "Panic": 102,
+        "Fight": 41,
+        "Congestion": 278
+      },
+      "observed_mask_distribution": {
+        "4": 46568,
+        "3": 12975
+      },
+      "entity_type_coverage": {
+        "isolated_person": {
+          "total": 567,
+          "covered": 332,
+          "coverage_pct": 58.553791887125215
+        },
+        "small_group": {
+          "total": 774,
+          "covered": 252,
+          "coverage_pct": 32.55813953488372
+        },
+        "crowd_cluster": {
+          "total": 425,
+          "covered": 121,
+          "coverage_pct": 28.47058823529412
+        }
+      }
+    },
+    "fps12p5_t4_step2": {
+      "valid_clips": {
+        "train": 124215,
+        "val_all": 23408,
+        "val_manual": 7191,
+        "test": 25062,
+        "total_valid": 172685
+      },
+      "eligible_entities": {
+        "train_entities": 5799,
+        "train_coverage_pct": 54.22159887798036,
+        "val_all_entities": 941,
+        "val_all_coverage_pct": 53.28425821064553,
+        "val_manual_entities": 256,
+        "val_manual_coverage_pct": 99.2248062015504
+      },
+      "class_distribution_train": {
+        "Neutral": 111197,
+        "Congestion": 712,
+        "Abnormal": 4999,
+        "Panic": 4674,
+        "Fight": 2633
+      },
+      "class_distribution_val_manual": {
+        "Neutral": 5287,
+        "Abnormal": 689,
+        "Panic": 300,
+        "Fight": 130,
+        "Congestion": 785
+      },
+      "class_distribution_val_all": {
+        "Neutral": 21504,
+        "Abnormal": 689,
+        "Panic": 300,
+        "Fight": 130,
+        "Congestion": 785
+      },
+      "observed_mask_distribution": {
+        "4": 149054,
+        "3": 23631
+      },
+      "entity_type_coverage": {
+        "isolated_person": {
+          "total": 567,
+          "covered": 389,
+          "coverage_pct": 68.60670194003528
+        },
+        "small_group": {
+          "total": 774,
+          "covered": 371,
+          "coverage_pct": 47.9328165374677
+        },
+        "crowd_cluster": {
+          "total": 425,
+          "covered": 181,
+          "coverage_pct": 42.58823529411765
+        }
+      }
+    }
+  }
+}

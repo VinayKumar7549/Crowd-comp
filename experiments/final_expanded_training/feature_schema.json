@@ -1,0 +1,37 @@
+{
+  "num_features": 21,
+  "feature_keys": [
+    "centroid_x",
+    "centroid_y",
+    "velocity_x",
+    "velocity_y",
+    "speed",
+    "acceleration",
+    "direction",
+    "direction_change",
+    "bbox_width",
+    "bbox_height",
+    "bbox_area",
+    "density",
+    "spatial_dispersion",
+    "mean_distance_to_centroid",
+    "max_distance_to_centroid",
+    "mean_individual_speed",
+    "std_individual_speed",
+    "velocity_dispersion",
+    "directional_coherence",
+    "area_change",
+    "density_change"
+  ],
+  "norm_stats_file": "final_dataset/train_norm_stats.pt",
+  "temporal_config": {
+    "config_name": "fps12p5_t4_step2",
+    "sequence_length": 4,
+    "temporal_stride": 2,
+    "span_source_frames": 7,
+    "elapsed_seconds": 0.24,
+    "target_fps": 12.5,
+    "max_missing_observations": 1,
+    "max_consecutive_missing": 1
+  }
+}

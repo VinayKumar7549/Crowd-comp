@@ -1,0 +1,56 @@
+[
+  {
+    "clip_id": "V02-C080-S001_fps5_t4_step5_00666",
+    "entity_type": "crowd_cluster",
+    "num_linf_after_fix": 9.5367431640625e-07,
+    "vis_linf_after_fix": 0.15294116735458374,
+    "logit_linf_after_fix": 0.7179803848266602,
+    "pred_train": "Neutral (0.973)",
+    "pred_fixed_pv": "Neutral (0.980)"
+  },
+  {
+    "clip_id": "V02-C087-S001_fps5_t4_step5_00744",
+    "entity_type": "crowd_cluster",
+    "num_linf_after_fix": 7.152557373046875e-07,
+    "vis_linf_after_fix": 0.043137259781360626,
+    "logit_linf_after_fix": 0.781787633895874,
+    "pred_train": "Neutral (0.981)",
+    "pred_fixed_pv": "Neutral (0.978)"
+  },
+  {
+    "clip_id": "V02-SG122-S001_fps5_t4_step5_00629",
+    "entity_type": "small_group",
+    "num_linf_after_fix": 0.0019989032298326492,
+    "vis_linf_after_fix": 0.0627450942993164,
+    "logit_linf_after_fix": 0.6034641861915588,
+    "pred_train": "Neutral (1.000)",
+    "pred_fixed_pv": "Neutral (1.000)"
+  },
+  {
+    "clip_id": "V02-SG145-S001_fps5_t4_step5_00772",
+    "entity_type": "small_group",
+    "num_linf_after_fix": 0.003960609436035156,
+    "vis_linf_after_fix": 0.05882352963089943,
+    "logit_linf_after_fix": 1.5160934925079346,
+    "pred_train": "Neutral (1.000)",
+    "pred_fixed_pv": "Neutral (1.000)"
+  },
+  {
+    "clip_id": "V02-P2844-S002_fps5_t4_step5_00631",
+    "entity_type": "isolated_person",
+    "num_linf_after_fix": 0.0033159255981445312,
+    "vis_linf_after_fix": 0.0235294122248888,
+    "logit_linf_after_fix": 1.4425911903381348,
+    "pred_train": "Neutral (0.955)",
+    "pred_fixed_pv": "Neutral (0.749)"
+  },
+  {
+    "clip_id": "V02-P3157-S002_fps5_t4_step5_00626",
+    "entity_type": "isolated_person",
+    "num_linf_after_fix": 0.004117488861083984,
+    "vis_linf_after_fix": 0.0470588356256485,
+    "logit_linf_after_fix": 0.8558759689331055,
+    "pred_train": "Neutral (0.954)",
+    "pred_fixed_pv": "Neutral (0.982)"
+  }
+]

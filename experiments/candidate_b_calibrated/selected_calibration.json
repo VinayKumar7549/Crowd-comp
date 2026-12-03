@@ -1,0 +1,76 @@
+{
+  "model_name": "Candidate B (Fresh Heads on Expanded Dataset, Ep 2)",
+  "checkpoint_path": "experiments/final_expanded_training/candidate_b_checkpoint.pt",
+  "temporal_config": "fps12p5_t4_step2",
+  "tau": 0.9,
+  "prior_name": "balanced_pool_prior",
+  "prior_vector": [
+    0.21189005932921662,
+    0.28296403922993096,
+    0.1594018646325221,
+    0.04310449206925778,
+    0.3026395447390725
+  ],
+  "class_priors": [
+    0.21189005932921662,
+    0.28296403922993096,
+    0.1594018646325221,
+    0.04310449206925778,
+    0.3026395447390725
+  ],
+  "class_names": [
+    "Neutral",
+    "Panic",
+    "Fight",
+    "Congestion",
+    "Abnormal"
+  ],
+  "validation_metrics": {
+    "accuracy": 0.7089417327214574,
+    "macro_f1": 0.42240212711105995,
+    "weighted_f1": 0.6942157476562095,
+    "neutral_false_alarm_rate": 0.13372422943067902,
+    "binary_non_neutral_recall": 0.4585084033613445,
+    "binary_non_neutral_precision": 0.5525316455696203,
+    "per_class": {
+      "Neutral": {
+        "precision": 0.8162537872037069,
+        "recall": 0.866275770569321,
+        "f1": 0.8405206900266079,
+        "support": 5287
+      },
+      "Panic": {
+        "precision": 0.5623471882640586,
+        "recall": 0.7666666666666667,
+        "f1": 0.6487994358251058,
+        "support": 300
+      },
+      "Fight": {
+        "precision": 0.11509433962264151,
+        "recall": 0.46923076923076923,
+        "f1": 0.18484848484848485,
+        "support": 130
+      },
+      "Congestion": {
+        "precision": 0.6908212560386473,
+        "recall": 0.1821656050955414,
+        "f1": 0.28830645161290325,
+        "support": 785
+      },
+      "Abnormal": {
+        "precision": 0.1935483870967742,
+        "recall": 0.12191582002902758,
+        "f1": 0.14960000000000002,
+        "support": 689
+      }
+    },
+    "confusion_matrix": [
+      [4580, 114, 210, 47, 336],
+      [56, 230, 6, 3, 5],
+      [56, 1, 61, 10, 2],
+      [415, 15, 205, 143, 7],
+      [504, 49, 48, 4, 84]
+    ]
+  },
+  "decision_rule": "argmax(logits - tau * log(prior_vector))"
+}

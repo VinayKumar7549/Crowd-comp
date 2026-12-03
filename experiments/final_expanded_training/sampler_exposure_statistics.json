@@ -1,0 +1,25 @@
+{
+  "samples_per_epoch": 8000,
+  "alpha": 0.65,
+  "expected_draws_per_epoch": {
+    "Neutral": 2951.8,
+    "Panic": 1495.7,
+    "Fight": 1237.8,
+    "Congestion": 786.1,
+    "Abnormal": 1528.6
+  },
+  "repetition_rate_per_epoch": {
+    "Neutral": 0.09,
+    "Panic": 0.31,
+    "Fight": 0.43,
+    "Congestion": 1.01,
+    "Abnormal": 0.29
+  },
+  "pool_class_counts": {
+    "Panic": 4889,
+    "Fight": 2847,
+    "Congestion": 778,
+    "Abnormal": 5202,
+    "Neutral": 34100
+  }
+}

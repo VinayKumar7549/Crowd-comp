@@ -1,0 +1,25 @@
+policy,total_abn_segments,detected_abn_segments,missed_abn_segments,mean_delay_frames,mean_delay_seconds,max_delay_frames,brief_segments_le3win,brief_segments_missed
+Raw Gate Base,90,49,41,9.59,0.384,130,45,31
+Unadj(Raw) + EMA(a=0.5),90,48,42,15.31,0.613,180,45,31
+Unadj(Raw) + EMA(a=0.4),90,48,42,15.52,0.621,180,45,31
+Unadj(Raw) + 2-Win Consec (step<=5),90,37,53,23.65,0.946,165,45,40
+Unadj(Raw) + 2-Win Spaced (gap<=15),90,37,53,23.38,0.935,165,45,40
+"Unadj(Raw) + Hysteresis(enter=0.60,stay=0.45)",90,48,42,12.5,0.5,130,45,32
+Raw Gate Base,90,51,39,8.43,0.337,130,45,29
+Calib(Raw) + EMA(a=0.5),90,49,41,13.98,0.559,180,45,30
+Calib(Raw) + EMA(a=0.4),90,49,41,13.98,0.559,180,45,30
+Calib(Raw) + 2-Win Consec (step<=5),90,38,52,25.53,1.021,175,45,40
+Calib(Raw) + 2-Win Spaced (gap<=15),90,38,52,25.26,1.011,175,45,40
+"Calib(Raw) + Hysteresis(enter=0.60,stay=0.45)",90,49,41,11.43,0.457,130,45,31
+Raw Gate Base,90,47,43,13.19,0.528,130,45,32
+"Unadj+Mod(0.65,m0.20) + EMA(a=0.5)",90,45,45,13.44,0.538,130,45,32
+"Unadj+Mod(0.65,m0.20) + EMA(a=0.4)",90,45,45,13.67,0.547,130,45,32
+"Unadj+Mod(0.65,m0.20) + 2-Win Consec (step<=5)",90,36,54,25.97,1.039,165,45,40
+"Unadj+Mod(0.65,m0.20) + 2-Win Spaced (gap<=15)",90,36,54,25.69,1.028,165,45,40
+"Unadj+Mod(0.65,m0.20) + Hysteresis(enter=0.65,stay=0.45)",90,47,43,13.19,0.528,130,45,32
+Raw Gate Base,90,48,42,11.67,0.467,130,45,32
+"Calib+Mod(0.65,m0.20) + EMA(a=0.5)",90,47,43,15.85,0.634,180,45,32
+"Calib+Mod(0.65,m0.20) + EMA(a=0.4)",90,46,44,12.72,0.509,130,45,32
+"Calib+Mod(0.65,m0.20) + 2-Win Consec (step<=5)",90,36,54,22.08,0.883,165,45,40
+"Calib+Mod(0.65,m0.20) + 2-Win Spaced (gap<=15)",90,36,54,21.81,0.872,165,45,40
+"Calib+Mod(0.65,m0.20) + Hysteresis(enter=0.65,stay=0.45)",90,48,42,11.67,0.467,130,45,32

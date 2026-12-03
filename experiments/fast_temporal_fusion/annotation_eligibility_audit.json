@@ -1,0 +1,233 @@
+{
+  "metadata": {
+    "total_segments_audited": 16518,
+    "train_videos_count": 20,
+    "val_videos_count": 5,
+    "test_videos_count": 5,
+    "timestamp": "2026-11-25 09:03:11"
+  },
+  "segment_counts_by_partition": {
+    "train": {
+      "both": 4415,
+      "total_segments": 11134,
+      "ineligible": 4395,
+      "12p5_only": 2294,
+      "5fps_only": 30
+    },
+    "val": {
+      "both": 769,
+      "total_segments": 1913,
+      "12p5_only": 386,
+      "ineligible": 756,
+      "5fps_only": 2
+    },
+    "test": {
+      "both": 911,
+      "total_segments": 2158,
+      "ineligible": 769,
+      "12p5_only": 477,
+      "5fps_only": 1
+    },
+    "excluded_v30": {
+      "ineligible": 558,
+      "total_segments": 1313,
+      "both": 479,
+      "12p5_only": 275,
+      "5fps_only": 1
+    }
+  },
+  "entity_counts_by_partition": {
+    "train": {
+      "both": 4210,
+      "total_entities": 10695,
+      "eligible_12p5_total": 6418,
+      "eligible_5fps_total": 4240,
+      "ineligible": 4368,
+      "12p5_only": 2282,
+      "5fps_only": 30
+    },
+    "val": {
+      "both": 703,
+      "total_entities": 1766,
+      "eligible_12p5_total": 1057,
+      "eligible_5fps_total": 705,
+      "12p5_only": 384,
+      "ineligible": 744,
+      "5fps_only": 2
+    },
+    "test": {
+      "both": 794,
+      "total_entities": 1913,
+      "eligible_12p5_total": 1210,
+      "eligible_5fps_total": 795,
+      "ineligible": 759,
+      "12p5_only": 466,
+      "5fps_only": 1
+    },
+    "excluded_v30": {
+      "ineligible": 558,
+      "total_entities": 1313,
+      "both": 479,
+      "eligible_12p5_total": 754,
+      "eligible_5fps_total": 480,
+      "12p5_only": 275,
+      "5fps_only": 1
+    }
+  },
+  "newly_eligible_12p5_only_segments_by_annotation": {
+    "train": {
+      "manually_verified": 213,
+      "conflicting_review_needed": 2,
+      "accepted_matlab_normal": 1365,
+      "unlabelled_neutral_scene": 56,
+      "unlabelled_abnormal_scene": 658
+    },
+    "val": {
+      "accepted_matlab_normal": 232,
+      "unlabelled_abnormal_scene": 133,
+      "unlabelled_neutral_scene": 21
+    },
+    "test": {
+      "accepted_matlab_normal": 281,
+      "unlabelled_abnormal_scene": 195,
+      "manually_verified": 1
+    },
+    "excluded_v30": {
+      "accepted_matlab_normal": 275
+    }
+  },
+  "newly_eligible_12p5_only_entities_by_annotation": {
+    "train": {
+      "manually_verified": 213,
+      "conflicting_review_needed": 1,
+      "accepted_matlab_normal": 1365,
+      "unlabelled_neutral_scene": 56,
+      "unlabelled_abnormal_scene": 655
+    },
+    "val": {
+      "accepted_matlab_normal": 232,
+      "unlabelled_abnormal_scene": 133,
+      "unlabelled_neutral_scene": 21
+    },
+    "test": {
+      "accepted_matlab_normal": 280,
+      "unlabelled_abnormal_scene": 194,
+      "manually_verified": 1
+    },
+    "excluded_v30": {
+      "accepted_matlab_normal": 275
+    }
+  },
+  "training_workload_by_scene_hint": {
+    "Abnormal": {
+      "newly_eligible_segments": 260,
+      "newly_eligible_entities": 260,
+      "already_manually_verified_entities": 67,
+      "unlabelled_candidate_entities": 193,
+      "unique_source_videos": 4,
+      "source_videos": [
+        "V01",
+        "V10",
+        "V11",
+        "V31"
+      ],
+      "valid_12p5_windows": 695
+    },
+    "Congestion": {
+      "newly_eligible_segments": 93,
+      "newly_eligible_entities": 93,
+      "already_manually_verified_entities": 1,
+      "unlabelled_candidate_entities": 92,
+      "unique_source_videos": 4,
+      "source_videos": [
+        "V10",
+        "V11",
+        "V19",
+        "V20"
+      ],
+      "valid_12p5_windows": 265
+    },
+    "Fight": {
+      "newly_eligible_segments": 274,
+      "newly_eligible_entities": 274,
+      "already_manually_verified_entities": 1,
+      "unlabelled_candidate_entities": 273,
+      "unique_source_videos": 5,
+      "source_videos": [
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V31"
+      ],
+      "valid_12p5_windows": 638
+    },
+    "Neutral": {
+      "newly_eligible_segments": 1446,
+      "newly_eligible_entities": 1446,
+      "already_manually_verified_entities": 81,
+      "unlabelled_candidate_entities": 1365,
+      "unique_source_videos": 19,
+      "source_videos": [
+        "V01",
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V08",
+        "V09",
+        "V10",
+        "V11",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V19",
+        "V20",
+        "V21",
+        "V22",
+        "V23",
+        "V24"
+      ],
+      "valid_12p5_windows": 3553
+    },
+    "Nothing": {
+      "newly_eligible_segments": 57,
+      "newly_eligible_entities": 57,
+      "already_manually_verified_entities": 1,
+      "unlabelled_candidate_entities": 56,
+      "unique_source_videos": 9,
+      "source_videos": [
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V08",
+        "V09",
+        "V10",
+        "V11",
+        "V20"
+      ],
+      "valid_12p5_windows": 117
+    },
+    "Panic": {
+      "newly_eligible_segments": 164,
+      "newly_eligible_entities": 164,
+      "already_manually_verified_entities": 62,
+      "unlabelled_candidate_entities": 102,
+      "unique_source_videos": 9,
+      "source_videos": [
+        "V01",
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V08",
+        "V09",
+        "V10",
+        "V11"
+      ],
+      "valid_12p5_windows": 382
+    }
+  }
+}

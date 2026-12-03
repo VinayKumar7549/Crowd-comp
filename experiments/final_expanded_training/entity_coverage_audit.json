@@ -1,0 +1,29 @@
+{
+  "total_entities_on_disk": 15687,
+  "video_30_excluded_entities": 1313,
+  "active_benchmark_entities_all_30_videos": 14374,
+  "eligibility_5fps_span_ge_16": {
+    "count": 6333,
+    "percentage": 44.06,
+    "ineligible_short_lived_count": 8041,
+    "ineligible_percentage": 55.94
+  },
+  "eligibility_12p5fps_span_ge_7": {
+    "count": 9268,
+    "percentage": 64.48,
+    "ineligible_short_lived_count": 5106,
+    "ineligible_percentage": 35.52
+  },
+  "relative_gain_12p5_vs_5fps": {
+    "additional_eligible_entities": 2935,
+    "absolute_coverage_gain_percentage": 20.42
+  },
+  "supervised_candidate_entity_subset": {
+    "description": "Unique entities appearing in supervised_clips_expanded.csv (entities with annotations or scene tracks)",
+    "total_supervised_candidate_entities": 7524,
+    "eligible_generating_valid_12p5fps_clips": 7221,
+    "percentage": 95.97,
+    "ineligible_under_7_frames": 303,
+    "ineligible_percentage": 4.03
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "target_neutral": 3500,
+  "seed": 42,
+  "total_available_train_clips": 124215,
+  "total_selected_train_pool": 16518,
+  "minority_available": 13018,
+  "minority_retained": 13018,
+  "neutral_available": 111197,
+  "neutral_retained": 3500,
+  "unique_neutral_entities_selected": 3500,
+  "before_distribution": {
+    "Neutral": 111197,
+    "Panic": 4674,
+    "Fight": 2633,
+    "Congestion": 712,
+    "Abnormal": 4999
+  },
+  "after_distribution": {
+    "Neutral": 3500,
+    "Panic": 4674,
+    "Fight": 2633,
+    "Congestion": 712,
+    "Abnormal": 4999
+  },
+  "provenance_breakdown": {
+    "all_pool": {
+      "manual_verified": 13724,
+      "accepted_matlab_normal": 2794
+    },
+    "neutral_selected": {
+      "manual_verified": 706,
+      "accepted_matlab_normal": 2794
+    },
+    "minority": {
+      "manual_verified": 13018
+    }
+  },
+  "video_distribution": {
+    "V01": 1630,
+    "V04": 728,
+    "V05": 819,
+    "V06": 1252,
+    "V07": 564,
+    "V08": 441,
+    "V09": 284,
+    "V10": 2458,
+    "V11": 1361,
+    "V14": 634,
+    "V15": 1124,
+    "V16": 1426,
+    "V17": 1136,
+    "V19": 612,
+    "V20": 482,
+    "V31": 643,
+    "V21": 167,
+    "V22": 287,
+    "V23": 224,
+    "V24": 246
+  },
+  "neutral_video_quotas": {
+    "V01": 220,
+    "V04": 117,
+    "V05": 141,
+    "V06": 160,
+    "V07": 110,
+    "V08": 17,
+    "V09": 40,
+    "V10": 369,
+    "V11": 299,
+    "V14": 57,
+    "V15": 135,
+    "V16": 174,
+    "V17": 127,
+    "V19": 222,
+    "V20": 266,
+    "V21": 167,
+    "V22": 287,
+    "V23": 224,
+    "V24": 246,
+    "V31": 122
+  }
+}

@@ -1,0 +1,11 @@
+--- original_backup/multimodal_network.py
++++ current/multimodal_network.py
+@@ -98,7 +98,7 @@
+         # Avoid NaN if an entire sequence is somehow unobserved
+         mask_bool = (mask > 0.5)
+         all_missing = ~mask_bool.any(dim=-1, keepdim=True)
+-        safe_mask = mask_bool | (all_missing.squeeze(-1) if all_missing.any() else False)
++        safe_mask = mask_bool | all_missing
+ 
+         scores = scores.masked_fill(~safe_mask, -1e4)
+         weights = F.softmax(scores, dim=-1).unsqueeze(-1)  # [B, T, 1]

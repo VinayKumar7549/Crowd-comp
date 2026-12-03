@@ -1,0 +1,133 @@
+{
+  "sequence_1": {
+    "entity_id": "V01-C030",
+    "start_frame": 325,
+    "end_frame": 340,
+    "behaviour_label": "Neutral",
+    "label_id": 0,
+    "observed_frames": 16,
+    "missing_frames": 0,
+    "validity_mask": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "archive_valid": 1,
+    "supervised_training_valid": 1,
+    "validity_reason": "valid",
+    "visual_tensor_shape": [
+      16,
+      3,
+      160,
+      160
+    ],
+    "numerical_tensor_shape": [
+      16,
+      21
+    ],
+    "mask_tensor_shape": [
+      16
+    ]
+  },
+  "sequence_2": {
+    "entity_id": "V01-C034",
+    "start_frame": 365,
+    "end_frame": 380,
+    "behaviour_label": "Neutral",
+    "label_id": 0,
+    "observed_frames": 15,
+    "missing_frames": 1,
+    "validity_mask": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "archive_valid": 1,
+    "supervised_training_valid": 1,
+    "validity_reason": "valid",
+    "visual_tensor_shape": [
+      16,
+      3,
+      160,
+      160
+    ],
+    "numerical_tensor_shape": [
+      16,
+      21
+    ],
+    "mask_tensor_shape": [
+      16
+    ],
+    "zero_padding_verified": true
+  },
+  "sequence_3": {
+    "entity_id": "V01-C059",
+    "start_frame": 672,
+    "end_frame": 687,
+    "behaviour_label": "Mixed",
+    "label_id": -1,
+    "observed_frames": 16,
+    "missing_frames": 0,
+    "validity_mask": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "archive_valid": 1,
+    "supervised_training_valid": 0,
+    "validity_reason": "non_supervised_label_Mixed",
+    "visual_tensor_shape": [
+      16,
+      3,
+      160,
+      160
+    ],
+    "numerical_tensor_shape": [
+      16,
+      21
+    ],
+    "mask_tensor_shape": [
+      16
+    ],
+    "excluded_from_supervised_training": true
+  }
+}

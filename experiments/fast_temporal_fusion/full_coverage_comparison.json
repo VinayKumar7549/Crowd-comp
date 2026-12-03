@@ -1,0 +1,43 @@
+{
+  "total_validation_entities": 1766,
+  "verified_validation_entities": 234,
+  "5fps_config": {
+    "required_span_frames": 16,
+    "required_duration_seconds": 0.6,
+    "all_entities_covered": 770,
+    "all_coverage_pct": 43.60135900339751,
+    "all_insufficient_evidence_count": 996,
+    "all_insufficient_evidence_pct": 56.39864099660249,
+    "verified_entities_covered": 233,
+    "verified_coverage_pct": 99.57264957264957
+  },
+  "12p5fps_config": {
+    "required_span_frames": 7,
+    "required_duration_seconds": 0.24,
+    "all_entities_covered": 1121,
+    "all_coverage_pct": 63.47678369195923,
+    "all_insufficient_evidence_count": 645,
+    "all_insufficient_evidence_pct": 36.523216308040766,
+    "verified_entities_covered": 233,
+    "verified_coverage_pct": 99.57264957264957
+  },
+  "coverage_delta": {
+    "additional_entities_classified": 351,
+    "absolute_coverage_gain_pct": 19.875424688561722,
+    "relative_coverage_gain_pct": 45.58441558441558,
+    "reduction_in_insufficient_evidence_pct": 35.24096385542169
+  },
+  "gained_entity_breakdown_by_type": {
+    "isolated_person": 62,
+    "small_group": 200,
+    "crowd_cluster": 89
+  },
+  "gained_entity_breakdown_by_label": {
+    "Neutral": 219,
+    "Abnormal": 49,
+    "Panic": 11,
+    "Nothing": 13,
+    "Fight": 11,
+    "Congestion": 48
+  }
+}
