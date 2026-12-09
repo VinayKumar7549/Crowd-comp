@@ -1,0 +1,45 @@
+{
+  "target_k_per_class": 5000,
+  "total_balanced_clips": 25000,
+  "raw_valid_train_counts": {
+    "Neutral_total": 110948,
+    "Neutral_hard": 29150,
+    "Neutral_normal": 81798,
+    "Panic": 4889,
+    "Fight": 2847,
+    "Congestion": 778,
+    "Abnormal": 5202
+  },
+  "balanced_breakdown": {
+    "Neutral": {
+      "original_kept": 5000,
+      "hard_neutral_kept": 3000,
+      "normal_neutral_kept": 2000,
+      "upsampled_copies": 0,
+      "total": 5000
+    },
+    "Panic": {
+      "original_kept": 4889,
+      "upsampled_copies": 111,
+      "duplication_factor": 1.02,
+      "total": 5000
+    },
+    "Fight": {
+      "original_kept": 2847,
+      "upsampled_copies": 2153,
+      "duplication_factor": 1.76,
+      "total": 5000
+    },
+    "Congestion": {
+      "original_kept": 778,
+      "upsampled_copies": 4222,
+      "duplication_factor": 6.43,
+      "total": 5000
+    },
+    "Abnormal": {
+      "original_kept": 5000,
+      "upsampled_copies": 0,
+      "total": 5000
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "best_epoch": 2,
+  "validation": {
+    "overall": {
+      "count": 7191,
+      "mean_alpha_vis": 0.7961219549179077,
+      "std_alpha_vis": 0.14463703334331512,
+      "mean_alpha_num": 0.2038780301809311,
+      "std_alpha_num": 0.14463701844215393
+    },
+    "per_class": {
+      "Neutral": {
+        "count": 5287,
+        "mean_alpha_vis": 0.827167809009552,
+        "std_alpha_vis": 0.10268101841211319,
+        "mean_alpha_num": 0.172832190990448,
+        "std_alpha_num": 0.10268101841211319
+      },
+      "Panic": {
+        "count": 300,
+        "mean_alpha_vis": 0.39951449632644653,
+        "std_alpha_vis": 0.19857241213321686,
+        "mean_alpha_num": 0.6004855632781982,
+        "std_alpha_num": 0.19857241213321686
+      },
+      "Fight": {
+        "count": 130,
+        "mean_alpha_vis": 0.7723120450973511,
+        "std_alpha_vis": 0.09663567692041397,
+        "mean_alpha_num": 0.22768795490264893,
+        "std_alpha_num": 0.09663567692041397
+      },
+      "Congestion": {
+        "count": 785,
+        "mean_alpha_vis": 0.7859470844268799,
+        "std_alpha_vis": 0.11398480832576752,
+        "mean_alpha_num": 0.21405291557312012,
+        "std_alpha_num": 0.11398480832576752
+      },
+      "Abnormal": {
+        "count": 689,
+        "mean_alpha_vis": 0.7466669082641602,
+        "std_alpha_vis": 0.1585685759782791,
+        "mean_alpha_num": 0.25333306193351746,
+        "std_alpha_num": 0.15856856107711792
+      }
+    }
+  },
+  "test": {
+    "overall": {
+      "count": 7187,
+      "mean_alpha_vis": 0.7972818613052368,
+      "std_alpha_vis": 0.13406789302825928,
+      "mean_alpha_num": 0.2027181088924408,
+      "std_alpha_num": 0.13406789302825928
+    },
+    "per_class": {
+      "Neutral": {
+        "count": 5585,
+        "mean_alpha_vis": 0.8230203986167908,
+        "std_alpha_vis": 0.10497604310512543,
+        "mean_alpha_num": 0.17697958648204803,
+        "std_alpha_num": 0.10497604310512543
+      },
+      "Panic": {
+        "count": 303,
+        "mean_alpha_vis": 0.5054136514663696,
+        "std_alpha_vis": 0.1729845106601715,
+        "mean_alpha_num": 0.49458634853363037,
+        "std_alpha_num": 0.17298449575901031
+      },
+      "Fight": {
+        "count": 220,
+        "mean_alpha_vis": 0.7773968577384949,
+        "std_alpha_vis": 0.09395565837621689,
+        "mean_alpha_num": 0.22260308265686035,
+        "std_alpha_num": 0.09395565837621689
+      },
+      "Congestion": {
+        "count": 249,
+        "mean_alpha_vis": 0.6759747862815857,
+        "std_alpha_vis": 0.13168860971927643,
+        "mean_alpha_num": 0.3240252137184143,
+        "std_alpha_num": 0.13168860971927643
+      },
+      "Abnormal": {
+        "count": 830,
+        "mean_alpha_vis": 0.7723017930984497,
+        "std_alpha_vis": 0.1494016945362091,
+        "mean_alpha_num": 0.2276981621980667,
+        "std_alpha_num": 0.1494016945362091
+      }
+    }
+  }
+}

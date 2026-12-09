@@ -56,6 +56,89 @@ DEFAULT_CHECKPOINT = "models/best_multimodal_balanced_fusion_fps5_t4_step5.pt"
 DEFAULT_CALIBRATION = "experiments/balanced_fusion_v2/selected_calibration.json"
 
 
+def infer_model_type_from_state_dict(state_dict: dict) -> str:
+    """Auto-detects model architecture from checkpoint state_dict keys."""
+    keys = list(state_dict.keys())
+    if any(k.startswith("adaptive_fusion.") for k in keys):
+        return "step3_adaptive_x3d"
+    if any(k.startswith("visual_branch.stem_and_stages.") or k.startswith("visual_branch.visual_proj.") for k in keys):
+        return "step2_x3d"
+    return "mobilenet"
+
+
+def load_behaviour_model(
+    ckpt_path: str,
+    model_type: str,
+    num_numerical_features: int,
+    mode: str,
+    device: torch.device,
+) -> tuple[torch.nn.Module, str, dict]:
+    """Loads Candidate B/MobileNetV3, Step 2 X3D-XS, or Step 3 Adaptive GMU model."""
+    ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
+    sd = ckpt["model_state_dict"] if "model_state_dict" in ckpt else ckpt
+    resolved_type = infer_model_type_from_state_dict(sd) if model_type == "auto" else model_type
+
+    if resolved_type == "mobilenet":
+        model = CrowdMultimodalNetwork(
+            num_classes=5,
+            num_numerical_features=num_numerical_features,
+            mode=mode,
+            pretrained_visual=False,
+        ).to(device)
+    elif resolved_type == "step2_x3d":
+        from experiments.step2_3dcnn_backbone.model_step2_3dcnn import CrowdMultimodalX3DXS
+        model = CrowdMultimodalX3DXS(
+            num_classes=5,
+            num_numerical_features=num_numerical_features,
+            pretrained_visual=False,
+        ).to(device)
+    elif resolved_type == "step3_adaptive_x3d":
+        from experiments.step3_adaptive_fusion.model_step3_adaptive import CrowdMultimodalAdaptiveX3DXS
+        model = CrowdMultimodalAdaptiveX3DXS(
+            num_classes=5,
+            num_numerical_features=num_numerical_features,
+            pretrained_visual=False,
+        ).to(device)
+    else:
+        raise ValueError(f"Unsupported model_type: {resolved_type}")
+
+    model.load_state_dict(sd)
+    model.eval()
+    return model, resolved_type, ckpt
+
+
+def parse_calibration_file(calib_path: str, device: torch.device) -> tuple[torch.Tensor | None, float, float, str]:
+    """
+    Loads prior calibration JSON. Supports:
+      - Standard logit subtraction (Candidate B): logits - tau * log(prior)
+      - Step 3 empirical prior addition (if 'val_empirical_prior' / adjustment_sign=='add'): logits + tau * log(prior)
+    Returns (log_prior_tensor, tau, sign, description).
+    """
+    if not calib_path or calib_path.lower() == "none":
+        return None, 0.0, -1.0, "raw_argmax (tau=0.0)"
+    p = Path(calib_path)
+    if not p.exists():
+        return None, 0.0, -1.0, "raw_argmax (file missing, tau=0.0)"
+
+    with open(p, "r", encoding="utf-8") as f:
+        meta = json.load(f)
+
+    if "val_empirical_prior" in meta and "selected_tau" in meta and "prior_vector" not in meta:
+        tau = float(meta["selected_tau"])
+        pvec = np.array(meta["val_empirical_prior"], dtype=np.float32)
+        sign = 1.0
+        formula = f"logits + {tau:.2f} * log(val_empirical_prior)"
+    else:
+        tau = float(meta.get("tau", meta.get("selected_tau", 0.0)))
+        pvec = np.array(meta.get("prior_vector", meta.get("class_priors", [0.2] * 5)), dtype=np.float32)
+        sign = 1.0 if meta.get("adjustment_sign", "subtract") == "add" else -1.0
+        op = "+" if sign > 0 else "-"
+        formula = f"logits {op} {tau:.2f} * log({meta.get('prior_name', 'prior')})"
+
+    log_prior = torch.tensor(np.log(pvec + 1e-12), dtype=torch.float32, device=device)
+    return log_prior, tau, sign, formula
+
+
 def _safe_float(val, default: float = 0.0) -> float:
     try:
         v = float(val)
@@ -452,7 +535,10 @@ def main():
     parser.add_argument("--fast_checkpoint", type=str, default="models/best_multimodal_fast_fusion_fps12p5_t4_step2.pt",
                         help="Checkpoint for 12.5 FPS temporal configuration")
     parser.add_argument("--fast_calibration", type=str, default="experiments/fast_temporal_fusion/selected_calibration.json",
-                        help="Calibration JSON for 12.5 FPS temporal configuration")
+                        help="Calibration JSON for 12.5 FPS temporal configuration (pass 'none' for raw tau=0.0)")
+    parser.add_argument("--model_type", type=str, default="auto",
+                        choices=["auto", "mobilenet", "step2_x3d", "step3_adaptive_x3d"],
+                        help="Model architecture ('auto' inspects checkpoint keys cleanly)")
 
     # Reliability & visualization flags
     parser.add_argument("--inference_mode", type=str, default="causal_reliable",
@@ -531,13 +617,12 @@ def main():
     # 4. Load Model, Calibration & Normalization
     print("\n[Step 3/4] Running Multimodal DNN Behaviour Recognition...")
     device = torch.device("cuda" if torch.cuda.is_available() and args.device != "cpu" else "cpu")
-    ckpt = torch.load(args.checkpoint, map_location=device, weights_only=True)
-    mode = ckpt.get("mode", "fusion")
+    active_ckpt_path = args.fast_checkpoint if args.temporal_config == "fps12p5_t4_step2" else args.checkpoint
 
     norm_stats = torch.load("final_dataset/train_norm_stats.pt", map_location="cpu", weights_only=True)
     norm_means = norm_stats["means"].numpy()
     norm_stds = norm_stats["stds"].numpy()
-    feature_keys = ckpt.get("feature_keys", list(norm_stats["feature_keys"]))
+    default_feature_keys = list(norm_stats["feature_keys"])
 
     if args.input_fps is not None and args.input_fps > 0:
         source_fps = float(args.input_fps)
@@ -557,35 +642,23 @@ def main():
 
     # Temporal configuration parameters
     print(f"\n[Temporal Configuration] Active mode: {args.temporal_config.upper()}")
-    calib_meta_5, log_prior_tensor_5, tau_val_5 = None, None, 0.0
-    calib_meta_12, log_prior_tensor_12, tau_val_12 = None, None, 0.0
-
-    # Load 5 FPS calibration
-    if args.calibration and args.calibration.lower() != "none" and Path(args.calibration).exists():
-        with open(args.calibration, "r", encoding="utf-8") as f:
-            calib_meta_5 = json.load(f)
-        tau_val_5 = float(calib_meta_5["tau"])
-        pvec5 = np.array(calib_meta_5.get("prior_vector", calib_meta_5.get("class_priors")), dtype=np.float32)
-        log_prior_tensor_5 = torch.tensor(np.log(pvec5 + 1e-12), dtype=torch.float32, device=device)
-        print(f"  5 FPS Calibration: tau={tau_val_5}, prior={calib_meta_5.get('prior_name')}")
-
-    # Load 12.5 FPS calibration
-    if args.fast_calibration and args.fast_calibration.lower() != "none" and Path(args.fast_calibration).exists():
-        with open(args.fast_calibration, "r", encoding="utf-8") as f:
-            calib_meta_12 = json.load(f)
-        tau_val_12 = float(calib_meta_12["tau"])
-        pvec12 = np.array(calib_meta_12.get("prior_vector", calib_meta_12.get("class_priors")), dtype=np.float32)
-        log_prior_tensor_12 = torch.tensor(np.log(pvec12 + 1e-12), dtype=torch.float32, device=device)
-        print(f"  12.5 FPS Calibration: tau={tau_val_12}, prior={calib_meta_12.get('prior_name')}")
+    log_prior_tensor_5, tau_val_5, sign_val_5, formula_5 = parse_calibration_file(args.calibration, device)
+    log_prior_tensor_12, tau_val_12, sign_val_12, formula_12 = parse_calibration_file(args.fast_calibration, device)
+    print(f"  5 FPS Calibration:    {formula_5}")
+    print(f"  12.5 FPS Calibration: {formula_12}")
 
     # Checkpoint loading
-    active_ckpt_path = args.fast_checkpoint if args.temporal_config == "fps12p5_t4_step2" else args.checkpoint
-    print(f"  Loading model checkpoint from {active_ckpt_path}...")
-    active_ckpt = torch.load(active_ckpt_path, map_location=device, weights_only=False)
-
-    model = CrowdMultimodalNetwork(num_classes=5, num_numerical_features=len(feature_keys), mode=mode, pretrained_visual=False).to(device)
-    model.load_state_dict(active_ckpt["model_state_dict"])
-    model.eval()
+    print(f"  Loading model checkpoint from {active_ckpt_path} (model_type={args.model_type})...")
+    if device.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(device)
+    model, resolved_model_type, active_ckpt = load_behaviour_model(
+        active_ckpt_path, args.model_type, len(default_feature_keys), "fusion", device
+    )
+    mode = active_ckpt.get("mode", "fusion")
+    feature_keys = active_ckpt.get("feature_keys", default_feature_keys)
+    print(f"  Resolved architecture: {resolved_model_type} (mode={mode}, params={sum(p.numel() for p in model.parameters()):,})")
+    if device.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(device)
 
     # Group entity observations
     entities_data = defaultdict(dict)
@@ -629,8 +702,10 @@ def main():
                     feature_keys, norm_means, norm_stds, mode, device, pad_frac, interp_mode
                 )
                 with torch.no_grad():
-                    logits = model(v_t if mode != "numerical_only" else None, n_t if mode != "visual_only" else None, m_t)
-                    adj_logits = logits - tau_val * log_prior_tensor if log_prior_tensor is not None else logits
+                    use_amp = device.type == "cuda" and resolved_model_type in ("step2_x3d", "step3_adaptive_x3d")
+                    with torch.amp.autocast("cuda", enabled=use_amp):
+                        logits = model(v_t if mode != "numerical_only" else None, n_t if mode != "visual_only" else None, m_t).float()
+                    adj_logits = logits + (sign_val_5 * tau_val_5 * log_prior_tensor_5) if log_prior_tensor_5 is not None else logits
                     probs = torch.softmax(adj_logits, dim=1)[0].cpu().numpy()
                 cid = int(np.argmax(probs))
                 window_preds.append((CLASS_NAMES[cid], float(probs[cid])))
@@ -674,30 +749,35 @@ def main():
                     cur_min_span = 16
                     cur_log_prior = log_prior_tensor_5
                     cur_tau = tau_val_5
+                    cur_sign = sign_val_5
                     cur_rate_name = "5fps"
                 elif elapsed_span >= 7:
                     cur_step = 2
                     cur_min_span = 7
                     cur_log_prior = log_prior_tensor_12
                     cur_tau = tau_val_12
+                    cur_sign = sign_val_12
                     cur_rate_name = "12.5fps"
                 else:
                     cur_step = 2
                     cur_min_span = 7
                     cur_log_prior = log_prior_tensor_12
                     cur_tau = tau_val_12
+                    cur_sign = sign_val_12
                     cur_rate_name = "observing"
             elif args.temporal_config == "fps12p5_t4_step2":
                 cur_step = 2
                 cur_min_span = 7
                 cur_log_prior = log_prior_tensor_12
                 cur_tau = tau_val_12
+                cur_sign = sign_val_12
                 cur_rate_name = "12.5fps"
             else:  # fps5_t4_step5
                 cur_step = 5
                 cur_min_span = 16
                 cur_log_prior = log_prior_tensor_5
                 cur_tau = tau_val_5
+                cur_sign = sign_val_5
                 cur_rate_name = "5fps"
 
             # Causal backward window ending at fn: [fn - 3*step, fn - 2*step, fn - step, fn]
@@ -719,8 +799,10 @@ def main():
                     feature_keys, norm_means, norm_stds, mode, device, pad_frac, interp_mode
                 )
                 with torch.no_grad():
-                    logits = model(v_t if mode != "numerical_only" else None, n_t if mode != "visual_only" else None, m_t)
-                    adj_logits = logits - cur_tau * cur_log_prior if cur_log_prior is not None else logits
+                    use_amp = device.type == "cuda" and resolved_model_type in ("step2_x3d", "step3_adaptive_x3d")
+                    with torch.amp.autocast("cuda", enabled=use_amp):
+                        logits = model(v_t if mode != "numerical_only" else None, n_t if mode != "visual_only" else None, m_t).float()
+                    adj_logits = logits + (cur_sign * cur_tau * cur_log_prior) if cur_log_prior is not None else logits
                     probs = torch.softmax(adj_logits, dim=1)[0].cpu().numpy()
 
                 raw_cid = int(np.argmax(probs))
@@ -903,14 +985,17 @@ def main():
         print(f"  Rendered annotated video to {out_vid_path} at {source_fps:.2f} FPS")
 
     total_dur = time.time() - t_start
+    peak_vram_mb = (torch.cuda.max_memory_allocated(device) / (1024 ** 2)) if device.type == "cuda" else 0.0
     summary_payload = {
         "input_source": str(input_path),
-        "checkpoint": str(args.checkpoint),
+        "checkpoint": str(active_ckpt_path),
+        "model_type": resolved_model_type,
         "inference_mode": args.inference_mode,
         "start_frame": args.start_frame,
         "total_frames_processed": len(ordered_frame_nums),
         "processing_time_seconds": float(total_dur),
         "fps_throughput": float(len(ordered_frame_nums) / max(0.1, total_dur)),
+        "peak_vram_mb": round(float(peak_vram_mb), 1),
         "total_canonical_entities": len(entities_data),
         "total_valid_windows_evaluated": len(window_records),
         "detected_entity_summary": dict(entity_final_summary),
@@ -927,8 +1012,10 @@ def main():
         "calibration": {
             "applied_5fps": bool(log_prior_tensor_5 is not None),
             "tau_5fps": tau_val_5 if log_prior_tensor_5 is not None else 0.0,
+            "formula_5fps": formula_5,
             "applied_12fps": bool(log_prior_tensor_12 is not None),
             "tau_12fps": tau_val_12 if log_prior_tensor_12 is not None else 0.0,
+            "formula_12fps": formula_12,
         },
         "fps_metadata": {
             "source_fps": float(source_fps),

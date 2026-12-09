@@ -74,9 +74,15 @@ experiments/**/snapshots/
 experiments/**/expanded_eval_manifests/
 experiments/**/supervised_clips*.csv
 experiments/**/selected_train*_samples.csv
+experiments/**/balanced_train_manifest.csv
 experiments/**/val_window_predictions.csv
 experiments/**/*prediction_order.csv
 experiments/**/live_progress.txt
+
+# =========================
+# Academic Submission Packages (Local PDFs, ZIPs & LaTeX)
+# =========================
+FINAL_ACADEMIC_SUBMISSION/
 
 # =========================
 # Backups, Archives & Temporary Scratch
