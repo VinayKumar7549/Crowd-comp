@@ -78,6 +78,7 @@ experiments/**/balanced_train_manifest.csv
 experiments/**/val_window_predictions.csv
 experiments/**/*prediction_order.csv
 experiments/**/live_progress.txt
+experiments/**/v2_cache/
 
 # =========================
 # Academic Submission Packages (Local PDFs, ZIPs & LaTeX)

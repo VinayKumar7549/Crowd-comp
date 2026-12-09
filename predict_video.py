@@ -59,6 +59,8 @@ DEFAULT_CALIBRATION = "experiments/balanced_fusion_v2/selected_calibration.json"
 def infer_model_type_from_state_dict(state_dict: dict) -> str:
     """Auto-detects model architecture from checkpoint state_dict keys."""
     keys = list(state_dict.keys())
+    if any(k.startswith("num_classifier.") for k in keys):
+        return "step6c_adaptive_x3d"
     if any(k.startswith("adaptive_fusion.") for k in keys):
         return "step3_adaptive_x3d"
     if any(k.startswith("visual_branch.stem_and_stages.") or k.startswith("visual_branch.visual_proj.") for k in keys):
@@ -73,7 +75,7 @@ def load_behaviour_model(
     mode: str,
     device: torch.device,
 ) -> tuple[torch.nn.Module, str, dict]:
-    """Loads Candidate B/MobileNetV3, Step 2 X3D-XS, or Step 3 Adaptive GMU model."""
+    """Loads Candidate B/MobileNetV3, Step 2 X3D-XS, Step 3-5 Adaptive GMU, or Step 6C model."""
     ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
     sd = ckpt["model_state_dict"] if "model_state_dict" in ckpt else ckpt
     resolved_type = infer_model_type_from_state_dict(sd) if model_type == "auto" else model_type
@@ -99,6 +101,13 @@ def load_behaviour_model(
             num_numerical_features=num_numerical_features,
             pretrained_visual=False,
         ).to(device)
+    elif resolved_type == "step6c_adaptive_x3d":
+        from experiments.step6c_feature_v2.model_step6c import CrowdMultimodalStep6C
+        model = CrowdMultimodalStep6C(
+            num_classes=5,
+            num_numerical_features=num_numerical_features,
+            pretrained_visual=False,
+        ).to(device)
     else:
         raise ValueError(f"Unsupported model_type: {resolved_type}")
 
@@ -107,36 +116,42 @@ def load_behaviour_model(
     return model, resolved_type, ckpt
 
 
-def parse_calibration_file(calib_path: str, device: torch.device) -> tuple[torch.Tensor | None, float, float, str]:
+def parse_calibration_file(calib_path: str, device: torch.device) -> tuple[torch.Tensor | None, float, float, float, str]:
     """
     Loads prior calibration JSON. Supports:
-      - Standard logit subtraction (Candidate B): logits - tau * log(prior)
-      - Step 3 empirical prior addition (if 'val_empirical_prior' / adjustment_sign=='add'): logits + tau * log(prior)
-    Returns (log_prior_tensor, tau, sign, description).
+      - Standard logit subtraction (Candidate B): logits / T - tau * log(prior)
+      - Step 3/5/6 empirical prior addition:     logits / T + tau * log(prior)
+    Returns (log_prior_tensor, tau, sign, temperature, description).
     """
     if not calib_path or calib_path.lower() == "none":
-        return None, 0.0, -1.0, "raw_argmax (tau=0.0)"
+        return None, 0.0, -1.0, 1.0, "raw_argmax (tau=0.0, T=1.0)"
     p = Path(calib_path)
     if not p.exists():
-        return None, 0.0, -1.0, "raw_argmax (file missing, tau=0.0)"
+        return None, 0.0, -1.0, 1.0, "raw_argmax (file missing, tau=0.0, T=1.0)"
 
     with open(p, "r", encoding="utf-8") as f:
         meta = json.load(f)
+
+    temp = float(meta.get("temperature", 1.0))
+    if temp <= 0.0:
+        temp = 1.0
 
     if "val_empirical_prior" in meta and "selected_tau" in meta and "prior_vector" not in meta:
         tau = float(meta["selected_tau"])
         pvec = np.array(meta["val_empirical_prior"], dtype=np.float32)
         sign = 1.0
-        formula = f"logits + {tau:.2f} * log(val_empirical_prior)"
+        temp_str = f" / {temp:.3f}" if abs(temp - 1.0) > 1e-4 else ""
+        formula = f"logits{temp_str} + {tau:.2f} * log(val_empirical_prior)"
     else:
         tau = float(meta.get("tau", meta.get("selected_tau", 0.0)))
         pvec = np.array(meta.get("prior_vector", meta.get("class_priors", [0.2] * 5)), dtype=np.float32)
         sign = 1.0 if meta.get("adjustment_sign", "subtract") == "add" else -1.0
         op = "+" if sign > 0 else "-"
-        formula = f"logits {op} {tau:.2f} * log({meta.get('prior_name', 'prior')})"
+        temp_str = f" / {temp:.3f}" if abs(temp - 1.0) > 1e-4 else ""
+        formula = f"logits{temp_str} {op} {tau:.2f} * log({meta.get('prior_name', 'prior')})"
 
     log_prior = torch.tensor(np.log(pvec + 1e-12), dtype=torch.float32, device=device)
-    return log_prior, tau, sign, formula
+    return log_prior, tau, sign, temp, formula
 
 
 def _safe_float(val, default: float = 0.0) -> float:
@@ -438,23 +453,31 @@ def build_window_tensors(
     device: torch.device,
     pad_frac: float,
     interpolation: int,
+    patch_cache: dict | None = None,
 ):
-    m_tensor = torch.tensor([mask_flags], dtype=torch.float32, device=device)
-    v_tensor = torch.zeros((1, 4, 3, 160, 160), dtype=torch.float32, device=device)
+    m_tensor = torch.tensor(mask_flags, dtype=torch.float32)
+    v_tensor = torch.zeros((4, 3, 160, 160), dtype=torch.float32)
     if mode != "numerical_only":
         for t, fn in enumerate(sampled_frames):
             if mask_flags[t] > 0.5 and fn in frames_dict:
-                patch = extract_patch_from_frame(
-                    frames_dict[fn],
-                    frame_map[fn]["bbox"],
-                    target_size=(160, 160),
-                    pad_frac=pad_frac,
-                    interpolation=interpolation,
-                )
-                rgb = cv2.cvtColor(patch, cv2.COLOR_BGR2RGB)
-                v_tensor[0, t] = torch.from_numpy(rgb.transpose(2, 0, 1)).float() / 255.0
+                cache_key = (eid, fn)
+                if patch_cache is not None and cache_key in patch_cache:
+                    v_tensor[t] = patch_cache[cache_key]
+                else:
+                    patch = extract_patch_from_frame(
+                        frames_dict[fn],
+                        frame_map[fn]["bbox"],
+                        target_size=(160, 160),
+                        pad_frac=pad_frac,
+                        interpolation=interpolation,
+                    )
+                    rgb = cv2.cvtColor(patch, cv2.COLOR_BGR2RGB)
+                    t_img = torch.from_numpy(rgb.transpose(2, 0, 1)).float() / 255.0
+                    if patch_cache is not None:
+                        patch_cache[cache_key] = t_img
+                    v_tensor[t] = t_img
 
-    n_tensor = torch.zeros((1, 4, len(feature_keys)), dtype=torch.float32, device=device)
+    n_tensor = torch.zeros((4, len(feature_keys)), dtype=torch.float32)
     if mode != "visual_only":
         for t, fn in enumerate(sampled_frames):
             if mask_flags[t] > 0.5:
@@ -464,8 +487,69 @@ def build_window_tensors(
                     val = _safe_float(raw_r.get(k, 0.0), 0.0)
                     raw_v.append(val)
                 norm_v = (np.array(raw_v, dtype=np.float32) - norm_means) / norm_stds
-                n_tensor[0, t] = torch.from_numpy(norm_v)
+                n_tensor[t] = torch.from_numpy(norm_v)
     return v_tensor, n_tensor, m_tensor
+
+
+def evaluate_windows_batched(
+    model: torch.nn.Module,
+    window_specs: list[dict],
+    entities_data: dict,
+    frames_dict: dict,
+    feat_lookup: dict,
+    feature_keys: list[str],
+    norm_means: np.ndarray,
+    norm_stds: np.ndarray,
+    mode: str,
+    device: torch.device,
+    pad_frac: float,
+    interpolation: int,
+    resolved_model_type: str,
+    batch_size: int = 32,
+) -> list[np.ndarray]:
+    """Evaluates all scheduled sliding windows in GPU mini-batches, returning raw logits per window."""
+    if not window_specs:
+        return []
+    patch_cache = {}
+    use_amp = device.type == "cuda" and resolved_model_type in ("step2_x3d", "step3_adaptive_x3d", "step6c_adaptive_x3d")
+    bs = max(1, int(batch_size))
+    out_logits: list[np.ndarray] = []
+
+    with torch.no_grad():
+        for start in range(0, len(window_specs), bs):
+            chunk = window_specs[start:start + bs]
+            v_list, n_list, m_list = [], [], []
+            for spec in chunk:
+                eid = spec["eid"]
+                v_t, n_t, m_t = build_window_tensors(
+                    spec["sampled_frames"],
+                    spec["mask_flags"],
+                    eid,
+                    entities_data[eid],
+                    frames_dict,
+                    feat_lookup,
+                    feature_keys,
+                    norm_means,
+                    norm_stds,
+                    mode,
+                    device,
+                    pad_frac,
+                    interpolation,
+                    patch_cache=patch_cache,
+                )
+                v_list.append(v_t)
+                n_list.append(n_t)
+                m_list.append(m_t)
+
+            v_b = torch.stack(v_list, dim=0).to(device, non_blocking=True) if mode != "numerical_only" else None
+            n_b = torch.stack(n_list, dim=0).to(device, non_blocking=True) if mode != "visual_only" else None
+            m_b = torch.stack(m_list, dim=0).to(device, non_blocking=True)
+            with torch.amp.autocast("cuda", enabled=use_amp):
+                logits_b = model(v_b, n_b, m_b).float()
+            logits_np = logits_b.cpu().numpy()
+            for row_idx in range(len(chunk)):
+                out_logits.append(logits_np[row_idx])
+    return out_logits
 
 
 def apply_policy_c_gate(
@@ -537,8 +621,12 @@ def main():
     parser.add_argument("--fast_calibration", type=str, default="experiments/fast_temporal_fusion/selected_calibration.json",
                         help="Calibration JSON for 12.5 FPS temporal configuration (pass 'none' for raw tau=0.0)")
     parser.add_argument("--model_type", type=str, default="auto",
-                        choices=["auto", "mobilenet", "step2_x3d", "step3_adaptive_x3d"],
+                        choices=["auto", "mobilenet", "step2_x3d", "step3_adaptive_x3d", "step6c_adaptive_x3d"],
                         help="Model architecture ('auto' inspects checkpoint keys cleanly)")
+    parser.add_argument("--batch_size", type=int, default=32, help="Batch size for GPU window evaluation (1=sequential)")
+    parser.add_argument("--feature_schema", type=str, default="auto", choices=["auto", "v1", "v2"],
+                        help="Numerical feature schema ('auto' reads checkpoint metadata, defaulting to v1)")
+    parser.add_argument("--norm_stats", type=str, default=None, help="Optional override path for feature norm stats .pt")
 
     # Reliability & visualization flags
     parser.add_argument("--inference_mode", type=str, default="causal_reliable",
@@ -552,10 +640,12 @@ def main():
     parser.add_argument("--debug_overlay", action="store_true", help="Show full entity IDs and confidence scores on boxes")
     args = parser.parse_args()
 
+    resolved_ckpt_banner = args.fast_checkpoint if args.temporal_config == "fps12p5_t4_step2" else args.checkpoint
     print("=" * 80)
     print(f"END-TO-END CROWD BEHAVIOUR VIDEO INFERENCE ({args.inference_mode.upper()})")
     print(f"Input: {args.input} (start={args.start_frame}, max={args.max_frames})")
-    print(f"Checkpoint: {args.checkpoint}")
+    print(f"Temporal Config: {args.temporal_config} | Active Checkpoint: {resolved_ckpt_banner}")
+    print(f"Model Type: {args.model_type} | Feature Schema: {args.feature_schema} | Batch Size: {args.batch_size}")
     print("=" * 80)
 
     t_start = time.time()
@@ -589,14 +679,12 @@ def main():
     else:
         print(f"Skipping Stage 1, using existing features in {stage1_dir}")
 
-    # 2. Canonical Entities & Feature Extraction
+    # 2. Canonical Entities
     frame_entities = run_entity_construction(stage1_dir)
     if args.inference_mode == "legacy":
-        feat_lookup = load_legacy_features_lookup(stage1_dir)
         pad_frac = 0.08
         interp_mode = cv2.INTER_LINEAR
     else:
-        feat_lookup = build_exact_entity_features_lookup(stage1_dir, frame_entities)
         pad_frac = 0.10
         interp_mode = cv2.INTER_AREA
 
@@ -619,10 +707,23 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() and args.device != "cpu" else "cpu")
     active_ckpt_path = args.fast_checkpoint if args.temporal_config == "fps12p5_t4_step2" else args.checkpoint
 
-    norm_stats = torch.load("final_dataset/train_norm_stats.pt", map_location="cpu", weights_only=True)
+    # Peek checkpoint metadata first so feature_schema & norm_stats match training
+    ckpt_meta = torch.load(active_ckpt_path, map_location="cpu", weights_only=False)
+    resolved_schema = ckpt_meta.get("feature_schema", "v1") if args.feature_schema == "auto" else args.feature_schema
+    default_ns_path = ckpt_meta.get("norm_stats_path", "final_dataset/train_norm_stats.pt")
+    norm_stats_path = args.norm_stats if args.norm_stats else default_ns_path
+    norm_stats = torch.load(norm_stats_path, map_location="cpu", weights_only=True)
     norm_means = norm_stats["means"].numpy()
     norm_stds = norm_stats["stds"].numpy()
     default_feature_keys = list(norm_stats["feature_keys"])
+
+    if args.inference_mode == "legacy":
+        feat_lookup = load_legacy_features_lookup(stage1_dir)
+    elif resolved_schema == "v2":
+        from experiments.step6c_feature_v2.build_v2_features import build_v2_entity_features_lookup
+        feat_lookup = build_v2_entity_features_lookup(stage1_dir, frame_entities)
+    else:
+        feat_lookup = build_exact_entity_features_lookup(stage1_dir, frame_entities)
 
     if args.input_fps is not None and args.input_fps > 0:
         source_fps = float(args.input_fps)
@@ -631,24 +732,28 @@ def main():
         if source_fps <= 0 or math.isnan(source_fps):
             source_fps = 25.0
 
-    if abs(source_fps - 25.0) < 0.5:
-        step_frames = 5
-        min_span = 16
-    else:
-        step_frames = max(1, int(round(source_fps / 5.0)))
-        min_span = 3 * step_frames + 1
+    step_5 = max(1, int(round(source_fps / 5.0)))
+    min_span_5 = 3 * step_5 + 1
+    step_12 = max(1, int(round(source_fps / 12.5)))
+    min_span_12 = 3 * step_12 + 1
+    if args.temporal_config == "fps12p5_t4_step2":
+        step_frames, min_span = step_12, min_span_12
+    elif args.temporal_config == "fps5_t4_step5":
+        step_frames, min_span = step_5, min_span_5
+    else:  # dual_rate_fallback starts emitting at 12.5 FPS span (min_span_12)
+        step_frames, min_span = step_12, min_span_12
 
-    print(f"  Source FPS: {source_fps:.2f} (Sampling: T=4, step={step_frames}, span={min_span}, pad={pad_frac:.2f})")
+    print(f"  Source FPS: {source_fps:.2f} | Schema: {resolved_schema} ({len(default_feature_keys)} feats) | Sampling: T=4, step={step_frames}, span={min_span}, pad={pad_frac:.2f}")
 
     # Temporal configuration parameters
     print(f"\n[Temporal Configuration] Active mode: {args.temporal_config.upper()}")
-    log_prior_tensor_5, tau_val_5, sign_val_5, formula_5 = parse_calibration_file(args.calibration, device)
-    log_prior_tensor_12, tau_val_12, sign_val_12, formula_12 = parse_calibration_file(args.fast_calibration, device)
+    log_prior_tensor_5, tau_val_5, sign_val_5, temp_val_5, formula_5 = parse_calibration_file(args.calibration, device)
+    log_prior_tensor_12, tau_val_12, sign_val_12, temp_val_12, formula_12 = parse_calibration_file(args.fast_calibration, device)
     print(f"  5 FPS Calibration:    {formula_5}")
     print(f"  12.5 FPS Calibration: {formula_12}")
 
     # Checkpoint loading
-    print(f"  Loading model checkpoint from {active_ckpt_path} (model_type={args.model_type})...")
+    print(f"  Loading model checkpoint from {active_ckpt_path} (model_type={args.model_type}, batch_size={args.batch_size})...")
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats(device)
     model, resolved_model_type, active_ckpt = load_behaviour_model(
@@ -656,7 +761,7 @@ def main():
     )
     mode = active_ckpt.get("mode", "fusion")
     feature_keys = active_ckpt.get("feature_keys", default_feature_keys)
-    print(f"  Resolved architecture: {resolved_model_type} (mode={mode}, params={sum(p.numel() for p in model.parameters()):,})")
+    print(f"  Resolved architecture: {resolved_model_type} (mode={mode}, schema={resolved_schema}, params={sum(p.numel() for p in model.parameters()):,})")
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats(device)
 
@@ -672,10 +777,56 @@ def main():
             "members": mems,
         }
 
-    # Inference per Entity
+    # Inference per Entity (Pass 1: Schedule windows; Pass 2: Batched GPU forward; Pass 3: Causal EMA/Policy C)
     frame_entity_decisions = {}  # (eid, f_num) -> (pred_class, score, raw_class, ema_score)
     window_records = []
     entity_final_summary = Counter()
+
+    def _schedule_rate(elapsed_span: int):
+        if args.temporal_config == "dual_rate_fallback":
+            if elapsed_span >= min_span_5:
+                return step_5, min_span_5, log_prior_tensor_5, tau_val_5, sign_val_5, temp_val_5, "5fps"
+            if elapsed_span >= min_span_12:
+                return step_12, min_span_12, log_prior_tensor_12, tau_val_12, sign_val_12, temp_val_12, "12.5fps"
+            return step_12, min_span_12, log_prior_tensor_12, tau_val_12, sign_val_12, temp_val_12, "observing"
+        if args.temporal_config == "fps12p5_t4_step2":
+            return step_12, min_span_12, log_prior_tensor_12, tau_val_12, sign_val_12, temp_val_12, "12.5fps"
+        return step_5, min_span_5, log_prior_tensor_5, tau_val_5, sign_val_5, temp_val_5, "5fps"
+
+    scheduled_windows = []
+    legacy_win_slots = {}   # (eid, s_frame) -> index in scheduled_windows
+    causal_win_slots = {}   # (eid, fn) -> (index, cur_step, cur_min_span, cur_log_prior, cur_tau, cur_sign, cur_temp, cur_rate_name)
+
+    for eid, frame_map in sorted(entities_data.items()):
+        all_frames = sorted(frame_map.keys())
+        first_f, last_f = all_frames[0], all_frames[-1]
+        if args.inference_mode == "legacy":
+            if (last_f - first_f + 1) >= min_span:
+                for s_frame in range(first_f, last_f - min_span + 1, step_frames):
+                    sampled_frames = [s_frame + t * step_frames for t in range(4)]
+                    mask_flags = [1.0 if fn in frame_map else 0.0 for fn in sampled_frames]
+                    if sum(mask_flags) >= 3:
+                        legacy_win_slots[(eid, s_frame)] = len(scheduled_windows)
+                        scheduled_windows.append({"eid": eid, "sampled_frames": sampled_frames, "mask_flags": mask_flags})
+        else:
+            for fn in all_frames:
+                elapsed_span = fn - first_f + 1
+                cur_step, cur_min_span, cur_log_prior, cur_tau, cur_sign, cur_temp, cur_rate_name = _schedule_rate(elapsed_span)
+                sampled_frames = [fn - (3 - t) * cur_step for t in range(4)]
+                mask_flags = [1.0 if sf in frame_map else 0.0 for sf in sampled_frames]
+                if (elapsed_span >= cur_min_span) and (sum(mask_flags) >= 3):
+                    causal_win_slots[(eid, fn)] = (
+                        len(scheduled_windows), cur_step, cur_min_span,
+                        cur_log_prior, cur_tau, cur_sign, cur_temp, cur_rate_name,
+                        sampled_frames, mask_flags,
+                    )
+                    scheduled_windows.append({"eid": eid, "sampled_frames": sampled_frames, "mask_flags": mask_flags})
+
+    raw_logits_all = evaluate_windows_batched(
+        model, scheduled_windows, entities_data, frames_dict, feat_lookup,
+        feature_keys, norm_means, norm_stds, mode, device, pad_frac, interp_mode,
+        resolved_model_type, batch_size=args.batch_size,
+    )
 
     for eid, frame_map in sorted(entities_data.items()):
         all_frames = sorted(frame_map.keys())
@@ -683,7 +834,6 @@ def main():
         etype = frame_map[first_f]["entity_type"]
 
         if args.inference_mode == "legacy":
-            # Exact legacy retrospective behaviour
             span_total = last_f - first_f + 1
             if span_total < min_span:
                 for f in all_frames:
@@ -693,20 +843,15 @@ def main():
 
             window_preds = []
             for s_frame in range(first_f, last_f - min_span + 1, step_frames):
-                sampled_frames = [s_frame + t * step_frames for t in range(4)]
-                mask_flags = [1.0 if fn in frame_map else 0.0 for fn in sampled_frames]
-                if sum(mask_flags) < 3:
+                slot_idx = legacy_win_slots.get((eid, s_frame))
+                if slot_idx is None:
                     continue
-                v_t, n_t, m_t = build_window_tensors(
-                    sampled_frames, mask_flags, eid, frame_map, frames_dict, feat_lookup,
-                    feature_keys, norm_means, norm_stds, mode, device, pad_frac, interp_mode
-                )
-                with torch.no_grad():
-                    use_amp = device.type == "cuda" and resolved_model_type in ("step2_x3d", "step3_adaptive_x3d")
-                    with torch.amp.autocast("cuda", enabled=use_amp):
-                        logits = model(v_t if mode != "numerical_only" else None, n_t if mode != "visual_only" else None, m_t).float()
-                    adj_logits = logits + (sign_val_5 * tau_val_5 * log_prior_tensor_5) if log_prior_tensor_5 is not None else logits
-                    probs = torch.softmax(adj_logits, dim=1)[0].cpu().numpy()
+                sampled_frames = scheduled_windows[slot_idx]["sampled_frames"]
+                mask_flags = scheduled_windows[slot_idx]["mask_flags"]
+                logits_np = raw_logits_all[slot_idx]
+                logits_t = torch.from_numpy(logits_np).to(device).unsqueeze(0)
+                adj_logits = (logits_t / temp_val_5) + (sign_val_5 * tau_val_5 * log_prior_tensor_5) if log_prior_tensor_5 is not None else (logits_t / temp_val_5)
+                probs = torch.softmax(adj_logits, dim=1)[0].cpu().numpy()
                 cid = int(np.argmax(probs))
                 window_preds.append((CLASS_NAMES[cid], float(probs[cid])))
                 window_records.append({
@@ -715,7 +860,7 @@ def main():
                     "sampled_frames": json.dumps(sampled_frames), "observed_mask": json.dumps(mask_flags),
                     "raw_decision": CLASS_NAMES[cid], "final_decision": CLASS_NAMES[cid],
                     "top_score": f"{float(probs[cid]):.4f}", "margin": "0.0000",
-                    **{f"logit_{c}": f"{float(logits[0, i]):.4f}" for i, c in enumerate(CLASS_NAMES)},
+                    **{f"logit_{c}": f"{float(logits_np[i]):.4f}" for i, c in enumerate(CLASS_NAMES)},
                     **{f"prob_{c}": f"{float(probs[i]):.4f}" for i, c in enumerate(CLASS_NAMES)},
                 })
 
@@ -741,51 +886,11 @@ def main():
 
         for fn in all_frames:
             elapsed_span = fn - first_f + 1
+            slot = causal_win_slots.get((eid, fn))
+            if slot is not None:
+                (slot_idx, cur_step, cur_min_span, cur_log_prior, cur_tau,
+                 cur_sign, cur_temp, cur_rate_name, sampled_frames, mask_flags) = slot
 
-            # Determine temporal rate parameters
-            if args.temporal_config == "dual_rate_fallback":
-                if elapsed_span >= 16:
-                    cur_step = 5
-                    cur_min_span = 16
-                    cur_log_prior = log_prior_tensor_5
-                    cur_tau = tau_val_5
-                    cur_sign = sign_val_5
-                    cur_rate_name = "5fps"
-                elif elapsed_span >= 7:
-                    cur_step = 2
-                    cur_min_span = 7
-                    cur_log_prior = log_prior_tensor_12
-                    cur_tau = tau_val_12
-                    cur_sign = sign_val_12
-                    cur_rate_name = "12.5fps"
-                else:
-                    cur_step = 2
-                    cur_min_span = 7
-                    cur_log_prior = log_prior_tensor_12
-                    cur_tau = tau_val_12
-                    cur_sign = sign_val_12
-                    cur_rate_name = "observing"
-            elif args.temporal_config == "fps12p5_t4_step2":
-                cur_step = 2
-                cur_min_span = 7
-                cur_log_prior = log_prior_tensor_12
-                cur_tau = tau_val_12
-                cur_sign = sign_val_12
-                cur_rate_name = "12.5fps"
-            else:  # fps5_t4_step5
-                cur_step = 5
-                cur_min_span = 16
-                cur_log_prior = log_prior_tensor_5
-                cur_tau = tau_val_5
-                cur_sign = sign_val_5
-                cur_rate_name = "5fps"
-
-            # Causal backward window ending at fn: [fn - 3*step, fn - 2*step, fn - step, fn]
-            sampled_frames = [fn - (3 - t) * cur_step for t in range(4)]
-            mask_flags = [1.0 if sf in frame_map else 0.0 for sf in sampled_frames]
-
-            win_valid = (elapsed_span >= cur_min_span) and (sum(mask_flags) >= 3)
-            if win_valid:
                 # Reset EMA if temporal gap > (3 * cur_step) or complete membership discontinuity
                 curr_members = frame_map[fn]["members"]
                 if prev_win_end is not None:
@@ -794,16 +899,10 @@ def main():
                     if gap_reset or mem_disjoint:
                         ema_probs = None
 
-                v_t, n_t, m_t = build_window_tensors(
-                    sampled_frames, mask_flags, eid, frame_map, frames_dict, feat_lookup,
-                    feature_keys, norm_means, norm_stds, mode, device, pad_frac, interp_mode
-                )
-                with torch.no_grad():
-                    use_amp = device.type == "cuda" and resolved_model_type in ("step2_x3d", "step3_adaptive_x3d")
-                    with torch.amp.autocast("cuda", enabled=use_amp):
-                        logits = model(v_t if mode != "numerical_only" else None, n_t if mode != "visual_only" else None, m_t).float()
-                    adj_logits = logits + (cur_sign * cur_tau * cur_log_prior) if cur_log_prior is not None else logits
-                    probs = torch.softmax(adj_logits, dim=1)[0].cpu().numpy()
+                logits_np = raw_logits_all[slot_idx]
+                logits_t = torch.from_numpy(logits_np).to(device).unsqueeze(0)
+                adj_logits = (logits_t / cur_temp) + (cur_sign * cur_tau * cur_log_prior) if cur_log_prior is not None else (logits_t / cur_temp)
+                probs = torch.softmax(adj_logits, dim=1)[0].cpu().numpy()
 
                 raw_cid = int(np.argmax(probs))
                 raw_cls = CLASS_NAMES[raw_cid]
@@ -840,22 +939,22 @@ def main():
                     "final_decision": final_cls,
                     "top_score": f"{final_score:.4f}",
                     "margin": f"{margin:.4f}",
-                    **{f"logit_{c}": f"{float(logits[0, i]):.4f}" for i, c in enumerate(CLASS_NAMES)},
+                    **{f"logit_{c}": f"{float(logits_np[i]):.4f}" for i, c in enumerate(CLASS_NAMES)},
                     **{f"prob_{c}": f"{float(eval_probs[i]):.4f}" for i, c in enumerate(CLASS_NAMES)},
                 })
             else:
                 # No valid window completed at frame fn
+                _, cur_min_span, _, _, _, _, _ = _schedule_rate(elapsed_span)
                 if last_decision is not None and last_valid_end is not None and (fn - last_valid_end) <= args.stale_max_frames:
                     frame_entity_decisions[(eid, fn)] = last_decision
                 else:
                     # Stale expired OR never formed a valid window yet
-                    if elapsed_span < min_span:
+                    if elapsed_span < cur_min_span:
                         frame_entity_decisions[(eid, fn)] = ("observing", 0.0, "observing", 0.0)
                     else:
                         frame_entity_decisions[(eid, fn)] = ("insufficient_evidence", 0.0, "insufficient_evidence", 0.0)
 
         if ever_classified_classes:
-            # Summarize entity's predominant classified state (or Uncertain if all windows Uncertain)
             non_unc = [c for c in ever_classified_classes if c != "Uncertain"]
             dom_cls = Counter(non_unc).most_common(1)[0][0] if non_unc else "Uncertain"
             entity_final_summary[dom_cls] += 1
@@ -863,7 +962,7 @@ def main():
             entity_final_summary["insufficient_evidence"] += 1
 
     print(f"  Entity final summary ({len(entities_data)} entities): {dict(entity_final_summary)}")
-    print(f"  Evaluated valid sliding windows: {len(window_records)}")
+    print(f"  Evaluated valid sliding windows: {len(window_records)} (batch_size={args.batch_size})")
 
     # 5. Render Annotated Video & Write CSVs/JSON
     print("\n[Step 4/4] Rendering Clean Annotated Video, Per-Frame CSV & Per-Window CSV...")
@@ -990,6 +1089,8 @@ def main():
         "input_source": str(input_path),
         "checkpoint": str(active_ckpt_path),
         "model_type": resolved_model_type,
+        "feature_schema": resolved_schema,
+        "batch_size": int(args.batch_size),
         "inference_mode": args.inference_mode,
         "start_frame": args.start_frame,
         "total_frames_processed": len(ordered_frame_nums),

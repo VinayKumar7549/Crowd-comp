@@ -1,0 +1,34 @@
+{
+  "model": "Step 5 (X3D-XS + Adaptive GMU + Focal Loss gamma=1.5)",
+  "mode": "High-Precision (Val FAR <= 8%)",
+  "selected_tau": 0.40,
+  "temperature": 1.0,
+  "adjustment_sign": "add",
+  "prior_name": "val_empirical_prior",
+  "class_names": [
+    "Neutral",
+    "Panic",
+    "Fight",
+    "Congestion",
+    "Abnormal"
+  ],
+  "val_empirical_prior": [
+    0.735224586288416,
+    0.041718815185648725,
+    0.01807815324711445,
+    0.10916423306911417,
+    0.09581421220970658
+  ],
+  "adjustment_formula": "logits + 0.40 * log(val_empirical_prior)",
+  "validation_metrics_at_operating_point": {
+    "accuracy": 0.7541371158392435,
+    "macro_f1": 0.4292025380208222,
+    "neutral_false_alarm_rate": 0.04388121808208814
+  },
+  "test_metrics_at_operating_point": {
+    "accuracy": 0.7791846389314039,
+    "macro_f1": 0.5117615091307794,
+    "weighted_f1": 0.7575202198147455,
+    "neutral_false_alarm_rate": 0.088272157564906
+  }
+}
