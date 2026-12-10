@@ -175,12 +175,35 @@ def extract_patch_from_frame(
     target_size: tuple[int, int] = (160, 160),
     pad_frac: float = 0.10,
     interpolation: int = cv2.INTER_AREA,
+    context_scale: float = 0.0,
 ) -> np.ndarray:
-    """Extracts padded, aspect-ratio preserved patch letterboxed into target_size."""
+    """Extracts either square context crop (context_scale>0) or tight letterboxed patch."""
     h_img, w_img = img.shape[:2]
     bx1, by1, bx2, by2 = bbox
     bw = max(1.0, bx2 - bx1)
     bh = max(1.0, by2 - by1)
+
+    if context_scale > 0.0:
+        cx = 0.5 * (bx1 + bx2)
+        cy = 0.5 * (by1 + by2)
+        side = max(4.0, max(bw, bh)) * float(context_scale)
+        if side >= min(w_img, h_img):
+            sw_c = min(float(w_img), side)
+            sh_c = min(float(h_img), side)
+            ax1 = max(0, min(w_img - int(round(sw_c)), int(round(cx - sw_c * 0.5))))
+            ay1 = max(0, min(h_img - int(round(sh_c)), int(round(cy - sh_c * 0.5))))
+            ax2 = min(w_img, ax1 + max(4, int(round(sw_c))))
+            ay2 = min(h_img, ay1 + max(4, int(round(sh_c))))
+        else:
+            s_int = max(8, int(round(side)))
+            ax1 = max(0, min(w_img - s_int, int(round(cx - s_int * 0.5))))
+            ay1 = max(0, min(h_img - s_int, int(round(cy - s_int * 0.5))))
+            ax2 = ax1 + s_int
+            ay2 = ay1 + s_int
+        crop = img[ay1:ay2, ax1:ax2]
+        if crop.size == 0:
+            return np.zeros((target_size[1], target_size[0], 3), dtype=np.uint8)
+        return cv2.resize(crop, target_size, interpolation=interpolation)
 
     px = bw * pad_frac
     py = bh * pad_frac
@@ -454,6 +477,7 @@ def build_window_tensors(
     pad_frac: float,
     interpolation: int,
     patch_cache: dict | None = None,
+    context_scale: float = 0.0,
 ):
     m_tensor = torch.tensor(mask_flags, dtype=torch.float32)
     v_tensor = torch.zeros((4, 3, 160, 160), dtype=torch.float32)
@@ -470,6 +494,7 @@ def build_window_tensors(
                         target_size=(160, 160),
                         pad_frac=pad_frac,
                         interpolation=interpolation,
+                        context_scale=context_scale,
                     )
                     rgb = cv2.cvtColor(patch, cv2.COLOR_BGR2RGB)
                     t_img = torch.from_numpy(rgb.transpose(2, 0, 1)).float() / 255.0
@@ -506,6 +531,7 @@ def evaluate_windows_batched(
     interpolation: int,
     resolved_model_type: str,
     batch_size: int = 32,
+    context_scale: float = 0.0,
 ) -> list[np.ndarray]:
     """Evaluates all scheduled sliding windows in GPU mini-batches, returning raw logits per window."""
     if not window_specs:
@@ -536,6 +562,7 @@ def evaluate_windows_batched(
                     pad_frac,
                     interpolation,
                     patch_cache=patch_cache,
+                    context_scale=context_scale,
                 )
                 v_list.append(v_t)
                 n_list.append(n_t)
@@ -627,6 +654,8 @@ def main():
     parser.add_argument("--feature_schema", type=str, default="auto", choices=["auto", "v1", "v2"],
                         help="Numerical feature schema ('auto' reads checkpoint metadata, defaulting to v1)")
     parser.add_argument("--norm_stats", type=str, default=None, help="Optional override path for feature norm stats .pt")
+    parser.add_argument("--visual_context_scale", type=float, default=-1.0,
+                        help="Square context crop scale (-1=auto from checkpoint metadata, 0=tight bbox, 1.75=Stage 7 context crop)")
 
     # Reliability & visualization flags
     parser.add_argument("--inference_mode", type=str, default="causal_reliable",
@@ -710,6 +739,7 @@ def main():
     # Peek checkpoint metadata first so feature_schema & norm_stats match training
     ckpt_meta = torch.load(active_ckpt_path, map_location="cpu", weights_only=False)
     resolved_schema = ckpt_meta.get("feature_schema", "v1") if args.feature_schema == "auto" else args.feature_schema
+    context_scale = float(ckpt_meta.get("visual_context_scale", 0.0)) if args.visual_context_scale < 0.0 else float(args.visual_context_scale)
     default_ns_path = ckpt_meta.get("norm_stats_path", "final_dataset/train_norm_stats.pt")
     norm_stats_path = args.norm_stats if args.norm_stats else default_ns_path
     norm_stats = torch.load(norm_stats_path, map_location="cpu", weights_only=True)
@@ -743,7 +773,7 @@ def main():
     else:  # dual_rate_fallback starts emitting at 12.5 FPS span (min_span_12)
         step_frames, min_span = step_12, min_span_12
 
-    print(f"  Source FPS: {source_fps:.2f} | Schema: {resolved_schema} ({len(default_feature_keys)} feats) | Sampling: T=4, step={step_frames}, span={min_span}, pad={pad_frac:.2f}")
+    print(f"  Source FPS: {source_fps:.2f} | Schema: {resolved_schema} ({len(default_feature_keys)} feats) | Sampling: T=4, step={step_frames}, span={min_span}, pad={pad_frac:.2f}, ctx_scale={context_scale:.2f}")
 
     # Temporal configuration parameters
     print(f"\n[Temporal Configuration] Active mode: {args.temporal_config.upper()}")
@@ -825,7 +855,7 @@ def main():
     raw_logits_all = evaluate_windows_batched(
         model, scheduled_windows, entities_data, frames_dict, feat_lookup,
         feature_keys, norm_means, norm_stds, mode, device, pad_frac, interp_mode,
-        resolved_model_type, batch_size=args.batch_size,
+        resolved_model_type, batch_size=args.batch_size, context_scale=context_scale,
     )
 
     for eid, frame_map in sorted(entities_data.items()):
@@ -1108,6 +1138,7 @@ def main():
             "neutral_threshold": args.neutral_threshold if args.inference_mode == "causal_reliable" else None,
             "stale_max_frames": args.stale_max_frames if args.inference_mode != "legacy" else None,
             "patch_padding_ratio": pad_frac,
+            "visual_context_scale": context_scale,
         },
         "temporal_config": args.temporal_config,
         "calibration": {

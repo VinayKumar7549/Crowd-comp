@@ -1,0 +1,40 @@
+{
+  "model": "Stage 7 Tight-Crop Scale Winner (5k/class x 6ep, 1.08x)",
+  "mode": "High-Precision + Temperature Scaling (Val FAR <= 8%)",
+  "selected_tau": 0.36,
+  "temperature": 2.168288736048047,
+  "adjustment_sign": "add",
+  "prior_name": "val_empirical_prior",
+  "class_names": [
+    "Neutral",
+    "Panic",
+    "Fight",
+    "Congestion",
+    "Abnormal"
+  ],
+  "val_empirical_prior": [
+    0.735224586288416,
+    0.041718815185648725,
+    0.01807815324711445,
+    0.10916423306911417,
+    0.09581421220970658
+  ],
+  "adjustment_formula": "logits / 2.168 + 0.36 * log(val_empirical_prior)",
+  "operating_modes": {
+    "high_precision": {
+      "T": 2.168288736048047,
+      "tau": 0.36,
+      "val_far": 0.01796860223188954
+    },
+    "balanced": {
+      "T": 2.168288736048047,
+      "tau": -0.04,
+      "val_far": 0.06374125212786079
+    },
+    "high_sensitivity": {
+      "T": 2.168288736048047,
+      "tau": -0.4,
+      "val_far": 0.18781917911859278
+    }
+  }
+}

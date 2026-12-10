@@ -1,0 +1,40 @@
+{
+  "model": "Stage 7 Final Champion (5k/class x 6ep, 1.75x Visual Context Crop)",
+  "mode": "High-Precision + Temperature Scaling (Val FAR <= 8%)",
+  "selected_tau": 0.32,
+  "temperature": 1.6678709498231776,
+  "adjustment_sign": "add",
+  "prior_name": "val_empirical_prior",
+  "class_names": [
+    "Neutral",
+    "Panic",
+    "Fight",
+    "Congestion",
+    "Abnormal"
+  ],
+  "val_empirical_prior": [
+    0.735224586288416,
+    0.041718815185648725,
+    0.01807815324711445,
+    0.10916423306911417,
+    0.09581421220970658
+  ],
+  "adjustment_formula": "logits / 1.668 + 0.32 * log(val_empirical_prior)",
+  "operating_modes": {
+    "high_precision": {
+      "T": 1.6678709498231776,
+      "tau": 0.32,
+      "val_far": 0.036504634007944015
+    },
+    "balanced": {
+      "T": 1.6678709498231776,
+      "tau": -0.02,
+      "val_far": 0.14696425193871762
+    },
+    "high_sensitivity": {
+      "T": 1.6678709498231776,
+      "tau": -0.2,
+      "val_far": 0.24096841308870814
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "exp_name": "exp_k10000_ep6_full",
+  "target_k_per_class": 10000,
+  "epochs": 6,
+  "max_per_entity": 12,
+  "hard_neutral_ratio": 0.6,
+  "batch_size": 16,
+  "grad_accum": 2,
+  "total_optimizer_updates": 9378,
+  "best_epoch": 4,
+  "best_val_macro_f1": 0.3705545912755534,
+  "best_val_metrics": {
+    "accuracy": 0.7302183284661382,
+    "macro_f1": 0.3705545912755534,
+    "weighted_f1": 0.6658539460772737,
+    "neutral_false_alarm_rate": 0.0690372612067335,
+    "binary_non_neutral_recall": 0.27888655462184875,
+    "binary_non_neutral_precision": 0.5926339285714286,
+    "per_class": {
+      "Neutral": {
+        "precision": 0.781890389197776,
+        "recall": 0.9309627387932665,
+        "f1": 0.8499395613883612,
+        "support": 5287
+      },
+      "Panic": {
+        "precision": 0.49473684210526314,
+        "recall": 0.7833333333333333,
+        "f1": 0.6064516129032258,
+        "support": 300
+      },
+      "Fight": {
+        "precision": 0.25,
+        "recall": 0.3384615384615385,
+        "f1": 0.2875816993464052,
+        "support": 130
+      },
+      "Congestion": {
+        "precision": 0.08333333333333333,
+        "recall": 0.0012738853503184713,
+        "f1": 0.002509410288582183,
+        "support": 785
+      },
+      "Abnormal": {
+        "precision": 0.21030042918454936,
+        "recall": 0.07111756168359942,
+        "f1": 0.10629067245119306,
+        "support": 689
+      }
+    },
+    "confusion_matrix": [
+      [
+        4922,
+        165,
+        47,
+        6,
+        147
+      ],
+      [
+        50,
+        235,
+        0,
+        0,
+        15
+      ],
+      [
+        80,
+        6,
+        44,
+        0,
+        0
+      ],
+      [
+        695,
+        7,
+        60,
+        1,
+        22
+      ],
+      [
+        548,
+        62,
+        25,
+        5,
+        49
+      ]
+    ],
+    "loss": 1.2054071402508895
+  },
+  "best_checkpoint_sha256": "A6E9DBFAFE33CBF42075E2CC605F075AD399698003298CC46B40B3DCD4E8588B",
+  "cumulative_unique_clips_touched": 23420,
+  "max_cumulative_clip_exposure": 884
+}

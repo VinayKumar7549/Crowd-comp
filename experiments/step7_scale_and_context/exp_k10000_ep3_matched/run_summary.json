@@ -1,0 +1,93 @@
+{
+  "exp_name": "exp_k10000_ep3_matched",
+  "target_k_per_class": 10000,
+  "epochs": 3,
+  "max_per_entity": 12,
+  "hard_neutral_ratio": 0.6,
+  "batch_size": 16,
+  "grad_accum": 2,
+  "total_optimizer_updates": 4689,
+  "best_epoch": 3,
+  "best_val_macro_f1": 0.3615685431472738,
+  "best_val_metrics": {
+    "accuracy": 0.7146433041301627,
+    "macro_f1": 0.3615685431472738,
+    "weighted_f1": 0.6569142606792604,
+    "neutral_false_alarm_rate": 0.09438244751276717,
+    "binary_non_neutral_recall": 0.28991596638655465,
+    "binary_non_neutral_precision": 0.5252140818268316,
+    "per_class": {
+      "Neutral": {
+        "precision": 0.7798045602605863,
+        "recall": 0.9056175524872329,
+        "f1": 0.8380152270937253,
+        "support": 5287
+      },
+      "Panic": {
+        "precision": 0.3815580286168522,
+        "recall": 0.8,
+        "f1": 0.5166846071044133,
+        "support": 300
+      },
+      "Fight": {
+        "precision": 0.2945205479452055,
+        "recall": 0.33076923076923076,
+        "f1": 0.3115942028985507,
+        "support": 130
+      },
+      "Congestion": {
+        "precision": 1.0,
+        "recall": 0.0012738853503184713,
+        "f1": 0.002544529262086514,
+        "support": 785
+      },
+      "Abnormal": {
+        "precision": 0.24363636363636362,
+        "recall": 0.09724238026124818,
+        "f1": 0.13900414937759337,
+        "support": 689
+      }
+    },
+    "confusion_matrix": [
+      [
+        4788,
+        284,
+        40,
+        0,
+        175
+      ],
+      [
+        45,
+        240,
+        0,
+        0,
+        15
+      ],
+      [
+        69,
+        18,
+        43,
+        0,
+        0
+      ],
+      [
+        697,
+        11,
+        58,
+        1,
+        18
+      ],
+      [
+        541,
+        76,
+        5,
+        0,
+        67
+      ]
+    ],
+    "loss": 1.2769065641714155
+  },
+  "best_checkpoint_sha256": "8364C3E699E3AEAAF88FF697203AB0D43AC2BF8D67108E9DC4C03D794675D0D7",
+  "cumulative_unique_clips_touched": 22538,
+  "max_cumulative_clip_exposure": 442
+}

@@ -79,6 +79,7 @@ experiments/**/val_window_predictions.csv
 experiments/**/*prediction_order.csv
 experiments/**/live_progress.txt
 experiments/**/v2_cache/
+experiments/**/ctx175_cache/
 
 # =========================
 # Academic Submission Packages (Local PDFs, ZIPs & LaTeX)

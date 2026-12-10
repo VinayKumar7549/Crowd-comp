@@ -1,0 +1,973 @@
+{
+  "splits": {
+    "train_valid_clips": 124664,
+    "val_historical_frozen": 7191,
+    "test_historical_frozen": 7187,
+    "val_expanded_only": 334,
+    "test_expanded_only": 530
+  },
+  "raw_training_summary": {
+    "Neutral": {
+      "raw_valid_clips": 110948,
+      "unique_entities": 5512,
+      "unique_videos": 20,
+      "video_ids": [
+        "V01",
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V08",
+        "V09",
+        "V10",
+        "V11",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V19",
+        "V20",
+        "V21",
+        "V22",
+        "V23",
+        "V24",
+        "V31"
+      ],
+      "unique_intervals_hit": 5604,
+      "unmatched_clips_note": 0,
+      "entity_type_breakdown": {
+        "crowd_cluster": 15462,
+        "isolated_person": 70972,
+        "small_group": 24514
+      },
+      "provenance_breakdown": {
+        "manual_verified": 29150,
+        "accepted_matlab_normal": 81798
+      }
+    },
+    "Panic": {
+      "raw_valid_clips": 4889,
+      "unique_entities": 397,
+      "unique_videos": 11,
+      "video_ids": [
+        "V01",
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V08",
+        "V09",
+        "V10",
+        "V11",
+        "V15",
+        "V20"
+      ],
+      "unique_intervals_hit": 397,
+      "unmatched_clips_note": 0,
+      "entity_type_breakdown": {
+        "isolated_person": 3907,
+        "small_group": 626,
+        "crowd_cluster": 356
+      },
+      "provenance_breakdown": {
+        "manual_verified": 4889
+      }
+    },
+    "Fight": {
+      "raw_valid_clips": 2847,
+      "unique_entities": 246,
+      "unique_videos": 5,
+      "video_ids": [
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V31"
+      ],
+      "unique_intervals_hit": 246,
+      "unmatched_clips_note": 0,
+      "entity_type_breakdown": {
+        "crowd_cluster": 648,
+        "small_group": 575,
+        "isolated_person": 1624
+      },
+      "provenance_breakdown": {
+        "manual_verified": 2847
+      }
+    },
+    "Congestion": {
+      "raw_valid_clips": 778,
+      "unique_entities": 65,
+      "unique_videos": 6,
+      "video_ids": [
+        "V01",
+        "V10",
+        "V11",
+        "V14",
+        "V19",
+        "V20"
+      ],
+      "unique_intervals_hit": 65,
+      "unmatched_clips_note": 0,
+      "entity_type_breakdown": {
+        "crowd_cluster": 231,
+        "small_group": 159,
+        "isolated_person": 388
+      },
+      "provenance_breakdown": {
+        "manual_verified": 778
+      }
+    },
+    "Abnormal": {
+      "raw_valid_clips": 5202,
+      "unique_entities": 208,
+      "unique_videos": 9,
+      "video_ids": [
+        "V01",
+        "V10",
+        "V11",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V19",
+        "V31"
+      ],
+      "unique_intervals_hit": 170,
+      "unmatched_clips_note": 319,
+      "entity_type_breakdown": {
+        "crowd_cluster": 666,
+        "isolated_person": 3655,
+        "small_group": 881
+      },
+      "provenance_breakdown": {
+        "manual_verified": 5202
+      }
+    }
+  },
+  "phase6b_verified_info": {
+    "log_summary": {
+      "epochs_logged": 6,
+      "epoch_1_pool_size": null,
+      "best_epoch": 1,
+      "best_val_macro_f1": 0.0,
+      "best_epoch_record": {
+        "epoch": 1,
+        "duration_sec": 496.9,
+        "peak_vram_mb": 220.9,
+        "train_loss": 0.40316232186853884,
+        "val_metrics": {
+          "accuracy": 0.6950354609929078,
+          "macro_f1": 0.3677000280363847,
+          "weighted_f1": 0.665017385944683,
+          "neutral_false_alarm_rate": 0.13769623605069037,
+          "binary_non_neutral_recall": 0.46165966386554624,
+          "binary_non_neutral_precision": 0.5469819539514623,
+          "per_class": {
+            "Neutral": {
+              "precision": 0.8164398280802292,
+              "recall": 0.8623037639493096,
+              "f1": 0.8387452856222979,
+              "support": 5287
+            },
+            "Panic": {
+              "precision": 0.3913738019169329,
+              "recall": 0.8166666666666667,
+              "f1": 0.5291576673866091,
+              "support": 300
+            },
+            "Fight": {
+              "precision": 0.21348314606741572,
+              "recall": 0.2923076923076923,
+              "f1": 0.24675324675324675,
+              "support": 130
+            },
+            "Congestion": {
+              "precision": 0.7333333333333333,
+              "recall": 0.014012738853503185,
+              "f1": 0.0275,
+              "support": 785
+            },
+            "Abnormal": {
+              "precision": 0.18401015228426396,
+              "recall": 0.2104499274310595,
+              "f1": 0.1963439404197698,
+              "support": 689
+            }
+          },
+          "confusion_matrix": [
+            [
+              4559,
+              203,
+              85,
+              4,
+              436
+            ],
+            [
+              44,
+              245,
+              0,
+              0,
+              11
+            ],
+            [
+              63,
+              23,
+              38,
+              0,
+              6
+            ],
+            [
+              499,
+              56,
+              29,
+              11,
+              190
+            ],
+            [
+              419,
+              99,
+              26,
+              0,
+              145
+            ]
+          ],
+          "loss": 0.8489176075873961
+        }
+      }
+    },
+    "dataset_summary": {}
+  },
+  "scale_configurations": {
+    "phase6b_k4000_ep6": {
+      "target_k_per_class": 4000,
+      "total_per_epoch": 20000,
+      "max_per_entity": 12,
+      "epochs": 6,
+      "effective_batch_size": 32,
+      "optimizer_updates_per_epoch": 625,
+      "total_optimizer_updates": 3750,
+      "epoch1_sequence_sha256": "9e15c6d9d46790d8799e3671332457b2b5b05246c34e77e8c556eafc6cdef465",
+      "single_epoch_stats": {
+        "Neutral": {
+          "total_draws": 4000,
+          "unique_source_clips": 4000,
+          "unique_entities": 3101,
+          "unique_videos": 20,
+          "unique_intervals_hit": 3139,
+          "marked_upsampled_draws": 0,
+          "max_clip_exposure": 1,
+          "mean_clip_exposure": 1.0,
+          "provenance_breakdown": {
+            "manual_verified": 2400,
+            "accepted_matlab_normal": 1600
+          }
+        },
+        "Panic": {
+          "total_draws": 4000,
+          "unique_source_clips": 3078,
+          "unique_entities": 397,
+          "unique_videos": 11,
+          "unique_intervals_hit": 397,
+          "marked_upsampled_draws": 1086,
+          "max_clip_exposure": 4,
+          "mean_clip_exposure": 1.3,
+          "provenance_breakdown": {
+            "manual_verified": 4000
+          }
+        },
+        "Fight": {
+          "total_draws": 4000,
+          "unique_source_clips": 2005,
+          "unique_entities": 246,
+          "unique_videos": 5,
+          "unique_intervals_hit": 246,
+          "marked_upsampled_draws": 2275,
+          "max_clip_exposure": 11,
+          "mean_clip_exposure": 1.995,
+          "provenance_breakdown": {
+            "manual_verified": 4000
+          }
+        },
+        "Congestion": {
+          "total_draws": 4000,
+          "unique_source_clips": 697,
+          "unique_entities": 65,
+          "unique_videos": 6,
+          "unique_intervals_hit": 65,
+          "marked_upsampled_draws": 3509,
+          "max_clip_exposure": 55,
+          "mean_clip_exposure": 5.739,
+          "provenance_breakdown": {
+            "manual_verified": 4000
+          }
+        },
+        "Abnormal": {
+          "total_draws": 4000,
+          "unique_source_clips": 2384,
+          "unique_entities": 208,
+          "unique_videos": 9,
+          "unique_intervals_hit": 170,
+          "marked_upsampled_draws": 2169,
+          "max_clip_exposure": 12,
+          "mean_clip_exposure": 1.678,
+          "provenance_breakdown": {
+            "manual_verified": 4000
+          }
+        }
+      },
+      "cumulative_multi_epoch_stats": {
+        "Neutral": {
+          "total_draws": 24000,
+          "unique_source_clips": 6751,
+          "unique_entities": 5324,
+          "unique_videos": 20,
+          "unique_intervals_hit": 5410,
+          "marked_upsampled_draws": 0,
+          "max_clip_exposure": 6,
+          "mean_clip_exposure": 3.555,
+          "provenance_breakdown": {
+            "manual_verified": 14400,
+            "accepted_matlab_normal": 9600
+          }
+        },
+        "Panic": {
+          "total_draws": 24000,
+          "unique_source_clips": 3700,
+          "unique_entities": 397,
+          "unique_videos": 11,
+          "unique_intervals_hit": 397,
+          "marked_upsampled_draws": 6516,
+          "max_clip_exposure": 24,
+          "mean_clip_exposure": 6.486,
+          "provenance_breakdown": {
+            "manual_verified": 24000
+          }
+        },
+        "Fight": {
+          "total_draws": 24000,
+          "unique_source_clips": 2582,
+          "unique_entities": 246,
+          "unique_videos": 5,
+          "unique_intervals_hit": 246,
+          "marked_upsampled_draws": 13650,
+          "max_clip_exposure": 64,
+          "mean_clip_exposure": 9.295,
+          "provenance_breakdown": {
+            "manual_verified": 24000
+          }
+        },
+        "Congestion": {
+          "total_draws": 24000,
+          "unique_source_clips": 777,
+          "unique_entities": 65,
+          "unique_videos": 6,
+          "unique_intervals_hit": 65,
+          "marked_upsampled_draws": 21054,
+          "max_clip_exposure": 330,
+          "mean_clip_exposure": 30.888,
+          "provenance_breakdown": {
+            "manual_verified": 24000
+          }
+        },
+        "Abnormal": {
+          "total_draws": 24000,
+          "unique_source_clips": 3832,
+          "unique_entities": 208,
+          "unique_videos": 9,
+          "unique_intervals_hit": 170,
+          "marked_upsampled_draws": 13014,
+          "max_clip_exposure": 72,
+          "mean_clip_exposure": 6.263,
+          "provenance_breakdown": {
+            "manual_verified": 24000
+          }
+        }
+      }
+    },
+    "stage7_k5000_ep6": {
+      "target_k_per_class": 5000,
+      "total_per_epoch": 25000,
+      "max_per_entity": 12,
+      "epochs": 6,
+      "effective_batch_size": 32,
+      "optimizer_updates_per_epoch": 782,
+      "total_optimizer_updates": 4692,
+      "epoch1_sequence_sha256": "6865b5dc7869bd76df8b86200373fb93149a46efd2179252d85f9e1a093d6546",
+      "single_epoch_stats": {
+        "Neutral": {
+          "total_draws": 5000,
+          "unique_source_clips": 5000,
+          "unique_entities": 3497,
+          "unique_videos": 20,
+          "unique_intervals_hit": 3539,
+          "marked_upsampled_draws": 0,
+          "max_clip_exposure": 1,
+          "mean_clip_exposure": 1.0,
+          "provenance_breakdown": {
+            "manual_verified": 3000,
+            "accepted_matlab_normal": 2000
+          }
+        },
+        "Panic": {
+          "total_draws": 5000,
+          "unique_source_clips": 3229,
+          "unique_entities": 397,
+          "unique_videos": 11,
+          "unique_intervals_hit": 397,
+          "marked_upsampled_draws": 2086,
+          "max_clip_exposure": 7,
+          "mean_clip_exposure": 1.548,
+          "provenance_breakdown": {
+            "manual_verified": 5000
+          }
+        },
+        "Fight": {
+          "total_draws": 5000,
+          "unique_source_clips": 2091,
+          "unique_entities": 246,
+          "unique_videos": 5,
+          "unique_intervals_hit": 246,
+          "marked_upsampled_draws": 3275,
+          "max_clip_exposure": 15,
+          "mean_clip_exposure": 2.391,
+          "provenance_breakdown": {
+            "manual_verified": 5000
+          }
+        },
+        "Congestion": {
+          "total_draws": 5000,
+          "unique_source_clips": 728,
+          "unique_entities": 65,
+          "unique_videos": 6,
+          "unique_intervals_hit": 65,
+          "marked_upsampled_draws": 4509,
+          "max_clip_exposure": 71,
+          "mean_clip_exposure": 6.868,
+          "provenance_breakdown": {
+            "manual_verified": 5000
+          }
+        },
+        "Abnormal": {
+          "total_draws": 5000,
+          "unique_source_clips": 2573,
+          "unique_entities": 208,
+          "unique_videos": 9,
+          "unique_intervals_hit": 170,
+          "marked_upsampled_draws": 3169,
+          "max_clip_exposure": 17,
+          "mean_clip_exposure": 1.943,
+          "provenance_breakdown": {
+            "manual_verified": 5000
+          }
+        }
+      },
+      "cumulative_multi_epoch_stats": {
+        "Neutral": {
+          "total_draws": 30000,
+          "unique_source_clips": 7431,
+          "unique_entities": 5448,
+          "unique_videos": 20,
+          "unique_intervals_hit": 5539,
+          "marked_upsampled_draws": 0,
+          "max_clip_exposure": 6,
+          "mean_clip_exposure": 4.037,
+          "provenance_breakdown": {
+            "manual_verified": 18000,
+            "accepted_matlab_normal": 12000
+          }
+        },
+        "Panic": {
+          "total_draws": 30000,
+          "unique_source_clips": 4098,
+          "unique_entities": 397,
+          "unique_videos": 11,
+          "unique_intervals_hit": 397,
+          "marked_upsampled_draws": 12516,
+          "max_clip_exposure": 40,
+          "mean_clip_exposure": 7.321,
+          "provenance_breakdown": {
+            "manual_verified": 30000
+          }
+        },
+        "Fight": {
+          "total_draws": 30000,
+          "unique_source_clips": 2709,
+          "unique_entities": 246,
+          "unique_videos": 5,
+          "unique_intervals_hit": 246,
+          "marked_upsampled_draws": 19650,
+          "max_clip_exposure": 88,
+          "mean_clip_exposure": 11.074,
+          "provenance_breakdown": {
+            "manual_verified": 30000
+          }
+        },
+        "Congestion": {
+          "total_draws": 30000,
+          "unique_source_clips": 778,
+          "unique_entities": 65,
+          "unique_videos": 6,
+          "unique_intervals_hit": 65,
+          "marked_upsampled_draws": 27054,
+          "max_clip_exposure": 423,
+          "mean_clip_exposure": 38.56,
+          "provenance_breakdown": {
+            "manual_verified": 30000
+          }
+        },
+        "Abnormal": {
+          "total_draws": 30000,
+          "unique_source_clips": 4170,
+          "unique_entities": 208,
+          "unique_videos": 9,
+          "unique_intervals_hit": 170,
+          "marked_upsampled_draws": 19014,
+          "max_clip_exposure": 99,
+          "mean_clip_exposure": 7.194,
+          "provenance_breakdown": {
+            "manual_verified": 30000
+          }
+        }
+      }
+    },
+    "stage7_k10000_ep3_matched_updates": {
+      "target_k_per_class": 10000,
+      "total_per_epoch": 50000,
+      "max_per_entity": 12,
+      "epochs": 3,
+      "effective_batch_size": 32,
+      "optimizer_updates_per_epoch": 1563,
+      "total_optimizer_updates": 4689,
+      "epoch1_sequence_sha256": "82687322c6a230a209faf11762402b5ea3d4316df78f3fbb11450d4f4106bcf5",
+      "single_epoch_stats": {
+        "Neutral": {
+          "total_draws": 10000,
+          "unique_source_clips": 10000,
+          "unique_entities": 5448,
+          "unique_videos": 20,
+          "unique_intervals_hit": 5539,
+          "marked_upsampled_draws": 0,
+          "max_clip_exposure": 1,
+          "mean_clip_exposure": 1.0,
+          "provenance_breakdown": {
+            "manual_verified": 6000,
+            "accepted_matlab_normal": 4000
+          }
+        },
+        "Panic": {
+          "total_draws": 10000,
+          "unique_source_clips": 3733,
+          "unique_entities": 397,
+          "unique_videos": 11,
+          "unique_intervals_hit": 397,
+          "marked_upsampled_draws": 7086,
+          "max_clip_exposure": 19,
+          "mean_clip_exposure": 2.679,
+          "provenance_breakdown": {
+            "manual_verified": 10000
+          }
+        },
+        "Fight": {
+          "total_draws": 10000,
+          "unique_source_clips": 2392,
+          "unique_entities": 246,
+          "unique_videos": 5,
+          "unique_intervals_hit": 246,
+          "marked_upsampled_draws": 8275,
+          "max_clip_exposure": 35,
+          "mean_clip_exposure": 4.181,
+          "provenance_breakdown": {
+            "manual_verified": 10000
+          }
+        },
+        "Congestion": {
+          "total_draws": 10000,
+          "unique_source_clips": 768,
+          "unique_entities": 65,
+          "unique_videos": 6,
+          "unique_intervals_hit": 65,
+          "marked_upsampled_draws": 9509,
+          "max_clip_exposure": 148,
+          "mean_clip_exposure": 13.021,
+          "provenance_breakdown": {
+            "manual_verified": 10000
+          }
+        },
+        "Abnormal": {
+          "total_draws": 10000,
+          "unique_source_clips": 3340,
+          "unique_entities": 208,
+          "unique_videos": 9,
+          "unique_intervals_hit": 170,
+          "marked_upsampled_draws": 8169,
+          "max_clip_exposure": 41,
+          "mean_clip_exposure": 2.994,
+          "provenance_breakdown": {
+            "manual_verified": 10000
+          }
+        }
+      },
+      "cumulative_multi_epoch_stats": {
+        "Neutral": {
+          "total_draws": 30000,
+          "unique_source_clips": 10163,
+          "unique_entities": 5512,
+          "unique_videos": 20,
+          "unique_intervals_hit": 5603,
+          "marked_upsampled_draws": 0,
+          "max_clip_exposure": 3,
+          "mean_clip_exposure": 2.952,
+          "provenance_breakdown": {
+            "manual_verified": 18000,
+            "accepted_matlab_normal": 12000
+          }
+        },
+        "Panic": {
+          "total_draws": 30000,
+          "unique_source_clips": 4429,
+          "unique_entities": 397,
+          "unique_videos": 11,
+          "unique_intervals_hit": 397,
+          "marked_upsampled_draws": 21258,
+          "max_clip_exposure": 57,
+          "mean_clip_exposure": 6.774,
+          "provenance_breakdown": {
+            "manual_verified": 30000
+          }
+        },
+        "Fight": {
+          "total_draws": 30000,
+          "unique_source_clips": 2742,
+          "unique_entities": 246,
+          "unique_videos": 5,
+          "unique_intervals_hit": 246,
+          "marked_upsampled_draws": 24825,
+          "max_clip_exposure": 105,
+          "mean_clip_exposure": 10.941,
+          "provenance_breakdown": {
+            "manual_verified": 30000
+          }
+        },
+        "Congestion": {
+          "total_draws": 30000,
+          "unique_source_clips": 778,
+          "unique_entities": 65,
+          "unique_videos": 6,
+          "unique_intervals_hit": 65,
+          "marked_upsampled_draws": 28527,
+          "max_clip_exposure": 442,
+          "mean_clip_exposure": 38.56,
+          "provenance_breakdown": {
+            "manual_verified": 30000
+          }
+        },
+        "Abnormal": {
+          "total_draws": 30000,
+          "unique_source_clips": 4426,
+          "unique_entities": 208,
+          "unique_videos": 9,
+          "unique_intervals_hit": 170,
+          "marked_upsampled_draws": 24507,
+          "max_clip_exposure": 122,
+          "mean_clip_exposure": 6.778,
+          "provenance_breakdown": {
+            "manual_verified": 30000
+          }
+        }
+      }
+    },
+    "stage7_k10000_ep6_full_epochs": {
+      "target_k_per_class": 10000,
+      "total_per_epoch": 50000,
+      "max_per_entity": 12,
+      "epochs": 6,
+      "effective_batch_size": 32,
+      "optimizer_updates_per_epoch": 1563,
+      "total_optimizer_updates": 9378,
+      "epoch1_sequence_sha256": "82687322c6a230a209faf11762402b5ea3d4316df78f3fbb11450d4f4106bcf5",
+      "single_epoch_stats": {
+        "Neutral": {
+          "total_draws": 10000,
+          "unique_source_clips": 10000,
+          "unique_entities": 5448,
+          "unique_videos": 20,
+          "unique_intervals_hit": 5539,
+          "marked_upsampled_draws": 0,
+          "max_clip_exposure": 1,
+          "mean_clip_exposure": 1.0,
+          "provenance_breakdown": {
+            "manual_verified": 6000,
+            "accepted_matlab_normal": 4000
+          }
+        },
+        "Panic": {
+          "total_draws": 10000,
+          "unique_source_clips": 3733,
+          "unique_entities": 397,
+          "unique_videos": 11,
+          "unique_intervals_hit": 397,
+          "marked_upsampled_draws": 7086,
+          "max_clip_exposure": 19,
+          "mean_clip_exposure": 2.679,
+          "provenance_breakdown": {
+            "manual_verified": 10000
+          }
+        },
+        "Fight": {
+          "total_draws": 10000,
+          "unique_source_clips": 2392,
+          "unique_entities": 246,
+          "unique_videos": 5,
+          "unique_intervals_hit": 246,
+          "marked_upsampled_draws": 8275,
+          "max_clip_exposure": 35,
+          "mean_clip_exposure": 4.181,
+          "provenance_breakdown": {
+            "manual_verified": 10000
+          }
+        },
+        "Congestion": {
+          "total_draws": 10000,
+          "unique_source_clips": 768,
+          "unique_entities": 65,
+          "unique_videos": 6,
+          "unique_intervals_hit": 65,
+          "marked_upsampled_draws": 9509,
+          "max_clip_exposure": 148,
+          "mean_clip_exposure": 13.021,
+          "provenance_breakdown": {
+            "manual_verified": 10000
+          }
+        },
+        "Abnormal": {
+          "total_draws": 10000,
+          "unique_source_clips": 3340,
+          "unique_entities": 208,
+          "unique_videos": 9,
+          "unique_intervals_hit": 170,
+          "marked_upsampled_draws": 8169,
+          "max_clip_exposure": 41,
+          "mean_clip_exposure": 2.994,
+          "provenance_breakdown": {
+            "manual_verified": 10000
+          }
+        }
+      },
+      "cumulative_multi_epoch_stats": {
+        "Neutral": {
+          "total_draws": 60000,
+          "unique_source_clips": 10163,
+          "unique_entities": 5512,
+          "unique_videos": 20,
+          "unique_intervals_hit": 5603,
+          "marked_upsampled_draws": 0,
+          "max_clip_exposure": 6,
+          "mean_clip_exposure": 5.904,
+          "provenance_breakdown": {
+            "manual_verified": 36000,
+            "accepted_matlab_normal": 24000
+          }
+        },
+        "Panic": {
+          "total_draws": 60000,
+          "unique_source_clips": 4731,
+          "unique_entities": 397,
+          "unique_videos": 11,
+          "unique_intervals_hit": 397,
+          "marked_upsampled_draws": 42516,
+          "max_clip_exposure": 114,
+          "mean_clip_exposure": 12.682,
+          "provenance_breakdown": {
+            "manual_verified": 60000
+          }
+        },
+        "Fight": {
+          "total_draws": 60000,
+          "unique_source_clips": 2833,
+          "unique_entities": 246,
+          "unique_videos": 5,
+          "unique_intervals_hit": 246,
+          "marked_upsampled_draws": 49650,
+          "max_clip_exposure": 210,
+          "mean_clip_exposure": 21.179,
+          "provenance_breakdown": {
+            "manual_verified": 60000
+          }
+        },
+        "Congestion": {
+          "total_draws": 60000,
+          "unique_source_clips": 778,
+          "unique_entities": 65,
+          "unique_videos": 6,
+          "unique_intervals_hit": 65,
+          "marked_upsampled_draws": 57054,
+          "max_clip_exposure": 884,
+          "mean_clip_exposure": 77.121,
+          "provenance_breakdown": {
+            "manual_verified": 60000
+          }
+        },
+        "Abnormal": {
+          "total_draws": 60000,
+          "unique_source_clips": 4915,
+          "unique_entities": 208,
+          "unique_videos": 9,
+          "unique_intervals_hit": 170,
+          "marked_upsampled_draws": 49014,
+          "max_clip_exposure": 243,
+          "mean_clip_exposure": 12.208,
+          "provenance_breakdown": {
+            "manual_verified": 60000
+          }
+        }
+      }
+    },
+    "stage7_k10000_maxent24_ep3": {
+      "target_k_per_class": 10000,
+      "total_per_epoch": 50000,
+      "max_per_entity": 24,
+      "epochs": 3,
+      "effective_batch_size": 32,
+      "optimizer_updates_per_epoch": 1563,
+      "total_optimizer_updates": 4689,
+      "epoch1_sequence_sha256": "0dbf0cc6d8357e5b63f5ab51c3f4d19d48539af63721acd8abe3f554fd3ccfd9",
+      "single_epoch_stats": {
+        "Neutral": {
+          "total_draws": 10000,
+          "unique_source_clips": 10000,
+          "unique_entities": 5448,
+          "unique_videos": 20,
+          "unique_intervals_hit": 5539,
+          "marked_upsampled_draws": 0,
+          "max_clip_exposure": 1,
+          "mean_clip_exposure": 1.0,
+          "provenance_breakdown": {
+            "manual_verified": 6000,
+            "accepted_matlab_normal": 4000
+          }
+        },
+        "Panic": {
+          "total_draws": 10000,
+          "unique_source_clips": 4291,
+          "unique_entities": 397,
+          "unique_videos": 11,
+          "unique_intervals_hit": 397,
+          "marked_upsampled_draws": 5923,
+          "max_clip_exposure": 16,
+          "mean_clip_exposure": 2.33,
+          "provenance_breakdown": {
+            "manual_verified": 10000
+          }
+        },
+        "Fight": {
+          "total_draws": 10000,
+          "unique_source_clips": 2583,
+          "unique_entities": 246,
+          "unique_videos": 5,
+          "unique_intervals_hit": 246,
+          "marked_upsampled_draws": 7645,
+          "max_clip_exposure": 33,
+          "mean_clip_exposure": 3.871,
+          "provenance_breakdown": {
+            "manual_verified": 10000
+          }
+        },
+        "Congestion": {
+          "total_draws": 10000,
+          "unique_source_clips": 767,
+          "unique_entities": 65,
+          "unique_videos": 6,
+          "unique_intervals_hit": 65,
+          "marked_upsampled_draws": 9356,
+          "max_clip_exposure": 145,
+          "mean_clip_exposure": 13.038,
+          "provenance_breakdown": {
+            "manual_verified": 10000
+          }
+        },
+        "Abnormal": {
+          "total_draws": 10000,
+          "unique_source_clips": 3649,
+          "unique_entities": 208,
+          "unique_videos": 9,
+          "unique_intervals_hit": 170,
+          "marked_upsampled_draws": 7187,
+          "max_clip_exposure": 36,
+          "mean_clip_exposure": 2.74,
+          "provenance_breakdown": {
+            "manual_verified": 10000
+          }
+        }
+      },
+      "cumulative_multi_epoch_stats": {
+        "Neutral": {
+          "total_draws": 30000,
+          "unique_source_clips": 10163,
+          "unique_entities": 5512,
+          "unique_videos": 20,
+          "unique_intervals_hit": 5603,
+          "marked_upsampled_draws": 0,
+          "max_clip_exposure": 3,
+          "mean_clip_exposure": 2.952,
+          "provenance_breakdown": {
+            "manual_verified": 18000,
+            "accepted_matlab_normal": 12000
+          }
+        },
+        "Panic": {
+          "total_draws": 30000,
+          "unique_source_clips": 4565,
+          "unique_entities": 397,
+          "unique_videos": 11,
+          "unique_intervals_hit": 397,
+          "marked_upsampled_draws": 17769,
+          "max_clip_exposure": 48,
+          "mean_clip_exposure": 6.572,
+          "provenance_breakdown": {
+            "manual_verified": 30000
+          }
+        },
+        "Fight": {
+          "total_draws": 30000,
+          "unique_source_clips": 2772,
+          "unique_entities": 246,
+          "unique_videos": 5,
+          "unique_intervals_hit": 246,
+          "marked_upsampled_draws": 22935,
+          "max_clip_exposure": 98,
+          "mean_clip_exposure": 10.823,
+          "provenance_breakdown": {
+            "manual_verified": 30000
+          }
+        },
+        "Congestion": {
+          "total_draws": 30000,
+          "unique_source_clips": 778,
+          "unique_entities": 65,
+          "unique_videos": 6,
+          "unique_intervals_hit": 65,
+          "marked_upsampled_draws": 28068,
+          "max_clip_exposure": 435,
+          "mean_clip_exposure": 38.56,
+          "provenance_breakdown": {
+            "manual_verified": 30000
+          }
+        },
+        "Abnormal": {
+          "total_draws": 30000,
+          "unique_source_clips": 4427,
+          "unique_entities": 208,
+          "unique_videos": 9,
+          "unique_intervals_hit": 170,
+          "marked_upsampled_draws": 21561,
+          "max_clip_exposure": 108,
+          "mean_clip_exposure": 6.777,
+          "provenance_breakdown": {
+            "manual_verified": 30000
+          }
+        }
+      }
+    }
+  }
+}
